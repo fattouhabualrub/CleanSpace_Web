@@ -8,7 +8,7 @@
   <nav class="nf-links" [attr.aria-label]="i18n.t('صفحات الموقع', 'Site pages')">
     <a class="nf-link" [routerLink]="i18n.to('/')"><span class="tile-ico" style="--c:var(--c-blue)"><img src="img/ic/house.fill.svg" alt=""></span>{{ i18n.t('الرئيسية', 'Home') }}</a>
     <a class="nf-link" [routerLink]="i18n.to('/')" fragment="features"><span class="tile-ico" style="--c:var(--c-purple)"><img src="img/ic/sparkles.svg" alt=""></span>{{ i18n.t('الميزات', 'Features') }}</a>
-    <a class="nf-link" [routerLink]="i18n.to('/')" fragment="pricing"><span class="tile-ico" style="--c:var(--c-green)"><img src="img/ic/tag.fill.svg" alt=""></span>{{ i18n.t('الأسعار', 'Pricing') }}</a>
+    <a class="nf-link" [routerLink]="i18n.to('/pricing')"><span class="tile-ico" style="--c:var(--c-green)"><img src="img/ic/tag.fill.svg" alt=""></span>{{ i18n.t('الأسعار', 'Pricing') }}</a>
     <a class="nf-link" [routerLink]="i18n.to('/')" fragment="guides"><span class="tile-ico" style="--c:var(--c-orange)"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""></span>{{ i18n.t('الأدلة', 'Guides') }}</a>
     <a class="nf-link" [routerLink]="i18n.to('/support')"><span class="tile-ico" style="--c:var(--c-teal)"><img src="img/ic/bubble.left.and.text.bubble.right.fill.svg" alt=""></span>{{ i18n.t('الدعم', 'Support') }}</a>
   </nav>
@@ -18,6 +18,8 @@
     <a class="guide" [routerLink]="i18n.to('/guides/whatsapp-storage')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('واتساب يملأ ذاكرة الآيفون؟ هكذا تحذف صوره وتوقف حفظها', 'WhatsApp filling up your iPhone? How to delete its photos and stop saving them') }}</span></a>
     <a class="guide" [routerLink]="i18n.to('/guides/compress-iphone-video')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('كيف تصغّر حجم الفيديو على الآيفون دون أن تخسر الجودة', 'How to shrink videos on iPhone without losing quality') }}</span></a>
     <a class="guide" [routerLink]="i18n.to('/tools/speaker-cleaner')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('منظّف السماعة: أخرج الماء والغبار من سماعة الآيفون', 'Speaker Cleaner: get water and dust out of your iPhone speaker') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/icloud-storage-full')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('تخزين iCloud ممتلئ؟ هكذا تفرّغه دون أن تدفع أكثر', 'iCloud storage full? How to free it up without paying more') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/merge-duplicate-contacts')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('كيف تدمج جهات الاتصال المكررة على الآيفون', 'How to merge duplicate contacts on iPhone') }}</span></a>
   </div></div>
 </div></section>
 </div>

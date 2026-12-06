@@ -174,7 +174,7 @@
         <span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span>
       </div>
     </a>
-    <a class="tool" [routerLink]="i18n.to('/')" fragment="tools" csLive (csLiveChange)="gauge.live($event)">
+    <a class="tool" [routerLink]="i18n.to('/tools/internet-speed')" csLive (csLiveChange)="gauge.live($event)">
       <cs-gauge #gauge />
       <div>
         <span class="new">{{ i18n.t('جديد', 'New') }}</span>
@@ -243,7 +243,7 @@
       <ul>@for (f of proFeatures; track f.en) {<li><span class="ck"><img src="img/ic/checkmark.svg" alt=""></span>{{ i18n.t(f.ar, f.en) }}</li>}</ul>
       <a class="cs-btn btn-ghost" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('plan_lifetime')">{{ i18n.t('اشترك', 'Subscribe') }}</a></div>
   </div>
-  <p class="fine">{{ i18n.t('الأسعار توضيحية وتُعرض بعملتك داخل التطبيق. خطتا الأسبوع والسنة اشتراكان يتجدّدان تلقائياً ما لم يتم إيقاف التجديد قبل ٢٤ ساعة من نهاية الفترة، أما «مدى الحياة» فهي عملية شراء واحدة بلا تجديد. يُحصَّل المبلغ من حساب Apple، ويمكن إدارة الاشتراك أو إلغاؤه من إعدادات الـ App Store.', 'Prices are illustrative and shown in your currency inside the app. The weekly and yearly plans are subscriptions that renew automatically unless auto-renew is turned off at least 24 hours before the period ends; Lifetime is a one-time purchase with no renewal. Payment is charged to your Apple account, and you can manage or cancel from your App Store settings.') }}<br>{{ i18n.t('تنطبق تجربة الـ٧ أيام المجانية على الخطة الأسبوعية فقط، وهي متاحة مرة واحدة لكل حساب Apple. تتحوّل تلقائياً إلى اشتراك أسبوعي مدفوع ما لم يتم الإلغاء قبل ٢٤ ساعة على الأقل من انتهائها، ويسقط الجزء غير المستخدم منها عند شراء أي اشتراك.', 'The 7-day free trial applies to the weekly plan only and is available once per Apple account. It converts to a paid weekly subscription unless you cancel at least 24 hours before it ends, and any unused portion is forfeited when you purchase a subscription.') }}</p>
+  <p class="fine">{{ i18n.t('الأسعار توضيحية وتُعرض بعملتك داخل التطبيق. خطتا الأسبوع والسنة اشتراكان يتجدّدان تلقائياً ما لم يتم إيقاف التجديد قبل ٢٤ ساعة من نهاية الفترة، أما «مدى الحياة» فهي عملية شراء واحدة بلا تجديد. يُحصَّل المبلغ من حساب Apple، ويمكن إدارة الاشتراك أو إلغاؤه من إعدادات الـ App Store.', 'Prices are illustrative and shown in your currency inside the app. The weekly and yearly plans are subscriptions that renew automatically unless auto-renew is turned off at least 24 hours before the period ends; Lifetime is a one-time purchase with no renewal. Payment is charged to your Apple account, and you can manage or cancel from your App Store settings.') }}<br>{{ i18n.t('تنطبق تجربة الـ٧ أيام المجانية على الخطة الأسبوعية فقط، وهي متاحة مرة واحدة لكل حساب Apple. تتحوّل تلقائياً إلى اشتراك أسبوعي مدفوع ما لم يتم الإلغاء قبل ٢٤ ساعة على الأقل من انتهائها، ويسقط الجزء غير المستخدم منها عند شراء أي اشتراك.', 'The 7-day free trial applies to the weekly plan only and is available once per Apple account. It converts to a paid weekly subscription unless you cancel at least 24 hours before it ends, and any unused portion is forfeited when you purchase a subscription.') }}<br><a [routerLink]="i18n.to('/pricing')">{{ i18n.t('ما المجاني وما يحتاج Pro، وكيف تلغي الاشتراك', 'What’s free, what needs Pro, and how to cancel') }}</a></p>
 </div></section>
 
 <!-- COMPARE -->
@@ -273,6 +273,13 @@
     <a class="guide" [routerLink]="i18n.to('/guides/whatsapp-storage')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('واتساب يملأ ذاكرة الآيفون؟ هكذا تحذف صوره وتوقف حفظها', 'WhatsApp filling up your iPhone? How to delete its photos and stop saving them') }}</span></a>
     <a class="guide" [routerLink]="i18n.to('/guides/compress-iphone-video')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('كيف تصغّر حجم الفيديو على الآيفون دون أن تخسر الجودة', 'How to shrink videos on iPhone without losing quality') }}</span></a>
     <a class="guide" [routerLink]="i18n.to('/tools/speaker-cleaner')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('سماعة الآيفون صوتها ضعيف بعد الماء؟', 'iPhone speaker muffled after water?') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/icloud-storage-full')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('تخزين iCloud ممتلئ؟ هكذا تفرّغه دون أن تدفع أكثر', 'iCloud storage full? How to free it up without paying more') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/system-data')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('ما هي «بيانات النظام» في الآيفون، وكيف تصغّرها؟', 'What is System Data on iPhone, and how do you shrink it?') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/delete-screenshots')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('كيف تحذف السكرينشوت والصور المتتابعة والضبابية من الآيفون', 'How to delete screenshots, bursts and blurry photos on iPhone') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/hide-photos')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('كيف تخفي الصور وتقفلها على الآيفون', 'How to hide and lock photos on iPhone') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/merge-duplicate-contacts')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('كيف تدمج جهات الاتصال المكررة على الآيفون', 'How to merge duplicate contacts on iPhone') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/cleanup-app-alternatives')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('أفضل تطبيق لتنظيف الآيفون؟ مقارنة صريحة', 'The best iPhone cleaner app? An honest comparison') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/tools/internet-speed')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('اختبار سرعة الإنترنت على الآيفون: مجاني وبلا إعلانات', 'Internet speed test on iPhone: free, with no ads') }}</span></a>
   </div>
 </div></section>
 

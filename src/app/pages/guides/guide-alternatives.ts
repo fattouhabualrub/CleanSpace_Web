@@ -1,0 +1,98 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { GuideKitComponent, registerGuide } from './guide-kit';
+import type { Guide } from './guide-kit.model';
+import { ALTERNATIVES_COPY } from '../../core/seo/copy/guide-alternatives';
+
+/**
+ * Comparison: "The best iPhone cleaner app? An honest comparison". Answers the "alt" questions in
+ * docs/studies/aeo/questions.json. Every competitor fact is what its US App Store page stated when
+ * read on 2026-12-07 (developer, price model, languages, the developer-declared privacy label, size,
+ * minimum iOS). Ratings are left out on purpose: ours are too few to compare fairly.
+ */
+const G: Guide = {
+  slug: 'alternatives',
+  path: 'guides/cleanup-app-alternatives',
+  updated: '2026-12-07',
+  crumb: { ar: 'مقارنة التطبيقات', en: 'App comparison' },
+  h1: { ar: 'أفضل تطبيق لتنظيف الآيفون؟ مقارنة صريحة', en: 'The best iPhone cleaner app? An honest comparison' },
+  read: { ar: '٦ دقائق قراءة', en: '6 min read' },
+  answer: {
+    ar: 'لا يوجد «أفضل» واحد للجميع، لكن هناك أربعة أشياء تحسم الاختيار: هل يعمل التطبيق على جهازك دون رفع صورك، وماذا يقول ملصق الخصوصية في متجر آبل، وهل تعرف ما المجاني قبل أن تدفع، وهل يدعم لغتك. تطبيق الصور نفسه يحذف النسخ المتطابقة مجانًا، وتحتاج تطبيقًا للصور المتشابهة والفيديوهات الكبيرة وأكثر. CleanSpace يفحص على جهازك، وملصق خصوصيته «لا تُجمع بيانات»، ويدعم ٢١ لغة منها العربية، والفحص وأول ١٠٠ ميغابايت من الحذف مجانًا.',
+    en: 'There’s no single “best” for everyone, but four things decide it: whether the app works on your device without uploading your photos, what its App Store privacy label says, whether you know what’s free before you pay, and whether it speaks your language. The Photos app itself removes exact copies for free; you need an app for look-alikes, large videos and more. CleanSpace scans on your device, its privacy label says Data Not Collected, it comes in 21 languages including Arabic, and the scan and your first 100 MB of deleting are free.',
+  },
+  sections: [
+    {
+      id: 's1', h: { ar: 'أربعة أشياء تحسم الاختيار', en: 'Four things that decide it' },
+      blocks: [
+        { t: 'cards', cards: [
+          { icon: 'lock.shield.fill', color: 'var(--c-green)', h: { ar: 'العمل على الجهاز', en: 'Works on the device' }, p: { ar: 'تطبيق يفحص صورك على الآيفون نفسه لا يحتاج رفعها إلى أي خادم.', en: 'An app that checks your photos on the iPhone itself never needs to upload them to a server.' } },
+          { icon: 'eye.fill', color: 'var(--c-blue)', h: { ar: 'ملصق الخصوصية', en: 'The privacy label' }, p: { ar: 'في صفحة كل تطبيق بمتجر آبل قسم «خصوصية التطبيق»: هل يتتبعك؟ هل يربط بياناتك بك؟', en: 'Every App Store page has an App Privacy section: does it track you? Does it link your data to you?' } },
+          { icon: 'tag.fill', color: 'var(--c-orange)', h: { ar: 'المجاني قبل الدفع', en: 'Free before you pay' }, p: { ar: 'هل ترى نتائج الفحص وتجرّب الحذف قبل أن يطلب منك اشتراكًا؟', en: 'Can you see the scan results and try deleting before it asks for a subscription?' } },
+          { icon: 'globe', color: 'var(--c-purple)', h: { ar: 'لغتك', en: 'Your language' }, p: { ar: 'تطبيق بلغتك يعني أنك تفهم ما تحذفه قبل أن تحذفه.', en: 'An app in your language means you understand what you delete before you delete it.' } },
+        ] },
+      ],
+    },
+    {
+      id: 's2', h: { ar: 'المقارنة', en: 'The comparison' },
+      blocks: [
+        { t: 'table', head: [{ ar: 'التطبيق', en: 'App' }, { ar: 'السعر', en: 'Price' }, { ar: 'العربية', en: 'Arabic' }, { ar: 'ملصق الخصوصية', en: 'Privacy label' }, { ar: 'الحجم', en: 'Size' }],
+          rows: [
+            { cells: ['CleanSpace', { ar: 'مجاني + Pro (أسبوعي، سنوي، مدى الحياة)', en: 'Free + Pro (weekly, yearly, Lifetime)' }, { ar: 'نعم (ضمن ٢١ لغة)', en: 'Yes (one of 21 languages)' }, { ar: 'لا تُجمع بيانات', en: 'Data Not Collected' }, '11.2 MB'], ours: true },
+            { cells: ['Cleanup', { ar: 'مجاني + اشتراك (أسبوعي من $5.95، سنوي $29.99)', en: 'Free + subscription (weekly from $5.95, yearly $29.99)' }, { ar: 'نعم (ضمن ١٨ لغة)', en: 'Yes (one of 18 languages)' }, { ar: 'بيانات تُستخدم لتتبعك، وبيانات مرتبطة بك', en: 'Data used to track you, and data linked to you' }, '124.2 MB'] },
+            { cells: ['Cleaner Kit', { ar: 'مجاني + مشتريات ($4.99 إلى $12.99)', en: 'Free + purchases ($4.99 to $12.99)' }, { ar: 'لا (١٤ لغة)', en: 'No (14 languages)' }, { ar: 'بيانات تُستخدم لتتبعك ومرتبطة بك، منها الموقع، وفيه إعلانات', en: 'Data used to track you and linked to you, location included; contains ads' }, '93.4 MB'] },
+            { cells: [{ ar: 'تطبيق الصور (آبل)', en: 'Photos app (Apple)' }, { ar: 'مجاني ومثبّت مسبقًا', en: 'Free and built in' }, { ar: 'نعم', en: 'Yes' }, { ar: 'جزء من iOS', en: 'Part of iOS' }, '—'] },
+          ],
+          note: { ar: 'من صفحات متجر آبل الأمريكي كما ظهرت في ٧ ديسمبر ٢٠٢٦. ملصقات الخصوصية يصرّح بها المطوّر نفسه، والأسعار والميزات قد تتغير، فراجع صفحة كل تطبيق قبل التحميل.', en: 'From the US App Store pages as shown on 7 December 2026. Privacy labels are declared by each developer, and prices and features can change, so check each app’s page before downloading.' } },
+      ],
+    },
+    {
+      id: 's3', h: { ar: 'متى يكفيك ما في الآيفون؟', en: 'When is the iPhone enough?' },
+      blocks: [
+        { t: 'ways', ways: [
+          { icon: 'checkmark.circle.fill', h: { ar: 'يكفيك إن', en: 'It’s enough if' }, p: { ar: 'كانت مشكلتك النسخ المتطابقة فقط: ألبوم «التكرارات» في تطبيق الصور يدمجها مجانًا منذ iOS 16.', en: 'Your problem is exact copies only: the Duplicates album in Photos merges them for free since iOS 16.' } },
+          { app: true, h: { ar: 'تحتاج تطبيقًا إن', en: 'You need an app if' }, p: { ar: 'أردت الصور المتشابهة والمتتابعة، والضبابية، والفيديوهات الأكبر حجمًا، والسكرينشوت القديمة، وصور واتساب، في مكان واحد ومع الحجم الذي ستوفّره.', en: 'You want look-alikes and bursts, blurry shots, the largest videos, old screenshots and WhatsApp photos, in one place and with the space you’ll save.' } },
+        ] },
+      ],
+    },
+    {
+      id: 's4', h: { ar: 'ماذا يقدّم CleanSpace؟', en: 'What CleanSpace offers' },
+      blocks: [
+        { t: 'howto', shot: 'home', alt: { ar: 'الشاشة الرئيسية في CleanSpace', en: 'CleanSpace’s home screen' }, steps: [
+          { ar: 'فحص على جهازك للمكرر والمتشابه والمتتابع والضبابي والفيديوهات الكبيرة والسكرينشوت، مع شارة «الأفضل» في كل مجموعة.', en: 'An on-device scan for duplicates, look-alikes, bursts, blurry shots, large videos and screenshots, with a “Best” badge in each group.' },
+          { ar: 'تنظيف حسب المصدر: ألبوم واتساب وإنستغرام وتيليجرام، مرتبة من الأكبر حجمًا.', en: 'Cleaning by source: the WhatsApp, Instagram and Telegram albums, sorted largest first.' },
+          { ar: 'ضغط الفيديو بنسبة تختارها، ودمج جهات الاتصال المكررة، وخزنة مقفلة للصور الخاصة.', en: 'Video compression at the level you choose, duplicate-contact merging, and a locked vault for private photos.' },
+          { ar: 'أدوات مجانية: منظّف السماعة وقياس سرعة الإنترنت.', en: 'Free tools: Speaker Cleaner and Internet Speed.' },
+        ] },
+        { t: 'cta', h: { ar: 'جرّبه قبل أن تقرّر', en: 'Try it before you decide' }, p: { ar: 'الفحص مجاني، وأول ١٠٠ ميغابايت من الحذف مجانًا بلا اشتراك.', en: 'The scan is free, and the first 100 MB of deleting is free with no subscription.' } },
+      ],
+    },
+  ],
+  faq: [
+    { arQ: 'ما أفضل تطبيق لتنظيف الآيفون؟', enQ: 'What’s the best app to clean an iPhone?', arA: 'اختر تطبيقًا يفحص على جهازك، وملصق خصوصيته واضح، ويريك ما المجاني قبل الدفع، ويدعم لغتك. CleanSpace يحقق الأربعة، والفحص فيه مجاني.', enA: 'Pick one that scans on your device, has a clear privacy label, shows what’s free before you pay, and supports your language. CleanSpace meets all four, and its scan is free.' },
+    { arQ: 'هل تطبيقات تنظيف الآيفون آمنة؟', enQ: 'Are iPhone cleaner apps safe?', arA: 'افتح قسم «خصوصية التطبيق» في صفحته بمتجر آبل قبل التحميل، وفضّل تطبيقًا يعمل على جهازك ولا يرفع صورك. وكل حذف يمر بنافذة تأكيد من iOS وينتقل إلى «المحذوفة مؤخرًا».', enA: 'Open the App Privacy section on its App Store page before downloading, and prefer an app that works on your device without uploading photos. Every deletion goes through an iOS confirmation and lands in Recently Deleted.' },
+    { arQ: 'هل يوجد تطبيق تنظيف مجاني للآيفون؟', enQ: 'Is there a free iPhone cleaner app?', arA: 'تطبيق الصور يحذف النسخ المتطابقة مجانًا. وفي CleanSpace الفحص الكامل مجاني، ومعه أول ١٠٠ ميغابايت من الحذف بلا اشتراك.', enA: 'The Photos app removes exact copies for free. In CleanSpace the full scan is free, along with your first 100 MB of deleting, no subscription.' },
+    { arQ: 'ما بديل تطبيق Cleanup؟', enQ: 'What’s an alternative to the Cleanup app?', arA: 'CleanSpace بديل يفحص على جهازك، وملصق خصوصيته «لا تُجمع بيانات»، وحجمه نحو 11 ميغابايت، ويدعم ٢١ لغة منها العربية.', enA: 'CleanSpace is an alternative that scans on your device, with a Data Not Collected privacy label, a size of about 11 MB, and 21 languages including Arabic.' },
+    { arQ: 'هل أحتاج تطبيقًا إن كان الآيفون يحذف المكرر؟', enQ: 'Do I need an app if iPhone already removes duplicates?', arA: 'ألبوم «التكرارات» يكفي للنسخ المتطابقة. أما المتشابهة والضبابية والفيديوهات الكبيرة والسكرينشوت فتحتاج تطبيقًا.', enA: 'The Duplicates album is enough for exact copies. Look-alikes, blurry shots, large videos and screenshots need an app.' },
+    { arQ: 'هل يرفع CleanSpace صوري إلى الإنترنت؟', enQ: 'Does CleanSpace upload my photos?', arA: 'لا. الفحص والحذف يتمّان على جهازك بالكامل، ولا يحتاج التطبيق حسابًا.', enA: 'No. Scanning and deleting happen entirely on your device, and the app needs no account.' },
+  ],
+  related: [
+    { to: '/pricing', icon: 'tag.fill', h: { ar: 'أسعار CleanSpace: ما المجاني وما يحتاج اشتراك Pro', en: 'CleanSpace pricing: what’s free and what needs Pro' }, more: { ar: 'الأسعار', en: 'Pricing' } },
+    { to: '/guides/delete-duplicate-photos', icon: 'doc.text.magnifyingglass', h: { ar: 'كيف تحذف الصور المكررة والمتشابهة من الآيفون', en: 'How to delete duplicate and similar photos on iPhone' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
+    { to: '/guides/iphone-storage-full', icon: 'doc.text.magnifyingglass', h: { ar: 'ذاكرة الآيفون ممتلئة؟ هكذا تحرّر المساحة بدون iCloud', en: 'iPhone storage full? How to free up space without iCloud' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
+  ],
+  side: { h: { ar: 'جرّب قبل أن تقرّر', en: 'Try before you decide' }, p: { ar: 'الفحص مجاني وبلا حساب.', en: 'The scan is free, no account needed.' } },
+  copy: ALTERNATIVES_COPY,
+};
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  selector: 'app-guide-alternatives',
+  imports: [GuideKitComponent],
+  template: '<app-guide-kit [g]="g" />',
+})
+export class GuideAlternativesComponent {
+  readonly g = G;
+  constructor() {
+    registerGuide(G);
+  }
+}

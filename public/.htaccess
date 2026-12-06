@@ -72,7 +72,7 @@
   # /support, /guides/…) have no prerendered file; the client router answers
   # them (get → download, a bare path → /<lang>/path), so they stay at 200.
   RewriteRule ^(?:[A-Za-z-]+/)?get/?$ /index.html [L]
-  RewriteRule ^(?:download|support|privacy|terms|guides/[a-z0-9-]+|tools/[a-z0-9-]+)/?$ /index.html [L]
+  RewriteRule ^(?:download|support|privacy|terms|pricing|guides/[a-z0-9-]+|tools/[a-z0-9-]+)/?$ /index.html [L]
 
   # --- 4. Everything else is a real "not found" --------------------------------
   # A 404 status, with the shell as the body (ErrorDocument below): the client

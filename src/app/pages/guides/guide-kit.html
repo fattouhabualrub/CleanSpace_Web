@@ -1,0 +1,160 @@
+<!-- A question guide rendered from its data (guide-kit.model.ts), in the approved guide design. -->
+@let G = g();
+<div class="page cs-surface cs-page">
+<div class="wrap">
+  <nav class="crumbs" [attr.aria-label]="i18n.t('مسار الصفحة', 'Breadcrumb')"><a [routerLink]="i18n.to('/')">{{ i18n.t('الرئيسية', 'Home') }}</a>@if (G.parent === 'tools') {<span><a [routerLink]="i18n.to('/')" fragment="tools">{{ i18n.t('الأدوات', 'Tools') }}</a></span>} @else if (G.parent !== 'none') {<span><a [routerLink]="i18n.to('/')" fragment="guides">{{ i18n.t('الأدلة', 'Guides') }}</a></span>}<span>{{ t(G.crumb) }}</span></nav>
+  <header class="g-head">
+    <h1>{{ t(G.h1) }}</h1>
+    <div class="g-meta"><b><img class="dk" src="img/mark.png" alt=""><img class="lt" src="img/mark-blue.png" alt="">{{ i18n.t('فريق CleanSpace', 'CleanSpace team') }}</b><i></i><span>{{ i18n.t('آخر تحديث', 'Last updated') }} {{ updated() }}</span><i></i><span>{{ t(G.read) }}</span><i></i><span>{{ i18n.t('iOS 16 وأحدث', 'iOS 16 and later') }}</span></div>
+  </header>
+</div>
+
+<div class="wrap g-layout">
+  <article class="g-main">
+    <section class="answer" aria-labelledby="ans">
+      <h2 id="ans">{{ i18n.t('الجواب باختصار', 'The short answer') }}</h2>
+      <p>{{ t(G.answer) }}</p>
+    </section>
+
+    <details class="toc-m" #tocM><summary>{{ i18n.t('في هذه الصفحة', 'On this page') }}<img src="img/ic/chevron.down.svg" alt=""></summary><ol>
+      @for (s of G.sections; track s.id) {<li><a [routerLink]="[]" [fragment]="s.id" (click)="tocM.open = false">{{ t(s.h) }}</a></li>}
+      <li><a [routerLink]="[]" fragment="faq" (click)="tocM.open = false">{{ i18n.t('أسئلة شائعة', 'FAQ') }}</a></li>
+    </ol></details>
+
+    @for (s of G.sections; track s.id; let si = $index) {
+      <section class="g-sec" [id]="s.id">
+        <h2>@if (numbers()[si]) {<span class="n">{{ numbers()[si] }}</span>}{{ t(s.h) }}</h2>
+        @for (b of s.blocks; track $index) {
+          @switch (b.t) {
+            @case ('p') { <p class="gk-p">{{ t(asBlock(b, 'p').x) }}</p> }
+            @case ('steps') {
+              <ol class="gk-steps">@for (x of asBlock(b, 'steps').items; track $index) {<li>{{ t(x) }}</li>}</ol>
+            }
+            @case ('path') {
+              <div class="path">@for (x of asBlock(b, 'path').parts; track $index; let last = $last) {<span>{{ t(x) }}</span>@if (!last) {<i>›</i>}}</div>
+            }
+            @case ('note') {
+              @let n = asBlock(b, 'note');
+              <div class="gk-note" [class.tip]="n.tip"><img [src]="'img/ic/' + (n.icon || 'exclamationmark.triangle.fill') + '.svg'" alt=""><p>{{ t(n.x) }}</p></div>
+            }
+            @case ('ways') {
+              <div class="ways">
+                @for (w of asBlock(b, 'ways').ways; track $index) {
+                  <div class="way" [class.app]="w.app">
+                    <h3>@if (w.app) {<img class="dk" src="img/mark.png" alt=""><img class="lt" src="img/mark-blue.png" alt="">} @else {<img [src]="'img/ic/' + (w.icon || 'gearshape.fill') + '.svg'" alt="">}{{ t(w.h) }}</h3>
+                    <p>{{ t(w.p) }}</p>
+                    @if (w.path) {<div class="path">@for (x of w.path; track $index; let last = $last) {<span>{{ t(x) }}</span>@if (!last) {<i>›</i>}}</div>}
+                  </div>
+                }
+              </div>
+            }
+            @case ('cards') {
+              <div class="gk-cards">
+                @for (c of asBlock(b, 'cards').cards; track $index) {
+                  <div class="gk-card"><span class="tile-ico" [style.--c]="c.color"><img [src]="'img/ic/' + c.icon + '.svg'" alt=""></span><b>{{ t(c.h) }}</b><span>{{ t(c.p) }}</span></div>
+                }
+              </div>
+            }
+            @case ('howto') {
+              @let h = asBlock(b, 'howto');
+              <div class="gk-howto" [class.noshot]="!h.shot">
+                @if (h.shot) {<figure class="gk-shot"><img [src]="shots.src(h.shot)" [attr.srcset]="shots.srcset(h.shot, 720)" sizes="240px" loading="lazy" [alt]="t(h.alt)"></figure>}
+                <ol class="gk-steps">@for (x of h.steps; track $index) {<li>{{ t(x) }}</li>}</ol>
+              </div>
+            }
+            @case ('table') {
+              @let tb = asBlock(b, 'table');
+              <div class="gk-table-wrap"><table class="gk-table" [class.wide]="tb.head.length > 3">
+                <thead><tr>@for (hd of tb.head; track $index) {<th scope="col">{{ t(hd) }}</th>}</tr></thead>
+                <tbody>
+                  @for (r of tb.rows; track $index) {
+                    <tr [class.ours]="r.ours">@for (c of r.cells; track $index; let ci = $index) {
+                      @if (ci === 0) {<th scope="row">{{ cell(c) }}</th>} @else {<td [attr.dir]="isText(c) ? null : 'auto'">{{ cell(c) }}</td>}
+                    }</tr>
+                  }
+                </tbody>
+              </table></div>
+              @if (tb.note) {<p class="gk-cap">{{ t(tb.note) }}</p>}
+            }
+            @case ('calc') {
+              @if (asBlock(b, 'calc').kind === 'icloud') {
+                <div class="gk-calc">
+                  <label class="gk-range"><span>{{ i18n.t('المستخدم من iCloud', 'iCloud storage used') }} <b dir="ltr">{{ size(usedGb()) }}</b></span><input type="range" min="1" max="300" [value]="usedGb()" (input)="onUsed($event)"></label>
+                  <div class="gk-out" aria-live="polite">
+                    <div><small>{{ i18n.t('الخطة التي تكفيك', 'The plan you need') }}</small><b dir="ltr">{{ size(tier()) }}</b></div>
+                    <div class="save"><small>@if (lowerTier()) { {{ i18n.t('احذف لتنزل إلى', 'Delete this to drop to') }} <bdi dir="ltr">{{ size(lowerTier()) }}</bdi> } @else { {{ i18n.t('أنت ضمن المساحة المجانية', 'You’re within the free storage') }} }</small><b dir="ltr">{{ lowerTier() ? size(toLower()) : '✓' }}</b></div>
+                  </div>
+                  <p class="gk-cap">{{ i18n.t('خطط iCloud+‏: 50 و200 غيغابايت، و2 و6 و12 تيرابايت، فوق 5 غيغابايت مجانية. الأسعار تختلف حسب البلد.', 'iCloud+ plans: 50 and 200 GB, and 2, 6 and 12 TB, on top of 5 GB free. Prices vary by country.') }}</p>
+                </div>
+              }
+              @if (asBlock(b, 'calc').kind === 'speed') {
+                <div class="gk-calc">
+                  <div class="gk-ranges">
+                    <label class="gk-range"><span>{{ i18n.t('التنزيل', 'Download') }} <b dir="ltr">{{ speedValue('down') }} Mbps</b></span><input type="range" min="0" [max]="speedSteps.down.length - 1" [value]="speedAt().down" (input)="onSpeed('down', $event)"></label>
+                    <label class="gk-range"><span>{{ i18n.t('البينغ بدون حمل', 'Ping when idle') }} <b dir="ltr">{{ speedValue('ping') }} ms</b></span><input type="range" min="0" [max]="speedSteps.ping.length - 1" [value]="speedAt().ping" (input)="onSpeed('ping', $event)"></label>
+                    <label class="gk-range"><span>{{ i18n.t('البينغ أثناء التحميل', 'Ping under load') }} <b dir="ltr">{{ speedValue('loaded') }} ms</b></span><input type="range" min="0" [max]="speedSteps.loaded.length - 1" [value]="speedAt().loaded" (input)="onSpeed('loaded', $event)"></label>
+                    <label class="gk-range"><span>{{ i18n.t('التذبذب', 'Jitter') }} <b dir="ltr">{{ speedValue('jitter') }} ms</b></span><input type="range" min="0" [max]="speedSteps.jitter.length - 1" [value]="speedAt().jitter" (input)="onSpeed('jitter', $event)"></label>
+                  </div>
+                  <ul class="gk-uses" aria-live="polite">
+                    @for (u of speedScores(); track u.icon) {
+                      <li><b>{{ t(u.h) }}</b><span class="dots" [attr.data-n]="u.n" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><em [attr.data-n]="u.n">{{ t(speedWords[u.n - 1]) }}</em></li>
+                    }
+                  </ul>
+                  <p class="gk-cap">{{ i18n.t('نفس التقييم الذي يعرضه التطبيق تحت «ما يصلح له هذا الاتصال». القيم هنا تقديرية: شغّل الاختبار لتعرف قيم اتصالك الحقيقية.', 'The same rating the app shows under What this connection is good for. These values are only an estimate: run the test to get your connection’s real numbers.') }}</p>
+                </div>
+              }
+            }
+            @case ('cta') {
+              @let c = asBlock(b, 'cta');
+              <div class="inline-cta"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><div><b>{{ t(c.h) }}</b><span>{{ t(c.p) }}</span></div><app-appstore-badge [href]="storeUrl()" [placement]="placement('inline')" tone="black" /></div>
+            }
+            @case ('limit') { <p class="gk-limit">{{ t(asBlock(b, 'limit').x) }}</p> }
+          }
+        }
+      </section>
+    }
+
+    <section class="g-sec" id="faq">
+      <h2>{{ i18n.t('أسئلة شائعة', 'FAQ') }}</h2>
+      <div class="cs-faq" style="margin-top:6px">
+        @for (q of G.faq; track q.enQ; let first = $first) {
+          <details [open]="first"><summary>{{ i18n.t(q.arQ, q.enQ) }}<img src="img/ic/chevron.down.svg" alt=""></summary><p>{{ i18n.t(q.arA, q.enA) }}</p></details>
+        }
+      </div>
+    </section>
+
+    <section class="g-sec" id="more">
+      <h2>{{ i18n.t('أدلة قريبة', 'Related') }}</h2>
+      <div class="related">
+        @for (r of G.related; track r.to) {
+          <a class="rel" [routerLink]="i18n.to(r.to)"><img [src]="'img/ic/' + r.icon + '.svg'" alt=""><b>{{ t(r.h) }}</b><span class="more">{{ t(r.more) }}</span></a>
+        }
+      </div>
+    </section>
+  </article>
+
+  <aside class="g-side" [attr.aria-label]="i18n.t('في هذه الصفحة', 'On this page')">
+    <nav class="toc"><h4>{{ i18n.t('في هذه الصفحة', 'On this page') }}</h4><ol>
+      @for (s of G.sections; track s.id) {<li><a [routerLink]="[]" [fragment]="s.id" [class.on]="active() === s.id">{{ t(s.h) }}</a></li>}
+      <li><a [routerLink]="[]" fragment="faq" [class.on]="active() === 'faq'">{{ i18n.t('أسئلة شائعة', 'FAQ') }}</a></li>
+    </ol></nav>
+    <div class="side-app"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><b>{{ t(G.side.h) }}</b><span>{{ t(G.side.p) }}</span><app-appstore-badge [href]="storeUrl()" [placement]="placement('side')" tone="black" /></div>
+  </aside>
+</div>
+
+<section id="get" style="padding-top:0;padding-bottom:clamp(56px,8vw,96px)"><div class="wrap">
+  <div class="cs-cta" csLive>
+    <div class="cta-in">
+      <img class="mark dk" src="img/mark.png" alt=""><img class="mark lt" src="img/mark-blue.png" alt="">
+      <h2>{{ i18n.t('جاهز تستعيد مساحتك؟', 'Ready to reclaim your space?') }}</h2>
+      <p class="cs-lede" style="margin-top:0">{{ i18n.t('نزّل CleanSpace وابدأ التنظيف اليوم.', 'Download CleanSpace and start cleaning today.') }}</p>
+      <app-appstore-badge [href]="storeUrl()" [placement]="placement('cta')" tone="black" />
+      <span class="os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }}</span>
+    </div>
+  </div>
+</div></section>
+
+<div class="sticky-get" [class.show]="showBar()"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt="">
+  <div><b>{{ i18n.t('افحص جهازك مجانًا', 'Scan your iPhone for free') }}</b><span>{{ i18n.t('أول ١٠٠ ميغابايت بلا اشتراك', 'First 100 MB, no subscription') }}</span></div>
+  <a class="cs-btn btn-blue sm" [href]="storeUrl()" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick(placement('bar'))">{{ i18n.t('حمّل', 'Get') }}</a></div>
+</div>

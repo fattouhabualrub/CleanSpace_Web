@@ -5,7 +5,7 @@ import { LANGUAGES } from './services/i18n';
 const langParams = async () => LANGUAGES.map((l) => ({ lang: l.code }));
 
 /**
- * Prerender every page in every language: 21 locales × 7 routes = 147 static
+ * Prerender every page in every language: 21 locales × 18 routes = 378 static
  * files. The site is fixed marketing copy, so there is nothing per-request to
  * compute, and static output is what the LiteSpeed host can serve.
  *
@@ -25,7 +25,15 @@ export const serverRoutes: ServerRoute[] = [
   { path: ':lang/guides/delete-duplicate-photos', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
   { path: ':lang/guides/whatsapp-storage', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
   { path: ':lang/guides/compress-iphone-video', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
+  { path: ':lang/guides/icloud-storage-full', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
+  { path: ':lang/guides/system-data', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
+  { path: ':lang/guides/delete-screenshots', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
+  { path: ':lang/guides/hide-photos', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
+  { path: ':lang/guides/merge-duplicate-contacts', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
+  { path: ':lang/guides/cleanup-app-alternatives', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
+  { path: ':lang/pricing', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
   { path: ':lang/tools/speaker-cleaner', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
+  { path: ':lang/tools/internet-speed', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
   // /get is an alias that redirects to /download; nothing to prerender.
   { path: ':lang/get', renderMode: RenderMode.Client },
   { path: '**', renderMode: RenderMode.Client },
