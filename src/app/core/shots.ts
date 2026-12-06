@@ -47,19 +47,4 @@ export class Shots {
     if (max === 1040) sets.push(`screens/${file} 1040w`);
     return sets.join(', ');
   }
-
-  /**
-   * Figures printed on the home-screen capture. All four captures came from
-   * different scan runs, so anything that magnifies a number from the frame
-   * must follow the exact frame shown, not just its language.
-   */
-  private static readonly HOME_FIGURES: Record<string, { freed: number; duplicates: number }> = {
-    'en-dark': { freed: 2.07, duplicates: 241 },
-    'en-light': { freed: 1.53, duplicates: 106 },
-    'ar-dark': { freed: 1.53, duplicates: 109 },
-    'ar-light': { freed: 1.53, duplicates: 109 },
-  };
-  readonly homeFigures = computed(
-    () => Shots.HOME_FIGURES[this.variant().key] ?? Shots.HOME_FIGURES['en-dark'],
-  );
 }

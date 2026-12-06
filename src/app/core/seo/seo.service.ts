@@ -4,7 +4,8 @@ import { environment } from '../../../environments/environment';
 import { I18n, LANGUAGES, type Lang } from '../../services/i18n';
 import { OG_IMAGE_PATH } from '../brand';
 import { OG_LOCALE, SEO_COPY } from './seo-copy';
-import { PAGE_COPY, isSeoPage } from './page-copy';
+import { PAGE_COPY, isSeoPage, type PageCopy } from './page-copy';
+import { PAGE_PATHS } from '../../app.routes';
 
 /**
  * Emits the head tags for the current locale + URL.
@@ -24,6 +25,21 @@ export class SeoService {
 
   private readonly site = environment.siteUrl;
 
+  /** Head copy registered by lazy pages (guides, tools), keyed by page path. */
+  private readonly pageCopy = new Map<string, Readonly<Record<Lang, PageCopy>>>();
+  /** The path update() last wrote the head for. */
+  private lastPath: string | null = null;
+
+  /**
+   * A guide or tool page registers its own title and description on creation, so they ship in its
+   * chunk. The page is created before NavigationEnd, so update() usually finds it here; if update()
+   * already ran for this page (first render), the head is rewritten right away.
+   */
+  registerCopy(page: string, copy: Readonly<Record<Lang, PageCopy>>): void {
+    this.pageCopy.set(page, copy);
+    if (this.lastPath !== null && this.lastPath.replace(/^\/+|\/+$/g, '') === page) this.update(this.lastPath);
+  }
+
   /**
    * Writes every head tag for `path` (a root-relative path such as '/download',
    * '' for the home page) in the active locale. Safe to call on each navigation:
@@ -32,14 +48,21 @@ export class SeoService {
   update(path: string): void {
     const lang = this.i18n.lang();
     const page = path.replace(/^\/+|\/+$/g, '');
-    const copy = isSeoPage(page) ? { ...SEO_COPY[lang], ...PAGE_COPY[page][lang] } : SEO_COPY[lang];
+    // Any path no page owns is the "not found" page: its own title, and kept out of the index.
+    const notFound = !(PAGE_PATHS as readonly string[]).includes(page);
+    this.lastPath = path;
+    const own = isSeoPage(page) ? PAGE_COPY[page][lang] : this.pageCopy.get(page)?.[lang];
+    const base = own ? { ...SEO_COPY[lang], ...own } : SEO_COPY[lang];
+    const copy = notFound
+      ? { ...base, title: `${this.i18n.t('الصفحة غير موجودة', 'Page not found')} · CleanSpace` }
+      : base;
     const url = this.pageUrl(lang, path);
     const image = `${this.site}${OG_IMAGE_PATH}`;
 
     this.title.setTitle(copy.title);
 
     this.setName('description', copy.description);
-    this.setName('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    this.setName('robots', notFound ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
     // Apple's smart app banner — a download-driven site should always carry it.
     this.setName('apple-itunes-app', `app-id=${environment.appStoreId}`);
 

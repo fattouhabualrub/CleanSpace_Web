@@ -1,0 +1,78 @@
+<!-- /support — the approved redesign: quick answers with an instant search, then the two
+     addresses and a form that composes a ready email in the visitor's mail app. -->
+<div class="page cs-surface cs-page">
+<section class="spp"><div class="wrap">
+  <div class="spp-head">
+    <div class="eyebrow"><img src="img/ic/bubble.left.and.text.bubble.right.fill.svg" alt="">{{ i18n.t('الدعم', 'Support') }}</div>
+    <h1>{{ i18n.t('كيف نقدر نساعدك؟', 'How can we help?') }}</h1>
+    <p class="cs-lede">{{ i18n.t('جرّب الأجوبة السريعة أولاً — أغلب المشاكل لها حل بخطوة واحدة. وإن لم تجد ما تبحث عنه، راسلنا مباشرة.', 'Try the quick answers first — most problems have a one-step fix. If yours isn’t here, write to us directly.') }}</p>
+    <div class="spp-find"><img src="img/ic/magnifyingglass.svg" alt="">
+      <input type="search" autocomplete="off" [attr.placeholder]="i18n.t('ابحث عن مشكلتك…', 'Search your problem…')"
+             [attr.aria-label]="i18n.t('ابحث عن مشكلتك…', 'Search your problem…')" (input)="onSearch($any($event.target).value, list.children)"></div>
+  </div>
+
+  <div class="spp-qas" #list>
+    @for (a of answers; track $index; let i = $index) {
+      <details class="spp-qa" [hidden]="!shown()[i]">
+        <summary><span class="tile-ico" [style.--c]="a.color"><img [src]="'img/ic/' + a.icon + '.svg'" alt=""></span>
+          <b>{{ i18n.t(a.ar[0], a.en[0]) }}</b><img class="chev" src="img/ic/chevron.down.svg" alt=""></summary>
+        <p>{{ i18n.t(a.ar[1], a.en[1]) }}</p>
+        @if (a.link) {
+          @if (a.link.fragment) {
+            <a class="more" [routerLink]="i18n.to(a.link.to)" [fragment]="a.link.fragment">{{ i18n.t(a.link.ar, a.link.en) }}</a>
+          } @else {
+            <a class="more" [routerLink]="i18n.to(a.link.to)">{{ i18n.t(a.link.ar, a.link.en) }}</a>
+          }
+        }
+      </details>
+    }
+  </div>
+  @if (none()) {<p class="spp-none">{{ i18n.t('لا توجد إجابة مطابقة — راسلنا من النموذج بالأسفل.', 'No matching answer — write to us with the form below.') }}</p>}
+
+  <div class="spp-contact" id="contact">
+    <div>
+      <h2>{{ i18n.t('راسلنا', 'Write to us') }}</h2>
+      <p class="cs-lede">{{ i18n.t('نقرأ كل رسالة بأنفسنا، بالعربية أو بالإنجليزية.', 'We read every message ourselves, in Arabic or English.') }}</p>
+      <a class="spp-ch" href="mailto:support@cleaningspace.app"><span class="tile-ico" style="--c:var(--c-blue)"><img src="img/ic/wrench.and.screwdriver.fill.svg" alt=""></span>
+        <span><b>{{ i18n.t('الدعم الفني', 'Technical support') }}</b><span class="ad" dir="ltr">support&#64;cleaningspace.app</span></span></a>
+      <a class="spp-ch" href="mailto:info@cleaningspace.app"><span class="tile-ico" style="--c:var(--c-purple)"><img src="img/ic/envelope.fill.svg" alt=""></span>
+        <span><b>{{ i18n.t('استفسارات عامة وتعاون', 'General questions & partnerships') }}</b><span class="ad" dir="ltr">info&#64;cleaningspace.app</span></span></a>
+    </div>
+
+    <form class="spp-form" [class.sent]="sent()" (submit)="send(mailEl.value, msgEl.value, $event)" novalidate>
+      @if (sent()) {
+        <div class="spp-done" role="status"><span class="dck"><img src="img/ic/checkmark.svg" alt=""></span>
+          <h3>{{ i18n.t('رسالتك جاهزة في البريد', 'Your message is ready in Mail') }}</h3>
+          <p>{{ i18n.t('فتحنا تطبيق البريد والرسالة مكتوبة — اضغط «إرسال» فقط. لم يُفتح؟ راسلنا على support@cleaningspace.app', 'We opened your mail app with the message written — just press Send. Didn’t open? Email support@cleaningspace.app') }}</p>
+          <button class="cs-btn btn-ghost sm" type="button" (click)="sent.set(false); msgEl.value = ''">{{ i18n.t('رسالة جديدة', 'New message') }}</button></div>
+      }
+      <div [hidden]="sent()" class="spp-fields">
+        <div><span class="lbl">{{ i18n.t('عن ماذا تريد أن تكتب؟', 'What is it about?') }}</span>
+          <div class="spp-topics">
+            @for (t of topics; track $index; let i = $index) {
+              <button type="button" class="spp-topic" [attr.aria-pressed]="topic() === i" (click)="topic.set(i)"><img [src]="'img/ic/' + t.icon + '.svg'" alt="">{{ i18n.t(t.ar, t.en) }}</button>
+            }
+          </div></div>
+        <div [class.bad]="badMail()"><label for="spp-mail" class="lbl">{{ i18n.t('بريدك الإلكتروني', 'Your email') }}</label>
+          <input #mailEl id="spp-mail" type="email" autocomplete="email" dir="ltr" placeholder="you@example.com">
+          <span class="err">{{ i18n.t('اكتب بريداً صحيحاً لنرد عليك.', 'Enter a valid email so we can reply.') }}</span></div>
+        <div [class.bad]="badMsg()"><label for="spp-msg" class="lbl">{{ i18n.t('رسالتك', 'Your message') }}</label>
+          <textarea #msgEl id="spp-msg" [attr.placeholder]="i18n.t('اشرح ما حدث، وماذا كنت تتوقع أن يحدث.', 'Tell us what happened, and what you expected to happen.')"></textarea>
+          <span class="err">{{ i18n.t('اكتب رسالتك أولاً.', 'Write your message first.') }}</span></div>
+        @if (device()) {
+          <label class="spp-dev"><input type="checkbox" [checked]="withDevice()" (change)="withDevice.set($any($event.target).checked)">
+            <span>{{ i18n.t('أرفق معلومات جهازي لنفهم المشكلة أسرع:', 'Add my device details so we understand faster:') }} <code dir="ltr">{{ device() }}</code></span></label>
+        }
+        <button class="cs-btn btn-blue spp-send" type="submit"><img src="img/ic/envelope.fill.svg" alt="">{{ i18n.t('أرسل الرسالة', 'Send message') }}</button>
+        <p class="spp-hint">{{ i18n.t('سيفتح تطبيق البريد عندك والرسالة جاهزة — لا يُرسل شيء قبل أن تضغط «إرسال».', 'Your mail app opens with the message ready — nothing is sent until you press Send.') }}</p>
+      </div>
+    </form>
+  </div>
+
+  <div class="spp-more">
+    <a [routerLink]="i18n.to('/')" fragment="faq"><img src="img/ic/bubble.left.and.text.bubble.right.fill.svg" alt="">{{ i18n.t('الأسئلة الشائعة', 'FAQ') }}</a>
+    <a [routerLink]="i18n.to('/guides/iphone-storage-full')"><img src="img/ic/doc.text.magnifyingglass.svg" alt="">{{ i18n.t('الأدلة خطوة بخطوة', 'Step-by-step guides') }}</a>
+    <a [routerLink]="i18n.to('/')" fragment="privacy"><img src="img/ic/lock.shield.fill.svg" alt="">{{ i18n.t('الخصوصية', 'Privacy') }}</a>
+  </div>
+</div></section>
+</div>

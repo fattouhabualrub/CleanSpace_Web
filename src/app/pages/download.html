@@ -1,0 +1,163 @@
+<!-- /download — the approved redesign: one screen with the download box, a phone that plays the
+     download → scan → duplicates → free-space story, and an iPhone Storage card that follows it. -->
+<div class="page cs-surface cs-page">
+<section class="dlp" [class.won]="ph() >= Ph.Done">
+  <div class="wrap">
+    <div class="dlp-head">
+      <div class="dlp-hrow">
+        <h1><img class="dlp-bigic" src="icon-192.png" width="58" height="58" alt="CleanSpace">{{ i18n.t('حمّل CleanSpace واستعد مساحتك', 'Get CleanSpace and reclaim your space') }} <em>{{ i18n.t('في دقيقة', 'in a minute') }}</em></h1>
+      </div>
+      <div class="dlp-rate">
+        @if (rating.count >= minRatings) {
+          <span class="stars" role="img" [attr.aria-label]="ratingLabel()">@for (s of five; track $index) {<img src="img/ic/star.fill.svg" alt="">}</span>
+          <b aria-hidden="true">{{ rating.value.toFixed(1) }}</b>
+        }
+        <span class="dlp-pv"><i class="dlp-gd"></i>{{ i18n.t('على جهازك، بلا رفع ولا حساب', 'On your device. No uploads, no account.') }}</span>
+      </div>
+    </div>
+
+    <div class="dlp-stage">
+      <!-- The download box: one state per visitor. -->
+      <div class="dlp-panel dlp-act">
+        @if (redirecting()) {
+          <div class="dlp-opening" role="status"><span class="dlp-spin" aria-hidden="true"></span>{{ i18n.t('جارٍ فتح App Store…', 'Opening the App Store…') }}</div>
+          <p class="dlp-sub">{{ i18n.t('لحظة واحدة. إن لم يُفتح تلقائياً فسيظهر لك زر.', 'One moment. If it does not open on its own, a button will appear.') }}</p>
+        } @else if (platform() === 'ios' && tapOnly()) {
+          <h2>{{ i18n.t('حمّل CleanSpace', 'Get CleanSpace') }}</h2>
+          <p class="dlp-sub">{{ i18n.t('اضغط على الزر لتحميل CleanSpace من App Store.', 'Tap below to get CleanSpace on the App Store.') }}</p>
+          <div class="dlp-store"><app-appstore-badge size="lg" [eager]="true" [newTab]="false" placement="download_page_tap" [href]="storeUrl()" [extra]="trackParams()" /></div>
+          <div class="dlp-tip"><span class="dlp-ti"><img src="img/ic/globe.svg" alt=""></span><div>
+            <b>{{ i18n.t('الزر لم يفتح App Store؟', 'Button didn’t open the App Store?') }}</b>
+            <p>{{ i18n.t('أنت داخل متصفح التطبيق. اضغط ⋯ أعلى الشاشة وافتح الصفحة في المتصفح.', 'You’re in the app’s built-in browser. Tap ⋯ at the top and open the page in your browser.') }}</p>
+          </div></div>
+        } @else if (platform() === 'ios') {
+          <h2>{{ i18n.t('حمّل CleanSpace', 'Get CleanSpace') }}</h2>
+          <p class="dlp-sub">{{ i18n.t('لم يُفتح App Store تلقائياً؟ اضغط الزر أدناه.', 'The App Store did not open automatically? Tap the button below.') }}</p>
+          <div class="dlp-store"><app-appstore-badge size="lg" [eager]="true" [newTab]="false" placement="download_page_fallback" [href]="storeUrl()" [extra]="trackParams()" /></div>
+        } @else if (platform() === 'android') {
+          <h2>{{ i18n.t('CleanSpace متوفر على iPhone', 'CleanSpace is on iPhone') }}</h2>
+          <p class="dlp-sub">{{ i18n.t('التطبيق متوفر حالياً على iPhone فقط. انسخ الرابط وافتحه من آيفون.', 'The app is on iPhone only for now. Copy the link and open it on an iPhone.') }}</p>
+          <div class="dlp-link"><span class="ln" dir="ltr">cleaningspace.app/get</span>
+            <button class="dlp-copy" type="button" [class.done]="copied()" (click)="copyLink()"><img src="img/ic/square.on.square.fill.svg" alt=""><span>{{ copied() ? i18n.t('تم النسخ', 'Copied') : i18n.t('نسخ الرابط', 'Copy link') }}</span></button></div>
+          <div class="dlp-store"><app-appstore-badge placement="download_page_android" [href]="storeUrl()" [extra]="trackParams()" /></div>
+        } @else {
+          <h2>{{ i18n.t('امسح الرمز بكاميرا آيفونك', 'Scan with your iPhone camera') }}</h2>
+          <p class="dlp-sub">{{ i18n.t('سيفتح CleanSpace على App Store مباشرة.', 'It opens CleanSpace on the App Store.') }}</p>
+          <div class="dlp-qr">
+            <img class="dlp-qr-code" [src]="'qr/' + i18n.lang() + '.svg'" width="158" height="158" [alt]="i18n.t('رمز QR لتحميل CleanSpace', 'QR code to download CleanSpace')">
+            <img class="dlp-qr-logo" src="icon-192.png" width="38" height="38" alt="" aria-hidden="true">
+          </div>
+          <div class="dlp-or"><i></i>{{ i18n.t('أو', 'or') }}<i></i></div>
+          <div class="dlp-store"><app-appstore-badge placement="download_page_desktop" [href]="storeUrl()" [extra]="trackParams()" /></div>
+        }
+        <span class="dlp-os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }} • {{ i18n.t('مجاني', 'Free') }}</span>
+        <span class="dlp-help">{{ i18n.t('هل تواجه مشكلة في التحميل؟', 'Trouble downloading?') }} <a [routerLink]="i18n.to('/support')">{{ i18n.t('راسل الدعم', 'Contact support') }}</a></span>
+      </div>
+
+      <!-- The phone: its own story. -->
+      <div class="dlp-phcol" aria-hidden="true">
+        <div class="dlp-phone" [class.boot]="boot()" [class.snap]="snap()" [class.r1]="ph() >= Ph.Ring" [class.r2]="ph() >= Ph.Installed" [class.r3]="ph() >= Ph.Tap"
+             [class.r4]="ph() >= Ph.Open" [class.r5]="ph() >= Ph.Scan" [class.r6]="ph() >= Ph.Scanned" [class.r7]="ph() >= Ph.Review"
+             [class.r8]="ph() >= Ph.Marks" [class.r9]="ph() >= Ph.Press" [class.r10]="ph() >= Ph.Vanish" [class.r11]="ph() >= Ph.Done" [class.r12]="ph() >= Ph.Fade">
+          <div class="dlp-screen">
+            <div class="dlp-lay dlp-hs">
+              <div class="dlp-wg">
+                <div class="dlp-w wx"><b>{{ i18n.t('موقعي', 'My Location') }}</b><span class="deg" dir="ltr">24°</span><span class="sn"><img src="img/ic/sun.max.fill.svg" alt=""></span>
+                  <small>{{ i18n.t('مشمس', 'Sunny') }}</small><small dir="ltr">27° / 16°</small></div>
+                <div class="dlp-w cal"><span class="dn">{{ today().weekday }}</span><span class="dd">{{ today().day }}</span><small>{{ i18n.t('لا أحداث اليوم', 'No events today') }}</small></div>
+              </div>
+              <div class="dlp-grid">
+                @for (a of homeApps; track $index) {
+                  @if (a.slot) {
+                    <span class="dlp-app dlp-slot"><span class="dlp-ic cs"><img class="dlp-csic" src="icon-192.png" alt="">
+                      <span class="dlp-dl"><svg class="dlp-ring" viewBox="0 0 40 40"><circle class="trk" cx="20" cy="20" r="13"/><circle class="pr" cx="20" cy="20" r="13" pathLength="100"/></svg></span><i class="dlp-tap"></i></span>
+                      <small>@if (ph() >= Ph.Installed) {CleanSpace} @else { {{ i18n.t('تحميل…', 'Loading…') }} }</small></span>
+                  } @else {
+                    <span class="dlp-app"><span class="dlp-ic" [style.--c]="a.c"><img [src]="'img/ic/' + a.i + '.svg'" alt=""></span><small>{{ i18n.t(a.ar, a.en) }}</small></span>
+                  }
+                }
+              </div>
+              <div class="dlp-dots"><i class="on"></i><i></i><i></i></div>
+              <div class="dlp-search"><img src="img/ic/magnifyingglass.svg" alt="">{{ i18n.t('بحث', 'Search') }}</div>
+              <div class="dlp-dock">@for (d of dock; track $index) {<span class="dlp-ic" [style.--c]="d.c"><img [src]="'img/ic/' + d.i + '.svg'" alt=""></span>}</div>
+            </div>
+
+            <div class="dlp-lay dlp-app-l">
+              <div class="dlp-top">
+                <div class="dlp-lbl">{{ i18n.t('يمكن تحريره', 'Can be freed') }}</div>
+                <div class="dlp-num" dir="ltr">{{ num(found(), 1) }}<small>GB</small></div>
+                <div class="dlp-scan-t">@if (ph() >= Ph.Scanned) {<span class="ok">{{ i18n.t('اكتمل الفحص', 'Scan complete') }}</span>} @else { {{ i18n.t('جارٍ الفحص على جهازك…', 'Scanning on your device…') }} }</div>
+                <div class="dlp-prog"><i></i></div>
+              </div>
+              <div class="dlp-found">
+                @for (f of foundRows; track $index; let k = $index) {
+                  <div class="dlp-fr" [style.--k]="k"><span class="dlp-fi" [style.--c]="f.c"><img [src]="'img/ic/' + f.i + '.svg'" alt=""></span><b>{{ i18n.t(f.ar, f.en) }}</b><span class="gb" dir="ltr">{{ num(f.gb, 1) }} GB</span></div>
+                }
+              </div>
+              <div class="dlp-cbtn"><img src="img/ic/broom.fill.svg" alt="">{{ i18n.t('نظّف', 'Clean') }} <b dir="ltr">{{ num(28.4, 1) }} GB</b></div>
+            </div>
+
+            <div class="dlp-lay dlp-rev">
+              <div class="dlp-rv-h">{{ i18n.isRTL() ? '›' : '‹' }} {{ i18n.t('النتائج', 'Results') }}</div>
+              <div class="dlp-rv-t">{{ i18n.t('الصور المكررة', 'Duplicate photos') }}</div>
+              <div class="dlp-rv-s">{{ i18n.t('يحتفظ CleanSpace بالأفضل من كل مجموعة', 'CleanSpace keeps the best of each group') }}</div>
+              <div class="dlp-rv-grid">
+                @for (g of groups; track $index; let gi = $index) {
+                  @for (im of g; track $index; let j = $index) {
+                    <figure [class.best]="j === 0" [class.dup]="j > 0" [style.--k]="gi * 3 + j"><img [src]="'tiles/' + im + '.webp'" alt="" loading="lazy">
+                      <span class="bd">{{ j === 0 ? i18n.t('الأفضل', 'Best') : i18n.t('مكرر', 'Duplicate') }}</span></figure>
+                  }
+                }
+              </div>
+              <div class="dlp-rv-sum">{{ i18n.t('سيُحذف {n} صورة', '{n} photos will be deleted').replace('{n}', num(1284)) }} · <b dir="ltr">{{ num(28.4, 1) }} GB</b></div>
+              <div class="dlp-cbtn"><img src="img/ic/broom.fill.svg" alt="">{{ i18n.t('نظّف', 'Clean') }} <b dir="ltr">{{ num(28.4, 1) }} GB</b></div>
+            </div>
+
+            <div class="dlp-lay dlp-won">
+              @for (s of sparks; track $index) {<i class="dlp-spark" [style.--c]="s.c" [style.--x.px]="s.x" [style.--y.px]="s.y" [style.--d.s]="s.d"></i>}
+              <div class="dlp-ck"><img src="img/ic/checkmark.svg" alt=""></div>
+              <div class="t">{{ i18n.t('تم تحرير', 'Freed') }}</div>
+              <div class="big" dir="ltr">{{ num(28.4, 1) }}<small>GB</small></div>
+              <div class="dc">{{ i18n.t('حُذفت {n} صورة مكررة ومتشابهة', '{n} duplicate and similar photos deleted').replace('{n}', num(deleted())) }}</div>
+              <div class="s">{{ i18n.t('وما حذفته يبقى في «المحذوفة مؤخرًا» 30 يوماً.', 'Deleted items stay in Recently Deleted for 30 days.') }}</div>
+            </div>
+            <div class="isl"></div>
+            <div class="sb"><span class="tm">9:41</span><span></span><span class="ic">
+          <svg width="15" height="10" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx=".9"/><rect x="4.6" y="4.8" width="3" height="6.2" rx=".9"/><rect x="9.2" y="2.4" width="3" height="8.6" rx=".9"/><rect x="13.8" y="0" width="3" height="11" rx=".9"/></svg>
+          <svg width="14" height="10.5" viewBox="0 0 16 12" aria-hidden="true" stroke="currentColor" stroke-width=".5" stroke-linejoin="round"><path d="M.646 3.946A10.4 10.4 0 0 1 15.354 3.946L13.728 5.572A8.1 8.1 0 0 0 2.272 5.572Z"/><path d="M3.121 6.421A6.9 6.9 0 0 1 12.879 6.421L11.253 8.047A4.6 4.6 0 0 0 4.747 8.047Z"/><path d="M8 11.3L5.596 8.896A3.4 3.4 0 0 1 10.404 8.896Z"/></svg>
+          <svg width="24" height="11.5" viewBox="0 0 28 13" aria-hidden="true"><rect x=".5" y=".5" width="24" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".38"/><rect x="2" y="2" width="21" height="9" rx="2.4"/><path d="M26 4.6v3.8c.8-.3 1.35-1.05 1.35-1.9S26.8 4.9 26 4.6Z" fill-opacity=".45"/></svg>
+        </span></div>
+          </div>
+        </div>
+        <div class="dlp-strip">
+          @for (s of steps; track $index; let i = $index) {<span [class.on]="stepOn() === i" [class.ok]="i < stepsDone()"><i></i>{{ i18n.t(s.ar, s.en) }}</span>}
+        </div>
+      </div>
+
+      <!-- Like Settings › General › iPhone Storage. Only the photos band moves: the app never deletes apps or the system. -->
+      <div class="dlp-panel dlp-sc" [attr.data-ph]="card()" [class.snap]="snap()">
+        <div class="dlp-sc-top">
+          <div class="dlp-dev"><span class="di"><img src="img/ic/iphone.gen3.svg" alt=""></span><div><b>iPhone</b><small>{{ i18n.t('مساحة التخزين', 'Storage') }}</small></div></div>
+          <div class="dlp-used"><b dir="ltr">{{ num(used(), 1) }} / 128 GB</b><small>{{ i18n.t('مستخدمة', 'Used') }}</small></div>
+        </div>
+        <div class="dlp-bar">
+          <i class="p"><span class="sweep"></span></i><i class="a"></i><i class="m"></i><i class="s"></i>
+          <i class="f"><span class="pop" dir="ltr">+{{ num(freed(), 1) }} GB</span></i>
+          <span class="fly">@for (f of fly; track $index) {<img [src]="'tiles/' + f + '.webp'" alt="" loading="lazy">}</span>
+        </div>
+        <div class="dlp-lg">@for (g of legend; track $index) {<span><i [style.--c]="g.c"></i>{{ i18n.t(g.ar, g.en) }}</span>}</div>
+        <div class="dlp-status" aria-live="polite">
+          @switch (card()) {
+            @case (0) {<span class="z0"><i class="dot"></i>{{ i18n.t('المساحة شبه ممتلئة', 'Almost full') }}</span>}
+            @case (1) {<span class="z1"><i class="dot pulse"></i>{{ i18n.t('جارٍ الفحص على جهازك…', 'Scanning on your device…') }}</span>}
+            @case (2) {<span class="z2"><i class="dot pulse"></i>{{ i18n.t('جارٍ حذف المكرر والثقيل…', 'Deleting duplicates and heavy files…') }}</span>}
+            @default {<span class="z3"><span class="ok"><img src="img/ic/checkmark.svg" alt=""></span>{{ i18n.t('تم تحرير', 'Freed') }} <bdi dir="ltr">{{ num(28.4, 1) }} GB</bdi></span>}
+          }
+        </div>
+        <div class="dlp-sc-foot"><span>{{ i18n.t('مثال توضيحي · تتقلّص الصور والفيديوهات فقط', 'An example · only photos and videos shrink') }}</span>
+          <button class="dlp-replay" type="button" (click)="replay()"><img src="img/ic/arrow.uturn.backward.svg" alt="">{{ i18n.t('أعد التشغيل', 'Replay') }}</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>

@@ -1,11 +1,15 @@
 import {
+  ChangeDetectionStrategy,
+  ViewEncapsulation,
   Component,
+  DestroyRef,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  afterNextRender,
+  computed,
   inject,
   signal,
-  computed,
-  OnInit,
-  OnDestroy,
-  ChangeDetectionStrategy,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../services/i18n';
@@ -18,215 +22,305 @@ import {
   type Platform,
 } from '../services/app-links';
 import { AppStoreBadgeComponent } from '../components/appstore-badge';
-import { StorageBarComponent } from '../components/storage-bar';
 import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 import { APP_RATING } from '../core/seo/app-rating';
 import { MIN_RATINGS_SHOWN } from '../core/seo/structured-data.service';
 
+/** The phone story, in order. Each phase adds a class; the side card and the 1-2-3 strip follow it. */
+enum Ph { Idle, Ring, Installed, Tap, Open, Scan, Scanned, Review, Marks, Press, Vanish, Done, Fade }
+
+/** A plausible 128 GB iPhone: today 122 GB used; cleaning frees 28.4 GB, all of it photos and videos. */
+const USED = 122;
+const FREED = 28.4;
+const DELETED = 1284;
+/** How long the download ring takes to fill; the CSS boot animation uses the same 1.6 s. */
+const RING = 1600;
+
 /**
- * /download — a smart link for QR codes, bios, and campaigns.
+ * /download — the smart link for QR codes, bios and ads, in the approved redesign.
  *
- * On iOS we hand the visitor straight to the App Store. The redirect is
- * fire-and-forget: nothing tells us whether it worked, so we simply arm a timer
- * before leaving and, if the page is still alive when it fires, we surface a
- * manual button. Same if the visitor comes back from the store (bfcache
- * `pageshow`) — we show the button rather than firing the redirect a second time
- * and trapping them in a loop.
+ * The visitor's device decides the download box: on iOS the store opens by itself (a button
+ * appears only if it didn't), Messenger/Facebook's in-app browsers get the button straight away
+ * plus how to escape to a real browser, Android is told the app is iPhone-only (with a link to
+ * copy), and a computer gets a QR code to scan with the iPhone.
  *
- * Everywhere else there is nothing to redirect *to* (the app is iOS-only for
- * now), so we skip the redirect and just show the badge.
+ * Beside it a phone plays the whole story — the App Store download ring fills on the home screen,
+ * the app opens from its icon, scans, shows the duplicates it keeps and deletes, and frees the
+ * space — while an iPhone Storage card shrinks only the photos band (the app never touches apps
+ * or the system). The loop runs only while the stage is on screen and the tab is visible.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-download',
-  imports: [RouterLink, AppStoreBadgeComponent, StorageBarComponent],
-  template: `
-    <section class="section page-top">
-      <div class="container container--narrow">
-        <div class="dl">
-          <img class="dl__icon" src="icon-192.png" width="88" height="88" alt="CleanSpace">
-          <h1>{{ i18n.t('حمّل CleanSpace', 'Get CleanSpace') }}</h1>
-
-          <!-- Lede, then the action straight away, then the reason to want it:
-               the storage bars are persuasion, so they no longer stand between
-               the visitor and the button. -->
-          @if (redirecting()) {
-            <!-- Optimistic state: the store is (hopefully) opening right now. -->
-            <p class="dl__lede" role="status">
-              <span class="dl__spinner" aria-hidden="true"></span>
-              {{ i18n.t('جارٍ فتح App Store…', 'Opening the App Store…') }}
-            </p>
-            <p class="dl__hint">
-              {{ i18n.t('لحظة واحدة. إن لم يُفتح تلقائياً فسيظهر لك زر.',
-                        'One moment. If it does not open on its own, a button will appear.') }}
-            </p>
-          } @else if (platform() === 'ios' && tapOnly()) {
-            <!-- Messenger's browser ignores the automatic hand-off, so ask for the tap
-                 straight away instead of making the visitor wait for a fallback. -->
-            <p class="dl__lede">
-              {{ i18n.t('اضغط على الزر لتحميل CleanSpace من App Store.',
-                        'Tap below to get CleanSpace on the App Store.') }}
-            </p>
-          } @else if (platform() === 'ios') {
-            <p class="dl__lede">
-              {{ i18n.t('لم يُفتح App Store تلقائياً؟ اضغط الزر أدناه.',
-                        'The App Store did not open automatically? Tap the button below.') }}
-            </p>
-          } @else if (platform() === 'android') {
-            <p class="dl__lede">
-              {{ i18n.t('CleanSpace متوفر حالياً على iPhone وiPad فقط.',
-                        'CleanSpace is currently available on iPhone and iPad only.') }}
-            </p>
-          } @else {
-            <p class="dl__lede">
-              {{ i18n.t('CleanSpace تطبيق للجوال. افتح هذه الصفحة من جوالك، أو حمّله من App Store.',
-                        'CleanSpace is a mobile app. Open this page on your phone, or grab it from the App Store.') }}
-            </p>
-          }
-
-          @if (!redirecting()) {
-            @if (platform() === 'ios') {
-              <!-- Apple's official badge (not a home-made button), opening the store in
-                   the same tab, with this visit's campaign link and GA params. -->
-              <div class="dl__badges dl__cta">
-                <app-appstore-badge size="lg" [eager]="true" [newTab]="false"
-                                    [placement]="tapOnly() ? 'download_page_tap' : 'download_page_fallback'"
-                                    [href]="storeUrl()" [extra]="trackParams()" />
-              </div>
-            } @else if (platform() === 'desktop') {
-              <!-- On a computer the app can't be installed here, so the fastest
-                   path is the phone in the visitor's pocket: scan, land on the
-                   store. Each locale's code points at its own download page. -->
-              <div class="dl__scan">
-                <div class="dl__qr">
-                  <img class="dl__qr-code" [src]="'qr/' + i18n.lang() + '.svg'" width="144" height="144"
-                       [alt]="i18n.t('رمز QR لتحميل CleanSpace', 'QR code to download CleanSpace')">
-                  <img class="dl__qr-logo" src="icon-192.png" width="34" height="34" alt="" aria-hidden="true">
-                </div>
-                <div class="dl__scan-txt">
-                  <b>{{ i18n.t('امسح الرمز بكاميرا آيفونك', 'Scan with your iPhone camera') }}</b>
-                  <span>{{ i18n.t('سيفتح CleanSpace على App Store مباشرة.', 'It opens CleanSpace on the App Store.') }}</span>
-                  <app-appstore-badge placement="download_page_desktop" [href]="storeUrl()" [extra]="trackParams()" />
-                </div>
-              </div>
-            } @else {
-              <div class="dl__badges">
-                <app-appstore-badge placement="download_page_android" [href]="storeUrl()" [extra]="trackParams()" />
-              </div>
-            }
-          }
-
-          <!-- The real App Store rating, the same figures the home page shows. -->
-          @if (rating.count >= minRatings) {
-            <p class="dl__rating" [attr.aria-label]="ratingLabel()">
-              <span class="dl__stars" aria-hidden="true" [style.--fill.%]="rating.value * 20">★★★★★</span>
-              <b aria-hidden="true">{{ rating.value.toFixed(1) }}</b>
-              <span aria-hidden="true">App Store ({{ rating.count }})</span>
-            </p>
-          }
-
-          <app-storage-bar />
-
-          <p class="dl__foot">
-            {{ i18n.t('هل تواجه مشكلة في التحميل؟', 'Trouble downloading?') }}
-            <a routerLink="/support">{{ i18n.t('راسل الدعم', 'Contact support') }}</a>
-          </p>
-        </div>
-      </div>
-    </section>
-  `,
+  imports: [RouterLink, AppStoreBadgeComponent],
+  templateUrl: './download.html',
+  styleUrl: './download.scss',
+  // Global selectors (.cs .dlp-* / .spp-*), shipped with this page's chunk instead of the shared stylesheet.
+  encapsulation: ViewEncapsulation.None,
 })
 export class DownloadPageComponent implements OnInit, OnDestroy {
-  i18n = inject(I18n);
+  readonly i18n = inject(I18n);
   readonly analytics = inject(GoogleAnalyticsService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly rating = APP_RATING;
   readonly minRatings = MIN_RATINGS_SHOWN;
-  readonly platform = signal<Platform>('desktop');
+  readonly five = [0, 1, 2, 3, 4];
 
-  /** The store link for this visit: a campaign link when ?ct= is present (see storeUrlFor). */
+  // ── who is visiting ─────────────────────────────────────────────────────────
+  readonly platform = signal<Platform>('desktop');
   readonly storeUrl = signal(APP_STORE_URL);
-  /** The app whose built-in browser we're in, if any (Instagram, Messenger, …). */
   readonly inApp = signal<InAppBrowser>(null);
-  /**
-   * Meta's own in-app browsers: show the badge at once instead of an "Opening…"
-   * spinner. Messenger never follows the automatic hand-off; whether Facebook's
-   * browser does is not something we can rely on, so it gets the badge too (and
-   * we still try the redirect underneath it — see ngOnInit).
-   */
+  /** Meta's in-app browsers: the button at once (Messenger never follows the hand-off). */
   readonly tapOnly = computed(() => this.inApp() === 'messenger' || this.inApp() === 'facebook');
   private readonly campaign = signal<string | null>(null);
-
-  /** Extra GA4 params so ad traffic can be split by campaign and by in-app browser.
-   *  A computed (stable object) because it is bound into the badge's input. */
-  readonly trackParams = computed(() => ({
-    campaign_token: this.campaign() ?? '(none)',
-    in_app: this.inApp() ?? 'none',
-  }));
-
-  ratingLabel(): string {
-    return this.i18n
-      .t('تقييم {v} من 5 على App Store ({n} تقييم)', 'Rated {v} out of 5 on the App Store ({n} ratings)')
-      .replace('{v}', this.rating.value.toFixed(1))
-      .replace('{n}', String(this.rating.count));
-  }
+  readonly trackParams = computed(() => ({ campaign_token: this.campaign() ?? '(none)', in_app: this.inApp() ?? 'none' }));
   private readonly attempting = signal(false);
-
-  /** Only iOS auto-redirects: it's the one platform with a live store link. */
   readonly redirecting = computed(() => this.attempting() && this.platform() === 'ios');
+  readonly copied = signal(false);
+
+  // ── the phone story ─────────────────────────────────────────────────────────
+  readonly Ph = Ph;
+  readonly ph = signal<Ph>(Ph.Idle);
+  /** True for a frame while the story snaps back to the start, so nothing animates backwards. */
+  readonly snap = signal(false);
+  readonly found = signal(0);
+  readonly used = signal(USED);
+  readonly freed = signal(0);
+  readonly deleted = signal(0);
+  /** The calendar widget shows today, in the page's language. */
+  readonly today = signal({ day: '4', weekday: '' });
+  /** Side card: 0 almost full · 1 scanning · 2 deleting · 3 freed. */
+  readonly card = computed(() => { const p = this.ph(); return p >= Ph.Done ? 3 : p >= Ph.Vanish ? 2 : p >= Ph.Scan ? 1 : 0; });
+  /** 1-2-3 strip: which step is running (-1: none) and how many are done. */
+  readonly stepOn = computed(() => { const p = this.ph(); return p >= Ph.Done ? -1 : p >= Ph.Scanned ? 2 : p >= Ph.Open ? 1 : p >= Ph.Ring ? 0 : -1; });
+  readonly stepsDone = computed(() => { const p = this.ph(); return p >= Ph.Done ? 3 : p >= Ph.Scanned ? 2 : p >= Ph.Open ? 1 : 0; });
+
+  readonly groups = [
+    ['santorini', 'santorini', 'santorini'],
+    ['puppy', 'puppy', 'puppy'],
+    ['pyramids', 'pyramids2', 'pyramids3'],
+    ['kid-sea', 'kid-sea', 'blur-kid-sea'],
+  ];
+  readonly fly = ['santorini', 'puppy', 'maldives', 'pyramids2', 'kid-sea', 'eiffel'];
+  /** The home screen around the downloading icon: generic glyphs in Apple-like colours, iOS's own app names. */
+  readonly homeApps = [
+    { i: 'camera.fill', c: '#8E8E93', ar: 'الكاميرا', en: 'Camera' },
+    { i: 'photo.on.rectangle.fill', c: '#FF9F0A', ar: 'الصور', en: 'Photos' },
+    { i: 'map.fill', c: '#34C759', ar: 'الخرائط', en: 'Maps' },
+    { i: 'music.note', c: '#FF2D55', ar: 'الموسيقى', en: 'Music' },
+    { i: 'book.fill', c: '#FF9500', ar: 'الكتب', en: 'Books' },
+    { slot: true, i: '', c: '', ar: '', en: '' },
+    { i: 'timer', c: '#1C1C1E', ar: 'الساعة', en: 'Clock' },
+    { i: 'gearshape.fill', c: '#8E8E93', ar: 'الإعدادات', en: 'Settings' },
+  ];
+  readonly dock = [
+    { i: 'message.fill', c: '#30D158' }, { i: 'envelope.fill', c: '#0A84FF' }, { i: 'globe', c: '#0A84FF' }, { i: 'music.note', c: '#FF2D55' },
+  ];
+  /** What the scan finds. Sums to 28.4 GB, the figure the rest of the site uses. */
+  readonly foundRows = [
+    { i: 'video.fill', c: 'var(--c-purple)', ar: 'الفيديوهات الكبيرة', en: 'Large videos', gb: 11.2 },
+    { i: 'square.on.square.fill', c: 'var(--c-blue)', ar: 'الصور المكررة', en: 'Duplicate photos', gb: 6.4 },
+    { i: 'photo.on.rectangle.fill', c: 'var(--c-teal)', ar: 'الصور المتشابهة', en: 'Similar photos', gb: 5.8 },
+    { i: 'rectangle.stack.fill', c: 'var(--c-orange)', ar: 'اللقطات المتتابعة', en: 'Burst photos', gb: 2.4 },
+    { i: 'iphone.gen3', c: 'var(--c-green)', ar: 'السكرينشوت', en: 'Screenshots', gb: 1.3 },
+    { i: 'eye.fill', c: 'var(--c-pink)', ar: 'الصور غير الواضحة', en: 'Blurry photos', gb: 1.3 },
+  ];
+  readonly steps = [
+    { ar: 'تحميل', en: 'Install' }, { ar: 'فحص', en: 'Scan' }, { ar: 'تحرير', en: 'Free up' },
+  ];
+  readonly legend = [
+    { c: 'var(--c-red)', ar: 'الصور والفيديوهات', en: 'Photos & videos' }, { c: 'var(--c-orange)', ar: 'التطبيقات', en: 'Apps' },
+    { c: 'var(--c-green)', ar: 'الرسائل', en: 'Messages' }, { c: 'var(--c-grey)', ar: 'النظام', en: 'System' },
+  ];
+  readonly sparks = [
+    { c: 'var(--c-green)', x: -70, y: -60, d: 0 }, { c: 'var(--c-teal)', x: 64, y: -70, d: 0.05 }, { c: 'var(--c-yellow)', x: -84, y: 18, d: 0.1 },
+    { c: 'var(--c-blue)', x: 80, y: 10, d: 0.12 }, { c: 'var(--c-green)', x: -40, y: 74, d: 0.16 }, { c: 'var(--c-pink)', x: 46, y: 70, d: 0.2 },
+    { c: 'var(--c-teal)', x: 0, y: -92, d: 0.08 }, { c: 'var(--c-yellow)', x: 96, y: -36, d: 0.18 },
+  ];
+  readonly freedSize = FREED.toFixed(1);
 
   private timers: number[] = [];
-  // `pageshow` also fires on the very first load — only a bfcache restore
-  // (persisted) means the visitor is coming *back*, so only that cancels.
+  private rafs: number[] = [];
+  private running = false;
+  private firstRun = true;
+  /** True until the first loop ends: the ring is driven by a CSS animation from first paint. */
+  readonly boot = signal(true);
   private readonly onPageShow = (e: PageTransitionEvent) => { if (e.persisted) this.giveUp(); };
 
+  constructor() {
+    const destroy = inject(DestroyRef);
+    this.setToday();
+    afterNextRender(() => {
+      const root = this.host.nativeElement;
+      this.setToday();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.still(); return; }
+      // Start at once — the story is the page's hero, and waiting for the observer's first report
+      // left it frozen on browsers that deliver that report late. The observer only pauses the loop
+      // while the phone is off screen, and resumes it when it scrolls back in.
+      this.play();
+      const phone = root.querySelector('.dlp-phcol');
+      let io: IntersectionObserver | undefined;
+      if (phone && typeof IntersectionObserver !== 'undefined') {
+        io = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting && !this.running) this.play();
+          else if (!e.isIntersecting && this.running) this.stop();
+        }, { threshold: 0.1 });
+        io.observe(phone);
+      }
+      const vis = () => { if (document.hidden) this.stop(); else if (!this.running && (!phone || this.inView(phone))) this.play(); };
+      document.addEventListener('visibilitychange', vis);
+      addEventListener('resize', this.origin);
+      destroy.onDestroy(() => {
+        io?.disconnect();
+        document.removeEventListener('visibilitychange', vis);
+        removeEventListener('resize', this.origin);
+        this.stop();
+      });
+    });
+  }
+
+  // ── visitor logic (unchanged from the previous page) ───────────────────────
   ngOnInit(): void {
     if (typeof window === 'undefined') return;
-
     const platform = detectPlatform();
     this.platform.set(platform);
-
-    // ?ct=<campaign> (e.g. from an ad) turns the store link into an App Store
-    // Connect campaign link, so downloads are counted per campaign.
+    // ?ct=<campaign> (e.g. from an ad) turns the store link into an App Store Connect campaign link.
     const params = new URLSearchParams(window.location.search);
     this.campaign.set(params.get('ct'));
     this.storeUrl.set(storeUrlFor(this.campaign()));
     this.inApp.set(detectInAppBrowser());
 
-    // iOS is the only platform with a live store link, so it's the only one we redirect.
     if (platform !== 'ios') return;
-    // Messenger ignores the automatic hand-off: the badge is shown straight away instead.
+    // Messenger ignores the automatic hand-off: the button is shown straight away instead.
     if (this.inApp() === 'messenger') return;
     const target = this.storeUrl();
-
-    // Facebook's browser: the badge is already on screen (tapOnly), so no spinner —
-    // but the hand-off is still tried, in case this version of the app follows it.
     if (!this.tapOnly()) this.attempting.set(true);
-    // Most iOS visitors never see a button — they're handed straight to the store —
-    // so without this the page's real conversions would go uncounted. Sent before
-    // navigating, and tagged trigger:'auto' so it can be split from real taps.
-    // Scans of the desktop QR code arrive with ?ref=qr, so they can be counted apart.
+    // Most iOS visitors never see a button, so count the automatic hand-off (QR scans arrive with ?ref=qr).
     const viaQr = params.get('ref') === 'qr';
     this.analytics.downloadClick(viaQr ? 'download_page_qr' : 'download_page_auto', 'auto', this.trackParams());
-    // Hand off immediately — no delay, no intermediate paint the visitor has to sit
-    // through. The "opening…" state below only ever shows if the browser is slow to
-    // act on this or ignores it outright.
     window.location.href = target;
     if (this.tapOnly()) return;
-    // If we're still here after this, the hand-off didn't take — show the button.
-    this.timers.push(window.setTimeout(() => this.giveUp(), 1800));
-    // Returning from the store restores this page from bfcache; don't re-fire.
+    // Still here after this? The hand-off didn't take — show the button. Coming back from the
+    // store restores this page from bfcache; don't fire the redirect again.
+    window.setTimeout(() => this.giveUp(), 1800);
     window.addEventListener('pageshow', this.onPageShow);
   }
 
   ngOnDestroy(): void {
-    this.timers.forEach(clearTimeout);
     if (typeof window !== 'undefined') window.removeEventListener('pageshow', this.onPageShow);
   }
 
-  private giveUp(): void {
-    this.timers.forEach(clearTimeout);
-    this.timers = [];
-    this.attempting.set(false);
+  private giveUp(): void { this.attempting.set(false); }
+
+  ratingLabel(): string {
+    return this.i18n
+      .t('تقييم {v} من 5 على App Store', 'Rated {v} out of 5 on the App Store')
+      .replace('{v}', this.rating.value.toFixed(1));
+  }
+
+  /** "1,284" with the language's own separators but Latin digits, like every other figure on the site. */
+  num(n: number, digits = 0): string {
+    return new Intl.NumberFormat(`${this.i18n.lang()}-u-nu-latn`, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
+  }
+
+  async copyLink(): Promise<void> {
+    try { await navigator.clipboard.writeText('https://cleaningspace.app/get'); } catch { /* the link is on screen anyway */ }
+    this.copied.set(true);
+    window.setTimeout(() => this.copied.set(false), 1800);
+  }
+
+  // ── the story ───────────────────────────────────────────────────────────────
+  private play(): void {
+    // The very first run picks up where the CSS-only ring (started at first paint, before any script)
+    // has got to, so the page moves from the first frame and nothing restarts when the script arrives.
+    let skip = 0;
+    if (this.firstRun) {
+      this.firstRun = false;
+      const paint = performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? performance.now();
+      skip = Math.max(0, Math.min(performance.now() - paint, RING));
+    } else {
+      this.reset();
+    }
+    this.origin();
+    this.running = true;
+    const at = (ms: number, fn: () => void) => this.timers.push(window.setTimeout(fn, Math.max(0, ms - skip)));
+    at(0, () => this.ph.set(Ph.Ring));                  // the App Store ring fills on the home screen
+    at(RING + 150, () => this.ph.set(Ph.Installed));
+    at(RING + 450, () => this.ph.set(Ph.Tap));
+    at(RING + 700, () => this.ph.set(Ph.Open));         // the app grows out of its icon
+    at(RING + 1150, () => { this.ph.set(Ph.Scan); this.count(this.found, 0, FREED, 2000); });
+    at(RING + 3300, () => this.ph.set(Ph.Scanned));
+    at(RING + 3650, () => this.ph.set(Ph.Review));      // the duplicates screen slides in
+    at(RING + 4000, () => this.ph.set(Ph.Marks));       // «Best» / «Duplicate»
+    at(RING + 5500, () => this.ph.set(Ph.Press));
+    at(RING + 5750, () => {                             // duplicates vanish, the photos band shrinks
+      this.ph.set(Ph.Vanish);
+      this.count(this.used, USED, USED - FREED, 1400);
+      this.count(this.freed, 0, FREED, 1400);
+    });
+    at(RING + 6600, () => { this.ph.set(Ph.Done); this.count(this.deleted, 0, DELETED, 1500); });
+    at(RING + 10400, () => this.ph.set(Ph.Fade));
+    at(RING + 10850, () => { if (this.running) this.play(); });
+  }
+
+  replay(): void {
+    if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.play();
+  }
+
+  private stop(): void { this.running = false; this.reset(); }
+
+  private reset(): void {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.rafs.forEach(cancelAnimationFrame); this.rafs = [];
+    this.snap.set(true);
+    this.boot.set(false);
+    this.ph.set(Ph.Idle);
+    this.found.set(0); this.used.set(USED); this.freed.set(0); this.deleted.set(0);
+    // Two frames to apply the reset without transitions; the timer covers browsers that hold frames back.
+    requestAnimationFrame(() => requestAnimationFrame(() => this.snap.set(false)));
+    this.timers.push(window.setTimeout(() => this.snap.set(false), 50));
+  }
+
+  /** Reduced motion: the finished state, nothing moving. */
+  private still(): void {
+    this.ph.set(Ph.Done);
+    this.found.set(FREED); this.used.set(USED - FREED); this.freed.set(FREED); this.deleted.set(DELETED);
+  }
+
+  private count(sig: { set(v: number): void }, from: number, to: number, ms: number): void {
+    const t0 = performance.now();
+    const step = (t: number) => {
+      const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      sig.set(from + (to - from) * e);
+      if (p < 1) this.rafs.push(requestAnimationFrame(step));
+    };
+    this.rafs.push(requestAnimationFrame(step));
+  }
+
+  /** The app opens from where its icon sits on the home screen. */
+  private readonly origin = () => {
+    const root = this.host.nativeElement;
+    const icon = root.querySelector('.dlp-slot .dlp-ic');
+    const screen = root.querySelector('.dlp-screen');
+    const phone = root.querySelector<HTMLElement>('.dlp-phone');
+    if (!icon || !screen || !phone) return;
+    const a = icon.getBoundingClientRect(), b = screen.getBoundingClientRect();
+    phone.style.setProperty('--ox', `${a.left + a.width / 2 - b.left}px`);
+    phone.style.setProperty('--oy', `${a.top + a.height / 2 - b.top}px`);
+  };
+
+  private inView(el: Element): boolean {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight;
+  }
+
+  private setToday(): void {
+    const d = new Date(), lang = this.i18n.lang();
+    this.today.set({
+      day: new Intl.NumberFormat(`${lang}-u-nu-latn`).format(d.getDate()),
+      weekday: new Intl.DateTimeFormat(`${lang}-u-nu-latn`, { weekday: 'long' }).format(d),
+    });
   }
 }

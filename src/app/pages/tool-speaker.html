@@ -1,0 +1,100 @@
+<!-- Tool page: Speaker Cleaner (approved prototype: docs/studies/website/speaker.html in the app repo). -->
+<div class="page cs-surface cs-page">
+<div class="wrap">
+  <nav class="crumbs" [attr.aria-label]="i18n.t('مسار الصفحة', 'Breadcrumb')"><a [routerLink]="i18n.to('/')">{{ i18n.t('الرئيسية', 'Home') }}</a><span><a [routerLink]="i18n.to('/')" fragment="tools">{{ i18n.t('الأدوات', 'Tools') }}</a></span><span>{{ i18n.t('منظّف السماعة', 'Speaker Cleaner') }}</span></nav>
+  <div class="t-hero">
+    <div>
+      <div class="eyebrow" style="margin:18px 0 0"><img src="img/ic/wrench.and.screwdriver.fill.svg" alt="">{{ i18n.t('الأدوات', 'Tools') }} <span class="new">{{ i18n.t('جديد', 'New') }}</span></div>
+      <h1>{{ i18n.t('منظّف السماعة: أخرج الماء والغبار من سماعة الآيفون', 'Speaker Cleaner: get water and dust out of your iPhone speaker') }}</h1>
+      <p class="cs-lede">{{ i18n.t('إذا صار صوت الآيفون ضعيفًا أو مكتومًا بعد الماء، شغّل منظّف السماعة في CleanSpace: نغمة 165 هرتز لمدة 30 ثانية تهزّ السماعة فتطرد الماء والرطوبة، ونغمة 200 هرتز تخلخل الغبار والوبر. بعدها يشغّل مقطعًا موسيقيًا قصيرًا لتسمع النتيجة.', 'If your iPhone sounds weak or muffled after water, run the Speaker Cleaner in CleanSpace: a 165 Hz tone for 30 seconds shakes the speaker and pushes out water and moisture, and a 200 Hz tone shakes loose dust and lint. Then a short music clip plays so you can hear the result.') }}</p>
+      <div class="t-cta"><app-appstore-badge placement="tool_speaker_hero" tone="black" [eager]="true" /><a class="cs-btn btn-ghost" [routerLink]="[]" fragment="how"><img class="sym" style="--s:13px" src="img/ic/play.fill.svg" alt="">{{ i18n.t('كيف يعمل', 'How it works') }}</a></div>
+      <ul class="t-facts"><li><img src="img/ic/timer.svg" alt="">{{ i18n.t('30 ثانية', '30 seconds') }}</li><li><img src="img/ic/wifi.slash.svg" alt="">{{ i18n.t('بدون إنترنت', 'Works offline') }}</li><li><img src="img/ic/speaker.wave.3.fill.svg" alt="">{{ i18n.t('السماعة وسماعات الرأس', 'Speaker and headphones') }}</li></ul>
+    </div>
+    <div class="sp" csLive [class.dusty]="mode() === 'dust'" [class.playing]="playing()">
+      <div class="seg" role="tablist" [attr.aria-label]="i18n.t('نوع التنظيف', 'Cleaning type')">
+        <button type="button" role="tab" [class.on]="mode() === 'water'" [attr.aria-selected]="mode() === 'water'" (click)="mode.set('water')"><img src="img/ic/drop.fill.svg" alt="">{{ i18n.t('إزالة الماء', 'Water Cleaning') }}</button>
+        <button type="button" role="tab" [class.on]="mode() === 'dust'" [attr.aria-selected]="mode() === 'dust'" (click)="mode.set('dust')"><img src="img/ic/aqi.medium.svg" alt="">{{ i18n.t('إزالة الغبار', 'Dust Cleaning') }}</button>
+      </div>
+      <div class="spx" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="grille"></span><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i></div>
+      <div class="hz"><b>{{ mode() === 'water' ? 165 : 200 }}</b>Hz<span>· 30 s</span></div>
+      <button class="cs-btn btn-blue" type="button" (click)="preview()"><img src="img/ic/speaker.wave.3.fill.svg" alt="">{{ failed() ? i18n.t('تعذّر التشغيل، جرّب مرة ثانية', "Couldn't play, try again") : playing() ? i18n.t('جارٍ التشغيل…', 'Playing…') : i18n.t('اسمع النغمة', 'Hear the tone') }}</button>
+      <small>{{ i18n.t('معاينة 3 ثوانٍ. ارفع صوت الجهاز لتسمعها؛ التنظيف الكامل 30 ثانية من التطبيق.', 'A 3-second preview. Turn your volume up to hear it; the full 30-second clean is in the app.') }}</small>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" style="padding-bottom:72px">
+  <article class="g-main" style="max-width:none">
+    <section class="g-sec" id="how" style="margin-top:0"><h2>{{ i18n.t('كيف يعمل', 'How it works') }}</h2>
+      <p class="muted">{{ i18n.t('أربع خطوات قبل أن تبدأ، كما تظهر داخل التطبيق.', 'Four steps before you start, as the app shows them.') }}</p>
+      <div class="t-steps">
+        <div class="t-step"><div class="ic"><span class="n">1</span><img src="img/ic/iphone.gen3.svg" alt=""></div><div><b>{{ i18n.t('اقلب الهاتف على وجهه', 'Turn the phone face down') }}</b><br><span>{{ i18n.t('وجّه الشاشة نحو الأرض ليتقطّر الماء إلى الخارج.', 'Point the screen at the floor so the water can drip out.') }}</span></div></div>
+        <div class="t-step"><div class="ic"><span class="n">2</span><img src="img/ic/speaker.wave.3.fill.svg" alt=""></div><div><b>{{ i18n.t('ارفع الصوت إلى أقصى حد', 'Turn the volume all the way up') }}</b><br><span>{{ i18n.t('اضغط زر رفع الصوت حتى يصل الصوت إلى أقصى مستوى.', 'Press the volume-up button until the volume is at maximum.') }}</span></div></div>
+        <div class="t-step"><div class="ic"><span class="n">3</span><img src="img/ic/headphones.svg" alt=""></div><div><b>{{ i18n.t('افصل Bluetooth وسماعات الرأس', 'Disconnect Bluetooth and headphones') }}</b><br><span>{{ i18n.t('يجب أن تُشغَّل النغمة عبر سماعة الهاتف نفسه.', 'The tone has to play through the phone\'s own speaker.') }}</span></div></div>
+        <div class="t-step"><div class="ic"><span class="n">4</span><img src="img/ic/timer.svg" alt=""></div><div><b>{{ i18n.t('ابقَ ثابتًا لمدة 30 ثانية', 'Hold still for 30 seconds') }}</b><br><span>{{ i18n.t('أبقِ الهاتف ثابتًا أثناء تشغيل النغمة.', 'Keep the phone steady while the tone plays.') }}</span></div></div>
+      </div>
+      <p class="after"><img src="img/ic/sparkles.svg" alt="">{{ i18n.t('بعد انتهاء الجلسة يشغّل CleanSpace مقطعًا موسيقيًا قصيرًا لتسمع إن رجع الصوت واضحًا.', 'When the session ends, CleanSpace plays a short music clip so you can hear whether the sound is clear again.') }}</p>
+    </section>
+
+    <section class="g-sec" id="modes"><h2>{{ i18n.t('وضعان للتنظيف', 'Two cleaning modes') }}</h2>
+      <div class="modes">
+        <div class="mode"><span class="tile-ico" style="--c:#0A84FF;--s:18px"><img src="img/ic/drop.fill.svg" alt=""></span><h3>{{ i18n.t('إزالة الماء', 'Water Cleaning') }}</h3><p>{{ i18n.t('يطرد الماء والرطوبة. نغمة منخفضة تهزّ غشاء السماعة فتدفع القطرات إلى الخارج.', 'Pushes out water and moisture. A low tone shakes the speaker membrane so the drops are pushed out.') }}</p><span class="spec"><b>165</b>Hz · 30 s</span></div>
+        <div class="mode"><span class="tile-ico" style="--c:#FF9F0A;--s:22px"><img src="img/ic/aqi.medium.svg" alt=""></span><h3>{{ i18n.t('إزالة الغبار', 'Dust Cleaning') }}</h3><p>{{ i18n.t('يُخلخل الغبار والوبر من فتحات السماعة بنغمة أعلى قليلًا.', 'Shakes loose dust and lint from the speaker openings with a slightly higher tone.') }}</p><span class="spec"><b>200</b>Hz · 30 s</span></div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="headphones"><h2>{{ i18n.t('وينظّف سماعات الرأس كمان', 'It cleans headphones too') }}</h2>
+      <div class="hp">
+        <div><p class="muted" style="font-size:16.5px;line-height:1.8">{{ i18n.t('اختر «سماعات الرأس» بدل سماعة الهاتف، والنغمة تشتغل عبر السماعات الموصولة بالكابل أو Bluetooth.', 'Choose Headphones instead of the phone speaker, and the tone plays through headphones connected by cable or Bluetooth.') }}</p>
+          <div class="warn"><span class="wi"><img src="img/ic/exclamationmark.triangle.fill.svg" alt="" style="width:14px"></span><span>{{ i18n.t('لا تضع سماعات الرأس أبدًا أثناء التنظيف — النغمة عالية.', 'Never wear headphones during cleaning — the tone is loud.') }}</span></div></div>
+        <ol><li><img src="img/ic/headphones.svg" alt=""><span>{{ i18n.t('وصّل سماعات الرأس', 'Connect your headphones') }}<small>{{ i18n.t('بالكابل أو عبر Bluetooth.', 'Plug them in or connect them over Bluetooth.') }}</small></span></li>
+            <li><img src="img/ic/ear.trianglebadge.exclamationmark.svg" alt=""><span>{{ i18n.t('أخرجها من أذنيك', 'Take them out of your ears') }}<small>{{ i18n.t('قبل أن تبدأ النغمة.', 'Before the tone starts.') }}</small></span></li>
+            <li><img src="img/ic/timer.svg" alt=""><span>{{ i18n.t('ابقَ ثابتًا لمدة 30 ثانية', 'Hold still for 30 seconds') }}<small>{{ i18n.t('أبقِ السماعات ثابتة أثناء تشغيل النغمة.', 'Keep the headphones steady while the tone plays.') }}</small></span></li></ol>
+      </div>
+    </section>
+
+    <section class="g-sec" id="without"><h2>{{ i18n.t('بدون تطبيق؟', 'Without an app?') }}</h2>
+      <div class="nowhere"><img src="img/ic/applewatch.svg" alt=""><p>{{ i18n.t('ما في خيار مدمج بالآيفون لطرد الماء من السماعة، بعكس Apple Watch اللي فيها «قفل الماء». بدون تطبيق، اترك الجهاز يجف بالهواء ووجّه السماعة للأسفل. ولا تحطه بالأرز: Apple نفسها تنصح بعدم ذلك.', 'iPhone has no built-in way to eject water from the speaker, unlike Apple Watch with its Water Lock. Without an app, let the phone air-dry with the speaker facing down. Don\'t put it in rice: Apple itself advises against it.') }}</p></div>
+    </section>
+
+    <section class="g-sec" id="limits"><h2>{{ i18n.t('متى لا يكفي هذا؟', 'When this isn\'t enough') }}</h2>
+      <ul class="dots" style="margin:0;display:flex;flex-direction:column;gap:10px">
+        <li>{{ i18n.t('إذا ضل الصوت ضعيفًا بعد عدة جلسات، فالسبب غالبًا مش ماء على السماعة. راجع دعم Apple.', 'If the sound is still weak after several sessions, the cause is probably not water on the speaker. Contact Apple Support.') }}</li>
+        <li>{{ i18n.t('منظّف السماعة يخرج الماء والغبار من فتحات السماعة فقط، ولا يصلح أضرار الماء داخل الجهاز.', 'The Speaker Cleaner only clears water and dust from the speaker openings; it can\'t fix water damage inside the phone.') }}</li>
+      </ul>
+    </section>
+
+    <section class="g-sec" id="faq"><h2>{{ i18n.t('أسئلة شائعة', 'FAQ') }}</h2>
+      <div class="cs-faq" style="margin-top:6px">
+        <details open><summary>{{ i18n.t('كم تستغرق الجلسة؟', 'How long does a session take?') }}<img src="img/ic/chevron.down.svg" alt=""></summary><p>{{ i18n.t('مدة كل جلسة 30 ثانية، وبعدها مقطع موسيقي قصير لتتأكد من الصوت.', 'Each session plays for 30 seconds, followed by a short music clip to check the sound.') }}</p></details>
+        <details><summary>{{ i18n.t('هل يحتاج إنترنت؟', 'Does it need the internet?') }}<img src="img/ic/chevron.down.svg" alt=""></summary><p>{{ i18n.t('لا. النغمة تتولّد على جهازك، ويعمل حتى بدون اتصال.', 'No. The tone is generated on your device, so it works even offline.') }}</p></details>
+        <details><summary>{{ i18n.t('هل يعمل مع AirPods وسماعات الرأس؟', 'Does it work with AirPods and headphones?') }}<img src="img/ic/chevron.down.svg" alt=""></summary><p>{{ i18n.t('نعم، مع السماعات الموصولة بالكابل أو Bluetooth. أخرجها من أذنيك أثناء التنظيف لأن النغمة عالية.', 'Yes, with headphones connected by cable or Bluetooth. Take them out of your ears while cleaning, because the tone is loud.') }}</p></details>
+      </div>
+    </section>
+
+    <section class="g-sec" id="more"><h2>{{ i18n.t('أدوات وأدلة قريبة', 'Related tools and guides') }}</h2>
+      <div class="related">
+        <a class="rel" [routerLink]="i18n.to('/')" fragment="tools"><img src="img/ic/speedometer.svg" alt=""><b>{{ i18n.t('سرعة الإنترنت: التنزيل والرفع والبينغ بضغطة', 'Internet Speed: download, upload and ping in a tap') }}</b><span class="more">{{ i18n.t('صفحة الأداة', 'Tool page') }}</span></a>
+        <a class="rel" [routerLink]="i18n.to('/guides/iphone-storage-full')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('ذاكرة الآيفون ممتلئة؟ هكذا تحرّر المساحة بدون iCloud', 'iPhone storage full? How to free up space without iCloud') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
+        <a class="rel" [routerLink]="i18n.to('/')" fragment="sources"><img src="img/ic/rectangle.stack.fill.svg" alt=""><b>{{ i18n.t('نظّف حسب المصدر', 'Clean by source') }}</b><span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span></a>
+      </div>
+    </section>
+  </article>
+</div>
+
+<section id="get" style="padding-top:0;padding-bottom:clamp(56px,8vw,96px)"><div class="wrap">
+  <div class="cs-cta" csLive>
+    <div class="cta-in">
+      <img class="mark dk" src="img/mark.png" alt=""><img class="mark lt" src="img/mark-blue.png" alt="">
+      <h2>{{ i18n.t('جاهز تستعيد مساحتك؟', 'Ready to reclaim your space?') }}</h2>
+      <p class="cs-lede" style="margin-top:0">{{ i18n.t('نزّل CleanSpace وابدأ التنظيف اليوم.', 'Download CleanSpace and start cleaning today.') }}</p>
+      <app-appstore-badge placement="tool_speaker_cta" tone="black" />
+      <span class="os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }}</span>
+    </div>
+  </div>
+</div></section>
+
+<div class="sticky-get" [class.show]="showBar()"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt="">
+  <div><b>{{ i18n.t('منظّف السماعة في CleanSpace', 'Speaker Cleaner in CleanSpace') }}</b><span>{{ i18n.t('30 ثانية، بدون إنترنت', '30 seconds, works offline') }}</span></div>
+  <a class="cs-btn btn-blue sm" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('tool_speaker_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
+</div>

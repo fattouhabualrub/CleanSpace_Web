@@ -15,7 +15,8 @@ the old og-image. One frame, one source of truth.
 Usage:  python3 scripts/build-screens.py [name …]
         With no arguments every screen is rebuilt; naming one or more keys from
         SCREENS rebuilds only those.
-Output: public/screens/<name>_<lang>.webp
+Output: public/screens/<name>_<lang>_<scheme>.webp (1040 px), plus 720 and 480 px copies
+        in public/screens/720 and /480 for the srcset (see core/shots.ts).
 """
 
 from __future__ import annotations
@@ -32,14 +33,16 @@ HOME = Path.home()
 # (language, scheme) -> source folder. A scheme that has no folder simply isn't
 # emitted, and the site falls back to the one that is — see SCREEN_VARIANTS.
 #
-# To add a capture: run the app on the simulator in that language with
-# Settings ▸ Appearance set to match, grab the screens listed in SCREENS under
-# the same file names, and point a new entry here at the folder.
+# The December 2026 captures (the redesigned app, on an iPhone 17 Pro simulator whose library holds
+# only free Unsplash photos the owner picked). To add a capture: run the app in that language with
+# `-appLanguage <ar|en> -appearanceMode <dark|light>`, grab the screens listed in SCREENS under the
+# same file names, and point a new entry here at the folder.
+SHOTS = HOME / "Pictures" / "CleanSpace" / "site-screens"
 SRC = {
-    ("en", "dark"): HOME / "Desktop" / "CleanSpace-Screenshots",
-    ("en", "light"): HOME / "Desktop" / "CleanSpace-Screenshots-English-Light",
-    ("ar", "dark"): HOME / "Desktop" / "CleanSpace-Screenshots-Arabic",
-    ("ar", "light"): HOME / "Desktop" / "CleanSpace-Screenshots-Arabic-Light",
+    ("en", "dark"): SHOTS / "en-dark",
+    ("en", "light"): SHOTS / "en-light",
+    ("ar", "dark"): SHOTS / "ar-dark",
+    ("ar", "light"): SHOTS / "ar-light",
 }
 
 # Generated so the app never asks for a variant that was never built.
@@ -52,28 +55,19 @@ BEZEL = 30
 # Final rendered width in device pixels (2x of the largest CSS size we use).
 TARGET_W = 1040
 QUALITY = 82
+# Smaller copies for the srcset; a decoded 1040 px frame costs ~9 MB, too much for a phone tab.
+SMALL_W = (720, 480)
 
-# name -> source file stem, shared by both locales.
+# name -> source file stem, shared by both locales. The first six are the frames the home page tour shows; the rest illustrate guides.
 SCREENS = {
-    "home": "02b-home-after-scan",
-    "categories": "03-home-categories",
-    "duplicates": "06-duplicate-photos",
-    "similar": "40-similar-photos-fixed",
-    "blurry": "09-blurry-photos",
-    "screenshots": "10-screenshots",
-    "swipe": "13-swipe-mode",
-    "contacts": "14-contacts",
-    "contact-merge": "15-contact-duplicates",
-    "files": "17-files-docs-populated",
-    "vault": "18-secret-vault",
-    "video": "20-video-compression",
-    "live": "22-convert-live-photos",
-    "albums": "23-albums-tab",
-    "collections": "24-collection-detail",
-    "widgets": "27-widgets-tab",
-    "memories": "38-on-this-day",
-    "history": "30-cleaning-history",
-    "settings": "28-settings-tab",
+    "home": "home",
+    "duplicates": "duplicates",
+    "swipe": "swipe",
+    "video": "video",
+    "vault": "vault",
+    "memories": "memories",
+    # The WhatsApp album (Albums tab), for the WhatsApp guide.
+    "whatsapp": "whatsapp",
 }
 
 
@@ -159,6 +153,10 @@ def main(only: list[str] | None = None) -> int:
             img = img.resize((TARGET_W, round(img.height * scale)), Image.LANCZOS)
             dest = OUT / f"{name}_{lang}_{scheme}.webp"
             img.save(dest, "WEBP", quality=QUALITY, method=6)
+            for w in SMALL_W:
+                (OUT / str(w)).mkdir(exist_ok=True)
+                img.resize((w, round(img.height * w / img.width)), Image.LANCZOS) \
+                   .save(OUT / str(w) / dest.name, "WEBP", quality=QUALITY, method=6)
             produced[(lang, scheme)] = produced.get((lang, scheme), 0) + 1
             written += 1
             print(f"  {dest.relative_to(ROOT)}  {dest.stat().st_size // 1024} KB")

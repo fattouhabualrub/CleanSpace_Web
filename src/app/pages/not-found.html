@@ -1,0 +1,22 @@
+<!-- Not found (approved prototype: docs/studies/website/404.html in the app repo). -->
+<div class="page cs-surface cs-page">
+<section class="nf"><div class="wrap">
+  <div class="nf-code" aria-label="404"><span>4</span><span class="nf-drive"><img class="dk" src="img/drive-red.png" alt=""><img class="lt" src="img/drive-red-light.png" alt=""></span><span>4</span></div>
+  <h1>{{ i18n.t('الصفحة غير موجودة', 'Page not found') }}</h1>
+  <p class="cs-lede">{{ i18n.t('ربما تغيّر رابطها أو حُذفت. حتى سلة المحذوفات ما فيها شيء، فجرّب واحدة من هذه الصفحات.', 'Its link may have changed, or it was removed. Even the trash is empty, so try one of these pages.') }}</p>
+  <div class="nf-actions"><a class="cs-btn btn-blue" [routerLink]="i18n.to('/')">{{ i18n.t('العودة إلى الرئيسية', 'Back to home') }}</a><a class="cs-btn btn-ghost" [routerLink]="i18n.to('/download')">{{ i18n.t('حمّل التطبيق', 'Get the app') }}</a></div>
+  <nav class="nf-links" [attr.aria-label]="i18n.t('صفحات الموقع', 'Site pages')">
+    <a class="nf-link" [routerLink]="i18n.to('/')"><span class="tile-ico" style="--c:var(--c-blue)"><img src="img/ic/house.fill.svg" alt=""></span>{{ i18n.t('الرئيسية', 'Home') }}</a>
+    <a class="nf-link" [routerLink]="i18n.to('/')" fragment="features"><span class="tile-ico" style="--c:var(--c-purple)"><img src="img/ic/sparkles.svg" alt=""></span>{{ i18n.t('الميزات', 'Features') }}</a>
+    <a class="nf-link" [routerLink]="i18n.to('/')" fragment="pricing"><span class="tile-ico" style="--c:var(--c-green)"><img src="img/ic/tag.fill.svg" alt=""></span>{{ i18n.t('الأسعار', 'Pricing') }}</a>
+    <a class="nf-link" [routerLink]="i18n.to('/')" fragment="guides"><span class="tile-ico" style="--c:var(--c-orange)"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""></span>{{ i18n.t('الأدلة', 'Guides') }}</a>
+    <a class="nf-link" [routerLink]="i18n.to('/support')"><span class="tile-ico" style="--c:var(--c-teal)"><img src="img/ic/bubble.left.and.text.bubble.right.fill.svg" alt=""></span>{{ i18n.t('الدعم', 'Support') }}</a>
+  </nav>
+  <div class="nf-guides"><h2>{{ i18n.t('أكثر الأدلة قراءة', 'Most-read guides') }}</h2><div class="guides">
+    <a class="guide" [routerLink]="i18n.to('/guides/iphone-storage-full')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('ذاكرة الآيفون ممتلئة؟ هكذا تحرّر المساحة بدون iCloud', 'iPhone storage full? How to free up space without iCloud') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/delete-duplicate-photos')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('كيف تحذف الصور المكررة والمتشابهة من الآيفون', 'How to delete duplicate and similar photos on iPhone') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/whatsapp-storage')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('واتساب يملأ ذاكرة الآيفون؟ هكذا تحذف صوره وتوقف حفظها', 'WhatsApp filling up your iPhone? How to delete its photos and stop saving them') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/tools/speaker-cleaner')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('منظّف السماعة: أخرج الماء والغبار من سماعة الآيفون', 'Speaker Cleaner: get water and dust out of your iPhone speaker') }}</span></a>
+  </div></div>
+</div></section>
+</div>

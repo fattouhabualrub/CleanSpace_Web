@@ -18,4 +18,4 @@ export const APP_SHORT_NAME = 'CleanSpace';
  * filename would otherwise keep serving the old card. Bump it whenever
  * public/og-image.png is redrawn.
  */
-export const OG_IMAGE_PATH = '/og-image.png?v=6';
+export const OG_IMAGE_PATH = '/og-image.png?v=7';
