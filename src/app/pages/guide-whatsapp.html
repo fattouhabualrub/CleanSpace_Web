@@ -94,7 +94,7 @@
           <li>{{ i18n.t('اضغط زر «حذف • توفير» ثم أكّد في نافذة iOS. وإن لم تكن متأكدًا، ضعها جانبًا في «ألبوم المراجعة».', 'Tap the Delete • free button, then confirm in the iOS prompt. Not sure? Set them aside in the Review Album instead.') }}</li>
         </ol>
       </div>
-      <div class="inline-cta"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><div><b>{{ i18n.t('اعرف كم يأخذ ألبوم واتساب عندك', 'See how much your WhatsApp album takes') }}</b><span>{{ i18n.t('الفحص مجاني، وأول ١٠٠ ميغابايت من الحذف مجانًا بلا اشتراك.', 'The scan is free, and the first 100 MB of deleting is free with no subscription.') }}</span></div><app-appstore-badge placement="guide_wa_inline" tone="black" /></div>
+      <div class="inline-cta"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><div><b>{{ i18n.t('اعرف كم يأخذ ألبوم واتساب عندك', 'See how much your WhatsApp album takes') }}</b><span>{{ i18n.t('الفحص مجاني، وأول ١٠٠ ميغابايت من الحذف مجانًا بلا اشتراك.', 'The scan is free, and the first 100 MB of deleting is free with no subscription.') }}</span></div><app-appstore-badge [href]="storeUrl()" placement="guide_wa_inline" tone="black" /></div>
     </section>
 
     <section class="g-sec" id="s5">
@@ -133,7 +133,7 @@
       <div class="related">
         <a class="rel" [routerLink]="i18n.to('/guides/delete-duplicate-photos')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('كيف تحذف الصور المكررة والمتشابهة من الآيفون', 'How to delete duplicate and similar photos on iPhone') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
         <a class="rel" [routerLink]="i18n.to('/guides/iphone-storage-full')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('ذاكرة الآيفون ممتلئة؟ هكذا تحرّر المساحة بدون iCloud', 'iPhone storage full? How to free up space without iCloud') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
-        <a class="rel" [routerLink]="i18n.to('/tools/speaker-cleaner')"><img src="img/ic/speaker.wave.3.fill.svg" alt=""><b>{{ i18n.t('منظّف السماعة: أخرج الماء والغبار من سماعة الآيفون', 'Speaker Cleaner: get water and dust out of your iPhone speaker') }}</b><span class="more">{{ i18n.t('صفحة الأداة', 'Tool page') }}</span></a>
+        <a class="rel" [routerLink]="i18n.to('/guides/compress-iphone-video')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('كيف تصغّر حجم الفيديو على الآيفون دون أن تخسر الجودة', 'How to shrink videos on iPhone without losing quality') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
       </div>
     </section>
   </article>
@@ -142,7 +142,7 @@
     <nav class="toc"><h4>{{ i18n.t('في هذه الصفحة', 'On this page') }}</h4><ol>
       @for (s of sections; track s.id) {<li><a [routerLink]="[]" [fragment]="s.id" [class.on]="active() === s.id">{{ i18n.t(s.ar, s.en) }}</a></li>}
     </ol></nav>
-    <div class="side-app"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><b>{{ i18n.t('اعرف حجم ألبوم واتساب', 'See the size of your WhatsApp album') }}</b><span>{{ i18n.t('افحص جهازك مجانًا قبل أن تحذف أي شيء.', 'Scan your iPhone for free before you delete anything.') }}</span><app-appstore-badge placement="guide_wa_side" tone="black" /></div>
+    <div class="side-app"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><b>{{ i18n.t('اعرف حجم ألبوم واتساب', 'See the size of your WhatsApp album') }}</b><span>{{ i18n.t('افحص جهازك مجانًا قبل أن تحذف أي شيء.', 'Scan your iPhone for free before you delete anything.') }}</span><app-appstore-badge [href]="storeUrl()" placement="guide_wa_side" tone="black" /></div>
   </aside>
 </div>
 
@@ -152,7 +152,7 @@
       <img class="mark dk" src="img/mark.png" alt=""><img class="mark lt" src="img/mark-blue.png" alt="">
       <h2>{{ i18n.t('جاهز تستعيد مساحتك؟', 'Ready to reclaim your space?') }}</h2>
       <p class="cs-lede" style="margin-top:0">{{ i18n.t('نزّل CleanSpace وابدأ التنظيف اليوم.', 'Download CleanSpace and start cleaning today.') }}</p>
-      <app-appstore-badge placement="guide_wa_cta" tone="black" />
+      <app-appstore-badge [href]="storeUrl()" placement="guide_wa_cta" tone="black" />
       <span class="os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }}</span>
     </div>
   </div>
@@ -160,5 +160,5 @@
 
 <div class="sticky-get" [class.show]="showBar()"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt="">
   <div><b>{{ i18n.t('افحص جهازك مجانًا', 'Scan your iPhone for free') }}</b><span>{{ i18n.t('أول ١٠٠ ميغابايت بلا اشتراك', 'First 100 MB, no subscription') }}</span></div>
-  <a class="cs-btn btn-blue sm" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('guide_wa_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
+  <a class="cs-btn btn-blue sm" [href]="storeUrl()" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('guide_wa_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
 </div>

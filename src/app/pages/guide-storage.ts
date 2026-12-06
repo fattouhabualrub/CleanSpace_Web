@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRe
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../services/i18n';
-import { APP_STORE_URL } from '../services/app-links';
+import { APP_STORE_URL, storeUrlFor } from '../services/app-links';
 import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 import { AppStoreBadgeComponent } from '../components/appstore-badge';
 import { LiveDirective } from '../directives/live';
@@ -32,6 +32,8 @@ export class GuideStorageComponent {
   readonly i18n = inject(I18n);
   readonly analytics = inject(GoogleAnalyticsService);
   readonly APP_STORE_URL = APP_STORE_URL;
+  /** This guide's App Store campaign link (web_storage_<lang>), so App Analytics shows which guide brought first downloads. */
+  readonly storeUrl = computed(() => storeUrlFor(`web_storage_${this.i18n.lang()}`));
   readonly waLogo: SafeHtml = inject(DomSanitizer).bypassSecurityTrustHtml(BRAND_LOGOS.whatsapp);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 

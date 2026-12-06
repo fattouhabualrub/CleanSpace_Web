@@ -1,0 +1,46 @@
+/* Video guide styles: loaded with this page only (unencapsulated, scoped by .cs .gv-*).
+   The shared guide layout (.g-*, .ways, .path, .answer, .cs-faq…) lives in styles/_cs.scss. */
+.cs .gv-bars{display:flex;flex-direction:column;gap:10px;margin-top:14px;background:var(--c-card);border-radius:20px;padding:16px}
+.cs .gv-bar{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;gap:12px;align-items:center}
+.cs .gv-bar .lb{font-weight:700;font-size:14px;text-align:start}
+.cs .gv-bar .tr{height:12px;border-radius:6px;background:var(--c-track);overflow:hidden}
+.cs .gv-bar .tr i{display:block;height:100%;background:linear-gradient(90deg,#BF5AF2,#FF375F);border-radius:6px}
+.cs .gv-bar b{font-size:14px;text-align:end}
+.cs .gv-note{display:flex;gap:10px;align-items:flex-start;background:var(--c-warn-bg);border-radius:16px;padding:12px 14px;margin-top:14px}
+.cs .gv-note.tip{background:var(--c-card)}
+.cs .gv-note img{width:18px;filter:var(--c-ink);margin-top:3px;flex:0 0 auto}
+.cs .gv-note p{font-size:14.5px;line-height:1.65}
+.cs .gv-steps{list-style:decimal;margin:14px 0 0;padding-inline-start:22px;display:flex;flex-direction:column;gap:10px}
+.cs .gv-steps li{line-height:1.7}
+.cs .gv-steps li::marker{color:var(--c-blue);font-weight:800}
+.cs .gv-calc{margin-top:14px;background:var(--c-card);border-radius:20px;padding:16px}
+.cs .gv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cs .gv-chip{border:0;border-radius:99px;padding:8px 14px;background:var(--c-card2);color:var(--c-fg);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.cs .gv-chip.on{background:var(--c-blue);color:#fff}
+.cs .gv-chip:focus-visible{outline:3px solid var(--c-blue);outline-offset:2px}
+.cs .gv-range{display:block;margin-bottom:14px}
+.cs .gv-range span{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:8px}
+.cs .gv-range b{color:var(--c-blue)}
+.cs .gv-range input{width:100%;accent-color:#0A84FF}
+.cs .gv-out{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cs .gv-out div{background:var(--c-card2);border-radius:14px;padding:12px 14px;min-width:0}
+.cs .gv-out small{display:block;color:var(--c-sub);font-size:13px;font-weight:600}
+.cs .gv-out b{font-size:24px;font-weight:800;white-space:nowrap}
+.cs .gv-out .save b{color:var(--c-green-text)}
+.cs .gv-cap{margin-top:10px;color:var(--c-sub);font-size:13px;line-height:1.6}
+.cs .gv-limit{margin-top:14px;color:var(--c-sub);font-size:14px;line-height:1.6}
+.cs .gv-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.cs .gv-lv{background:var(--c-card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cs .gv-lv b{font-size:22px;font-weight:800;color:var(--c-blue)}
+.cs .gv-lv span{color:var(--c-sub);font-size:14px;line-height:1.6}
+.cs .gv-howto{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
+.cs .gv-shot{margin:0}
+.cs .gv-shot img{width:100%;height:auto;display:block}
+.cs .gv-howto .gv-steps{margin-top:6px}
+@media (max-width:640px){
+  .cs .gv-bar{grid-template-columns:84px minmax(0,1fr) 78px}
+  .cs .gv-levels{grid-template-columns:1fr}
+  .cs .gv-out b{font-size:19px}
+  .cs .gv-howto{grid-template-columns:1fr}
+  .cs .gv-shot{max-width:240px;margin-inline:auto}
+}

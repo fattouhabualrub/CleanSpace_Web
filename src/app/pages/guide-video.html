@@ -1,0 +1,148 @@
+<!-- Guide: compress video on iPhone (approved prototype: docs/studies/website/guide-video.html in the app repo). -->
+<div class="page cs-surface cs-page">
+<div class="wrap">
+  <nav class="crumbs" [attr.aria-label]="i18n.t('مسار الصفحة', 'Breadcrumb')"><a [routerLink]="i18n.to('/')">{{ i18n.t('الرئيسية', 'Home') }}</a><span><a [routerLink]="i18n.to('/')" fragment="guides">{{ i18n.t('الأدلة', 'Guides') }}</a></span><span>{{ i18n.t('ضغط الفيديو', 'Compress video') }}</span></nav>
+  <header class="g-head">
+    <h1>{{ i18n.t('كيف تصغّر حجم الفيديو على الآيفون دون أن تخسر الجودة', 'How to shrink videos on iPhone without losing quality') }}</h1>
+    <div class="g-meta"><b><img class="dk" src="img/mark.png" alt=""><img class="lt" src="img/mark-blue.png" alt="">{{ i18n.t('فريق CleanSpace', 'CleanSpace team') }}</b><i></i><span>{{ i18n.t('آخر تحديث', 'Last updated') }} {{ updated() }}</span><i></i><span>{{ i18n.t('٦ دقائق قراءة', '6 min read') }}</span><i></i><span>{{ i18n.t('iOS 16 وأحدث', 'iOS 16 and later') }}</span></div>
+  </header>
+</div>
+
+<div class="wrap g-layout">
+  <article class="g-main">
+    <section class="answer" aria-labelledby="ans">
+      <h2 id="ans">{{ i18n.t('الجواب باختصار', 'The short answer') }}</h2>
+      <p>{{ i18n.t('الفيديو أكثر ما يملأ الآيفون: دقيقة واحدة بدقة 4K و60 إطارًا تأخذ نحو 400 ميغابايت، مقابل نحو 60 ميغابايت بدقة 1080p و30 إطارًا. لتصوّر بحجم أصغر من الآن، اختر دقة أقل من الإعدادات ‹ الكاميرا ‹ تسجيل الفيديو، واجعل «التنسيقات» على «كفاءة عالية». أما الفيديوهات الموجودة فليس في تطبيق الصور زر لضغطها: يمكنك قصّها، أو تصديرها بدقة أقل من iMovie المجاني، أو ضغطها في CleanSpace بالنسبة التي تختارها مع بقاء الصوت كما هو. ابدأ دائمًا بأكبر الفيديوهات، ثم أفرغ «المحذوفة مؤخرًا».', 'Video is what fills an iPhone most: one minute in 4K at 60 fps takes about 400 MB, versus about 60 MB in 1080p at 30 fps. To record smaller from now on, pick a lower resolution in Settings › Camera › Record Video and set Formats to High Efficiency. For videos you already have, there’s no compress button in Photos: you can trim them, export them at a lower resolution from the free iMovie app, or compress them in CleanSpace at the level you choose, with the sound kept as it is. Always start with the largest videos, then empty Recently Deleted.') }}</p>
+    </section>
+
+    <details class="toc-m" #tocM><summary>{{ i18n.t('في هذه الصفحة', 'On this page') }}<img src="img/ic/chevron.down.svg" alt=""></summary><ol>
+      @for (s of sections; track s.id) {<li><a [routerLink]="[]" [fragment]="s.id" (click)="tocM.open = false">{{ i18n.t(s.ar, s.en) }}</a></li>}
+    </ol></details>
+
+    <section class="g-sec" id="s1">
+      <h2><span class="n">1</span>{{ i18n.t('لماذا يأخذ الفيديو كل هذه المساحة؟', 'Why video takes so much space') }}</h2>
+      <p>{{ i18n.t('الحجم يتحدد بالدقة وعدد الإطارات في الثانية. هذه تقديرات آبل لدقيقة واحدة بتنسيق «كفاءة عالية»:', 'Size depends on resolution and frames per second. These are Apple’s estimates for one minute in the High Efficiency format:') }}</p>
+      <div class="gv-bars">
+        @for (r of rates; track r.id) {
+          <div class="gv-bar"><span class="lb" dir="ltr">{{ r.id }}</span><span class="tr"><i [style.width]="barWidth(r.mb)"></i></span><b dir="ltr">≈ {{ r.mb }} MB</b></div>
+        }
+      </div>
+      <div class="gv-note"><img src="img/ic/exclamationmark.triangle.fill.svg" alt=""><p>{{ i18n.t('وضع ProRes في هواتف Pro أكبر بكثير: نحو 1.7 غيغابايت للدقيقة بدقة HD، ونحو 6 غيغابايت بدقة 4K. استخدمه للمونتاج الاحترافي فقط.', 'ProRes on Pro iPhones is far bigger: about 1.7 GB a minute in HD and about 6 GB in 4K. Use it for professional editing only.') }}</p></div>
+    </section>
+
+    <section class="g-sec" id="s2">
+      <h2><span class="n">2</span>{{ i18n.t('صوّر بحجم أصغر من الآن', 'Record smaller from now on') }}</h2>
+      <p>{{ i18n.t('هذا لا يصغّر الفيديوهات القديمة، لكنه يمنع المشكلة من التكرار.', 'This won’t shrink old videos, but it stops the problem coming back.') }}</p>
+      <ol class="gv-steps">
+        <li>{{ i18n.t('افتح الإعدادات ‹ الكاميرا ‹ تسجيل الفيديو، واختر 1080p HD بمعدل 30 إطارًا للاستخدام اليومي. احتفظ بـ4K للحظات الخاصة.', 'Open Settings › Camera › Record Video and choose 1080p HD at 30 fps for everyday use. Keep 4K for special moments.') }}</li>
+        <li>{{ i18n.t('من الإعدادات ‹ الكاميرا ‹ التنسيقات، اختر «كفاءة عالية»: يحفظ الصور والفيديو بحجم أصغر بكثير من «الأكثر توافقًا»، وبالجودة نفسها تقريبًا.', 'In Settings › Camera › Formats, choose High Efficiency: it saves photos and video much smaller than Most Compatible, at about the same quality.') }}</li>
+      </ol>
+      <div class="path"><span>{{ i18n.t('الإعدادات', 'Settings') }}</span><i>›</i><span>{{ i18n.t('الكاميرا', 'Camera') }}</span><i>›</i><span>{{ i18n.t('تسجيل الفيديو', 'Record Video') }}</span></div>
+    </section>
+
+    <section class="g-sec" id="s3">
+      <h2><span class="n">3</span>{{ i18n.t('اعثر على أكبر الفيديوهات', 'Find the largest videos') }}</h2>
+      <p>{{ i18n.t('فيديو واحد طويل قد يساوي مئات الصور، فابدأ به.', 'One long video can equal hundreds of photos, so start there.') }}</p>
+      <div class="ways"><div class="way"><h3><img src="img/ic/gearshape.fill.svg" alt="">{{ i18n.t('بدون تطبيق', 'Without an app') }}</h3><p>{{ i18n.t('تطبيق الصور لا يرتّب الفيديوهات حسب الحجم. أحيانًا يقترح الآيفون «مراجعة الفيديوهات الشخصية» في الإعدادات ‹ عام ‹ تخزين iPhone ‹ الصور، وفيها الفيديوهات مرتبة من الأكبر.', 'The Photos app doesn’t sort videos by size. Sometimes your iPhone suggests Review Personal Videos in Settings › General › iPhone Storage › Photos, with videos sorted largest first.') }}</p></div>
+        <div class="way app"><h3><img class="dk" src="img/mark.png" alt=""><img class="lt" src="img/mark-blue.png" alt="">{{ i18n.t('مع CleanSpace', 'With CleanSpace') }}</h3><p>{{ i18n.t('شاشة «فيديوهات» ترتّبها من الأكبر حجمًا، وعلى كل فيديو حجمه وكم ستوفّر تقريبًا إن ضغطته. الفحص والترتيب مجانيان.', 'The Videos screen sorts them largest first, and each video shows its size and roughly how much you’d save by compressing it. The scan and the sorting are free.') }}</p></div></div>
+    </section>
+
+    <section class="g-sec" id="try">
+      <h2>{{ i18n.t('احسب: كم يأخذ تصويرك في سنة؟', 'Estimate: how much your recording takes in a year') }}</h2>
+      <p class="muted">{{ i18n.t('اختر دقة التصوير، وحرّك المؤشر حسب ما تصوّره أسبوعيًا تقريبًا.', 'Pick your recording resolution and move the slider to roughly how much you record each week.') }}</p>
+      <div class="gv-calc">
+        <div class="gv-chips" role="group" [attr.aria-label]="i18n.t('دقة التصوير', 'Recording resolution')">
+          @for (r of rates; track r.id) {<button type="button" class="gv-chip" [class.on]="rate() === r.mb" [attr.aria-pressed]="rate() === r.mb" dir="ltr" (click)="rate.set(r.mb)">{{ r.id }}</button>}
+        </div>
+        <label class="gv-range"><span>{{ i18n.t('دقائق فيديو أسبوعيًا', 'Minutes of video a week') }} <b dir="ltr">{{ minutes() }}</b></span><input type="range" min="1" max="60" [value]="minutes()" (input)="onMinutes($event)"></label>
+        <div class="gv-out" aria-live="polite">
+          <div><small>{{ i18n.t('في سنة بهذه الدقة', 'In a year at this resolution') }}</small><b dir="ltr">{{ gb(yearMb()) }}</b></div>
+          <div class="save"><small>{{ i18n.t('توفّر لو صوّرت 1080p · 30', 'You’d save at 1080p · 30') }}</small><b dir="ltr">{{ gb(saveMb()) }}</b></div>
+        </div>
+        <p class="gv-cap">{{ i18n.t('تقديرات آبل لدقيقة الفيديو بتنسيق «كفاءة عالية»؛ الحجم الفعلي يختلف حسب المشهد.', 'Apple’s per-minute estimates in the High Efficiency format; actual size depends on the scene.') }}</p>
+      </div>
+    </section>
+
+    <section class="g-sec" id="s4">
+      <h2><span class="n">4</span>{{ i18n.t('صغّر الفيديوهات بدون تطبيق', 'Shrink videos without an app') }}</h2>
+      <div class="ways">
+        <div class="way"><h3><img src="img/ic/hand.draw.fill.svg" alt="">{{ i18n.t('قصّ الأجزاء الزائدة', 'Trim the extra parts') }}</h3><p>{{ i18n.t('افتح الفيديو في تطبيق الصور، اضغط «تحرير» واسحب طرفي الشريط، ثم اختر «حفظ الفيديو كمقطع جديد» واحذف الأصل. أما «حفظ الفيديو» فيبقي الأصل محفوظًا للتراجع، فلا يوفّر مساحة.', 'Open the video in Photos, tap Edit and drag the ends of the timeline, then choose Save Video as New Clip and delete the original. Save Video keeps the original for undo, so it saves no space.') }}</p></div>
+        <div class="way"><h3><img src="img/ic/video.fill.svg" alt="">{{ i18n.t('صدّره بدقة أقل', 'Export it at a lower resolution') }}</h3><p>{{ i18n.t('في تطبيق iMovie المجاني من آبل: أنشئ مشروعًا بالفيديو، ثم شاركه واختر دقة أقل (720p أو 1080p) واحفظه، واحذف الأصل.', 'In Apple’s free iMovie app: make a project with the video, then share it, choose a lower resolution (720p or 1080p) and save it, and delete the original.') }}</p></div>
+      </div>
+      <div class="gv-note tip"><img src="img/ic/bubble.left.and.text.bubble.right.fill.svg" alt=""><p>{{ i18n.t('إن كان الهدف الإرسال فقط: واتساب يضغط الفيديو تلقائيًا عند الإرسال، إلا إذا أرسلته بجودة HD أو كمستند. لكن هذا لا يوفّر مساحة على جوالك.', 'If you only want to send it: WhatsApp compresses videos automatically when sending, unless you send them in HD or as a document. That doesn’t save space on your phone, though.') }}</p></div>
+    </section>
+
+    <section class="g-sec" id="s5">
+      <h2><span class="n">5</span>{{ i18n.t('اضغط الفيديو مع CleanSpace', 'Compress video with CleanSpace') }}</h2>
+      <div class="gv-howto">
+        <figure class="gv-shot"><img [src]="shots.src('video')" [attr.srcset]="shots.srcset('video', 720)" sizes="240px" loading="lazy" [alt]="i18n.t('شاشة الفيديوهات في CleanSpace مرتبة من الأكبر حجمًا', 'The Videos screen in CleanSpace, sorted largest first')"></figure>
+        <ol class="gv-steps">
+          <li>{{ i18n.t('افتح CleanSpace، ثم «فيديوهات» من الرئيسية أو من تبويب «الأدوات». تظهر الفيديوهات من الأكبر حجمًا.', 'Open CleanSpace, then Videos from Home or the Tools tab. Videos appear largest first.') }}</li>
+          <li>{{ i18n.t('اضغط أي فيديو: تختار نسبة الضغط 20% أو 50% أو 80%، وترى «ستوفر حوالي» قبل أن تبدأ.', 'Tap any video: choose 20%, 50% or 80% compression, and see You’ll save about before you start.') }}</li>
+          <li>{{ i18n.t('اضغط «ابدأ الضغط». تُحفظ النسخة الأصغر بالتاريخ والموقع نفسيهما، وينتقل الأصل إلى «المحذوفة مؤخرًا» بعد تأكيدك في نافذة iOS.', 'Tap Start Compression. The smaller copy is saved with the same date and location, and the original moves to Recently Deleted once you confirm in the iOS prompt.') }}</li>
+          <li>{{ i18n.t('إن كان الفيديو مضغوطًا أصلًا، يخبرك التطبيق «لن يصغر أكثر» بدل أن يضيّع وقتك.', 'If a video is already efficient, the app tells you Won’t get smaller instead of wasting your time.') }}</li>
+        </ol>
+      </div>
+      <p class="gv-limit">{{ i18n.t('ضغط الفيديو ميزة ضمن اشتراك CleanSpace. أما فحص الفيديوهات وترتيبها حسب الحجم فمجاني.', 'Video compression is part of the CleanSpace subscription. Scanning your videos and sorting them by size is free.') }}</p>
+      <div class="inline-cta"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><div><b>{{ i18n.t('اعرف أكبر الفيديوهات عندك', 'See your largest videos') }}</b><span>{{ i18n.t('الفحص مجاني، ويرتّب فيديوهاتك من الأكبر مع التوفير المتوقع لكل واحد.', 'The scan is free and sorts your videos largest first, with the expected saving for each one.') }}</span></div><app-appstore-badge [href]="storeUrl()" placement="guide_video_inline" tone="black" /></div>
+    </section>
+
+    <section class="g-sec" id="s6">
+      <h2><span class="n">6</span>{{ i18n.t('هل يخسر الفيديو جودته؟', 'Does the video lose quality?') }}</h2>
+      <div class="gv-levels">
+        <div class="gv-lv"><b dir="ltr">20%</b><span>{{ i18n.t('فرق لا يكاد يُلاحظ. مناسب لفيديوهات تريد الاحتفاظ بها بأفضل شكل.', 'A difference you’ll hardly notice. Good for videos you want to keep looking their best.') }}</span></div>
+        <div class="gv-lv"><b dir="ltr">50%</b><span>{{ i18n.t('نصف الحجم، ويبقى واضحًا على شاشة الجوال. الخيار المتوازن.', 'Half the size, still sharp on a phone screen. The balanced choice.') }}</span></div>
+        <div class="gv-lv"><b dir="ltr">80%</b><span>{{ i18n.t('أصغر حجم، ويخفّض الدقة إلى 720p، فيظهر الفرق على الشاشات الكبيرة.', 'The smallest size; it lowers the resolution to 720p, so the difference shows on big screens.') }}</span></div>
+      </div>
+      <p style="margin-top:14px">{{ i18n.t('في كل المستويات لا يُعاد ترميز الصوت أبدًا، ويبقى فيديو HDR بتقنية HDR. وللفيديوهات المهمة جدًا، احتفظ بنسخة أصلية على الكمبيوتر أو في iCloud قبل الضغط القوي.', 'At every level the sound is never re-encoded, and HDR video stays HDR. For really important videos, keep an original on a computer or in iCloud before heavy compression.') }}</p>
+    </section>
+
+    <section class="g-sec" id="s7">
+      <h2><span class="n">7</span>{{ i18n.t('أفرغ «المحذوفة مؤخرًا»', 'Empty Recently Deleted') }}</h2>
+      <p>{{ i18n.t('الفيديوهات الأصلية التي تحذفها تبقى في ألبوم «المحذوفة مؤخرًا» ٣٠ يومًا، ولا تعود المساحة قبل ذلك. افتح الألبوم واضغط «حذف الكل» لتعود المساحة الآن.', 'The original videos you delete stay in the Recently Deleted album for 30 days, and the space doesn’t come back before that. Open the album and tap Delete All to get the space back now.') }}</p>
+      <div class="path"><span>{{ i18n.t('الصور', 'Photos') }}</span><i>›</i><span>{{ i18n.t('أخرى', 'Utilities') }}</span><i>›</i><span>{{ i18n.t('المحذوفة مؤخرًا', 'Recently Deleted') }}</span></div>
+    </section>
+
+    <section class="g-sec" id="faq">
+      <h2>{{ i18n.t('أسئلة شائعة', 'FAQ') }}</h2>
+      <div class="cs-faq" style="margin-top:6px">
+        @for (q of faq; track q.enQ; let first = $first) {
+          <details [open]="first"><summary>{{ i18n.t(q.arQ, q.enQ) }}<img src="img/ic/chevron.down.svg" alt=""></summary><p>{{ i18n.t(q.arA, q.enA) }}</p></details>
+        }
+      </div>
+    </section>
+
+    <section class="g-sec" id="more">
+      <h2>{{ i18n.t('أدلة قريبة', 'Related') }}</h2>
+      <div class="related">
+        <a class="rel" [routerLink]="i18n.to('/guides/iphone-storage-full')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('ذاكرة الآيفون ممتلئة؟ هكذا تحرّر المساحة بدون iCloud', 'iPhone storage full? How to free up space without iCloud') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
+        <a class="rel" [routerLink]="i18n.to('/guides/whatsapp-storage')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('واتساب يملأ ذاكرة الآيفون؟ هكذا تحذف صوره وتوقف حفظها', 'WhatsApp filling up your iPhone? How to delete its photos and stop saving them') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
+        <a class="rel" [routerLink]="i18n.to('/guides/delete-duplicate-photos')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('كيف تحذف الصور المكررة والمتشابهة من الآيفون', 'How to delete duplicate and similar photos on iPhone') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
+      </div>
+    </section>
+  </article>
+
+  <aside class="g-side" [attr.aria-label]="i18n.t('في هذه الصفحة', 'On this page')">
+    <nav class="toc"><h4>{{ i18n.t('في هذه الصفحة', 'On this page') }}</h4><ol>
+      @for (s of sections; track s.id) {<li><a [routerLink]="[]" [fragment]="s.id" [class.on]="active() === s.id">{{ i18n.t(s.ar, s.en) }}</a></li>}
+    </ol></nav>
+    <div class="side-app"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><b>{{ i18n.t('اعرف أكبر فيديوهاتك', 'See your largest videos') }}</b><span>{{ i18n.t('افحص جهازك مجانًا قبل أن تحذف أي شيء.', 'Scan your iPhone for free before you delete anything.') }}</span><app-appstore-badge [href]="storeUrl()" placement="guide_video_side" tone="black" /></div>
+  </aside>
+</div>
+
+<section id="get" style="padding-top:0;padding-bottom:clamp(56px,8vw,96px)"><div class="wrap">
+  <div class="cs-cta" csLive>
+    <div class="cta-in">
+      <img class="mark dk" src="img/mark.png" alt=""><img class="mark lt" src="img/mark-blue.png" alt="">
+      <h2>{{ i18n.t('جاهز تستعيد مساحتك؟', 'Ready to reclaim your space?') }}</h2>
+      <p class="cs-lede" style="margin-top:0">{{ i18n.t('نزّل CleanSpace وابدأ التنظيف اليوم.', 'Download CleanSpace and start cleaning today.') }}</p>
+      <app-appstore-badge [href]="storeUrl()" placement="guide_video_cta" tone="black" />
+      <span class="os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }}</span>
+    </div>
+  </div>
+</div></section>
+
+<div class="sticky-get" [class.show]="showBar()"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt="">
+  <div><b>{{ i18n.t('افحص جهازك مجانًا', 'Scan your iPhone for free') }}</b><span>{{ i18n.t('أول ١٠٠ ميغابايت بلا اشتراك', 'First 100 MB, no subscription') }}</span></div>
+  <a class="cs-btn btn-blue sm" [href]="storeUrl()" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('guide_video_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
+</div>

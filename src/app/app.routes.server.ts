@@ -24,6 +24,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: ':lang/guides/iphone-storage-full', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
   { path: ':lang/guides/delete-duplicate-photos', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
   { path: ':lang/guides/whatsapp-storage', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
+  { path: ':lang/guides/compress-iphone-video', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
   { path: ':lang/tools/speaker-cleaner', renderMode: RenderMode.Prerender, getPrerenderParams: langParams },
   // /get is an alias that redirects to /download; nothing to prerender.
   { path: ':lang/get', renderMode: RenderMode.Client },

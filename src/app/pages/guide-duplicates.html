@@ -81,7 +81,7 @@
           <li>{{ i18n.t('اضغط زر الحذف في الأسفل، ثم أكّد في نافذة iOS. تنتقل الصور إلى «المحذوفة مؤخرًا».', 'Tap the delete button at the bottom, then confirm in the iOS prompt. The photos move to Recently Deleted.') }}</li>
         </ol>
       </div>
-      <div class="inline-cta"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><div><b>{{ i18n.t('اعرف كم نسخة مكررة عندك', 'See how many duplicates you have') }}</b><span>{{ i18n.t('الفحص مجاني، وأول ١٠٠ ميغابايت من الحذف مجانًا بلا اشتراك.', 'The scan is free, and the first 100 MB of deleting is free with no subscription.') }}</span></div><app-appstore-badge placement="guide_dups_inline" tone="black" /></div>
+      <div class="inline-cta"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><div><b>{{ i18n.t('اعرف كم نسخة مكررة عندك', 'See how many duplicates you have') }}</b><span>{{ i18n.t('الفحص مجاني، وأول ١٠٠ ميغابايت من الحذف مجانًا بلا اشتراك.', 'The scan is free, and the first 100 MB of deleting is free with no subscription.') }}</span></div><app-appstore-badge [href]="storeUrl()" placement="guide_dups_inline" tone="black" /></div>
     </section>
 
     <section class="g-sec" id="s5">
@@ -121,7 +121,7 @@
     <nav class="toc"><h4>{{ i18n.t('في هذه الصفحة', 'On this page') }}</h4><ol>
       @for (s of sections; track s.id) {<li><a [routerLink]="[]" [fragment]="s.id" [class.on]="active() === s.id">{{ i18n.t(s.ar, s.en) }}</a></li>}
     </ol></nav>
-    <div class="side-app"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><b>{{ i18n.t('اعرف كم نسخة عندك', 'See how many copies you have') }}</b><span>{{ i18n.t('افحص جهازك مجانًا قبل أن تحذف أي شيء.', 'Scan your iPhone for free before you delete anything.') }}</span><app-appstore-badge placement="guide_dups_side" tone="black" /></div>
+    <div class="side-app"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><b>{{ i18n.t('اعرف كم نسخة عندك', 'See how many copies you have') }}</b><span>{{ i18n.t('افحص جهازك مجانًا قبل أن تحذف أي شيء.', 'Scan your iPhone for free before you delete anything.') }}</span><app-appstore-badge [href]="storeUrl()" placement="guide_dups_side" tone="black" /></div>
   </aside>
 </div>
 
@@ -131,7 +131,7 @@
       <img class="mark dk" src="img/mark.png" alt=""><img class="mark lt" src="img/mark-blue.png" alt="">
       <h2>{{ i18n.t('جاهز تستعيد مساحتك؟', 'Ready to reclaim your space?') }}</h2>
       <p class="cs-lede" style="margin-top:0">{{ i18n.t('نزّل CleanSpace وابدأ التنظيف اليوم.', 'Download CleanSpace and start cleaning today.') }}</p>
-      <app-appstore-badge placement="guide_dups_cta" tone="black" />
+      <app-appstore-badge [href]="storeUrl()" placement="guide_dups_cta" tone="black" />
       <span class="os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }}</span>
     </div>
   </div>
@@ -139,5 +139,5 @@
 
 <div class="sticky-get" [class.show]="showBar()"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt="">
   <div><b>{{ i18n.t('افحص جهازك مجانًا', 'Scan your iPhone for free') }}</b><span>{{ i18n.t('أول ١٠٠ ميغابايت بلا اشتراك', 'First 100 MB, no subscription') }}</span></div>
-  <a class="cs-btn btn-blue sm" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('guide_dups_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
+  <a class="cs-btn btn-blue sm" [href]="storeUrl()" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('guide_dups_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
 </div>
