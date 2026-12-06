@@ -43,6 +43,7 @@ import { I18n } from '../services/i18n';
           <a [routerLink]="i18n.to('/guides/iphone-storage-full')">{{ i18n.t('ذاكرة ممتلئة', 'Storage full') }}</a>
           <a [routerLink]="i18n.to('/guides/delete-duplicate-photos')">{{ i18n.t('الصور المكررة', 'Duplicate photos') }}</a>
           <a [routerLink]="i18n.to('/guides/whatsapp-storage')">{{ i18n.t('صور واتساب', 'WhatsApp photos') }}</a>
+          <a [routerLink]="i18n.to('/guides/compress-iphone-video')">{{ i18n.t('ضغط الفيديو', 'Compress video') }}</a>
           <a [routerLink]="i18n.to('/')" fragment="guides">{{ i18n.t('كل الأدلة', 'All guides') }}</a>
         </div>
         <div>

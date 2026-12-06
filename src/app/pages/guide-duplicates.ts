@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewEncapsulation, afterNextRender, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../services/i18n';
-import { APP_STORE_URL } from '../services/app-links';
+import { APP_STORE_URL, storeUrlFor } from '../services/app-links';
 import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 import { AppStoreBadgeComponent } from '../components/appstore-badge';
 import { LiveDirective } from '../directives/live';
@@ -34,6 +34,8 @@ export class GuideDuplicatesComponent {
   readonly shots = inject(Shots);
   readonly analytics = inject(GoogleAnalyticsService);
   readonly APP_STORE_URL = APP_STORE_URL;
+  /** This guide's App Store campaign link (web_duplicates_<lang>), so App Analytics shows which guide brought first downloads. */
+  readonly storeUrl = computed(() => storeUrlFor(`web_duplicates_${this.i18n.lang()}`));
   readonly faq = DUPLICATES_FAQ;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 

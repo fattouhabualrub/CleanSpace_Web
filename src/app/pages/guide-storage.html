@@ -56,7 +56,7 @@
       <div class="ways"><div class="way"><h3><img src="img/ic/gearshape.fill.svg" alt="">{{ i18n.t('بدون تطبيق', 'Without an app') }}</h3><p>{{ i18n.t('منذ iOS 16 يجمع تطبيق الصور النسخ المتطابقة في ألبوم «التكرارات»، ويمكنك دمجها. لكنه لا يجمع اللقطات المتشابهة ولا المتتابعة ولا غير الواضحة.', 'Since iOS 16, the Photos app gathers exact copies in a Duplicates album, where you can merge them. It does not group similar shots, bursts or blurry photos.') }}</p>
         <div class="path"><span>{{ i18n.t('الصور', 'Photos') }}</span><i>›</i><span>{{ i18n.t('أخرى', 'Utilities') }}</span><i>›</i><span>{{ i18n.t('التكرارات', 'Duplicates') }}</span></div></div>
         <div class="way app"><h3><img class="dk" src="img/mark.png" alt=""><img class="lt" src="img/mark-blue.png" alt="">{{ i18n.t('مع CleanSpace', 'With CleanSpace') }}</h3><p>{{ i18n.t('يجمع المكرر والمتشابه والمتتابع وغير الواضح في مجموعات، ويضع شارة «الأفضل» على الصورة التي ننصح بالاحتفاظ بها، فتحدد الباقي بضغطة.', 'Groups duplicates, look-alikes, bursts and blurry shots, puts a “Best” badge on the one worth keeping, and lets you select the rest in a tap.') }}</p></div></div>
-      <div class="inline-cta"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><div><b>{{ i18n.t('الخطوات من ٢ إلى ٥ في فحص واحد', 'Steps 2 to 5 in one scan') }}</b><span>{{ i18n.t('الفحص مجاني، وأول ١٠٠ ميغابايت من الحذف مجانًا بلا اشتراك.', 'The scan is free, and the first 100 MB of cleaning is free with no subscription.') }}</span></div><app-appstore-badge placement="guide_storage_inline" tone="black" /></div>
+      <div class="inline-cta"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><div><b>{{ i18n.t('الخطوات من ٢ إلى ٥ في فحص واحد', 'Steps 2 to 5 in one scan') }}</b><span>{{ i18n.t('الفحص مجاني، وأول ١٠٠ ميغابايت من الحذف مجانًا بلا اشتراك.', 'The scan is free, and the first 100 MB of cleaning is free with no subscription.') }}</span></div><app-appstore-badge [href]="storeUrl()" placement="guide_storage_inline" tone="black" /></div>
     </section>
 
     <section class="g-sec" id="s3">
@@ -115,7 +115,7 @@
       <h2>{{ i18n.t('أدلة قريبة', 'Related') }}</h2>
       <div class="related">
         <a class="rel" [routerLink]="i18n.to('/guides/delete-duplicate-photos')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('كيف تحذف الصور المكررة والمتشابهة من الآيفون', 'How to delete duplicate and similar photos on iPhone') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
-        <a class="rel" [routerLink]="i18n.to('/tools/speaker-cleaner')"><img src="img/ic/speaker.wave.3.fill.svg" alt=""><b>{{ i18n.t('منظّف السماعة: أخرج الماء والغبار من سماعة الآيفون', 'Speaker Cleaner: get water and dust out of your iPhone speaker') }}</b><span class="more">{{ i18n.t('صفحة الأداة', 'Tool page') }}</span></a>
+        <a class="rel" [routerLink]="i18n.to('/guides/compress-iphone-video')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('كيف تصغّر حجم الفيديو على الآيفون دون أن تخسر الجودة', 'How to shrink videos on iPhone without losing quality') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
         <a class="rel" [routerLink]="i18n.to('/guides/whatsapp-storage')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('واتساب يملأ ذاكرة الآيفون؟ هكذا تحذف صوره وتوقف حفظها', 'WhatsApp filling up your iPhone? How to delete its photos and stop saving them') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
       </div>
     </section>
@@ -125,7 +125,7 @@
     <nav class="toc"><h4>{{ i18n.t('في هذه الصفحة', 'On this page') }}</h4><ol>
       @for (s of sections; track s.id) {<li><a [routerLink]="[]" [fragment]="s.id" [class.on]="active() === s.id">{{ i18n.t(s.ar, s.en) }}</a></li>}
     </ol></nav>
-    <div class="side-app"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><b>{{ i18n.t('افحص جهازك مجانًا', 'Scan your iPhone for free') }}</b><span>{{ i18n.t('اعرف كم يمكنك تحريره قبل أن تحذف أي شيء.', 'See how much you can free before you delete anything.') }}</span><app-appstore-badge placement="guide_storage_side" tone="black" /></div>
+    <div class="side-app"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><b>{{ i18n.t('افحص جهازك مجانًا', 'Scan your iPhone for free') }}</b><span>{{ i18n.t('اعرف كم يمكنك تحريره قبل أن تحذف أي شيء.', 'See how much you can free before you delete anything.') }}</span><app-appstore-badge [href]="storeUrl()" placement="guide_storage_side" tone="black" /></div>
   </aside>
 </div>
 
@@ -135,7 +135,7 @@
       <img class="mark dk" src="img/mark.png" alt=""><img class="mark lt" src="img/mark-blue.png" alt="">
       <h2>{{ i18n.t('جاهز تستعيد مساحتك؟', 'Ready to reclaim your space?') }}</h2>
       <p class="cs-lede" style="margin-top:0">{{ i18n.t('نزّل CleanSpace وابدأ التنظيف اليوم.', 'Download CleanSpace and start cleaning today.') }}</p>
-      <app-appstore-badge placement="guide_storage_cta" tone="black" />
+      <app-appstore-badge [href]="storeUrl()" placement="guide_storage_cta" tone="black" />
       <span class="os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }}</span>
     </div>
   </div>
@@ -143,5 +143,5 @@
 
 <div class="sticky-get" [class.show]="showBar()"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt="">
   <div><b>{{ i18n.t('افحص جهازك مجانًا', 'Scan your iPhone for free') }}</b><span>{{ i18n.t('أول ١٠٠ ميغابايت بلا اشتراك', 'First 100 MB, no subscription') }}</span></div>
-  <a class="cs-btn btn-blue sm" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('guide_storage_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
+  <a class="cs-btn btn-blue sm" [href]="storeUrl()" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('guide_storage_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
 </div>

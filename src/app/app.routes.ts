@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { langGuard } from './services/lang-route';
 
 /** Route paths under a language prefix, used for prerendering and the sitemap. */
-export const PAGE_PATHS = ['', 'download', 'support', 'privacy', 'terms', 'guides/iphone-storage-full', 'guides/delete-duplicate-photos', 'guides/whatsapp-storage', 'tools/speaker-cleaner'] as const;
+export const PAGE_PATHS = ['', 'download', 'support', 'privacy', 'terms', 'guides/iphone-storage-full', 'guides/delete-duplicate-photos', 'guides/whatsapp-storage', 'guides/compress-iphone-video', 'tools/speaker-cleaner'] as const;
 
 // Every page is its own chunk: a visitor landing on /download (an ad, a QR code) downloads the
 // shell plus that page only, not the home page's large template, so the page comes alive sooner.
@@ -26,6 +26,7 @@ const pages = (): Routes => [
   { path: 'guides/iphone-storage-full', loadComponent: () => import('./pages/guide-storage').then((m) => m.GuideStorageComponent) },
   { path: 'guides/delete-duplicate-photos', loadComponent: () => import('./pages/guide-duplicates').then((m) => m.GuideDuplicatesComponent) },
   { path: 'guides/whatsapp-storage', loadComponent: () => import('./pages/guide-whatsapp').then((m) => m.GuideWhatsappComponent) },
+  { path: 'guides/compress-iphone-video', loadComponent: () => import('./pages/guide-video').then((m) => m.GuideVideoComponent) },
   { path: 'tools/speaker-cleaner', loadComponent: () => import('./pages/tool-speaker').then((m) => m.ToolSpeakerComponent) },
   // Anything else under a language: a real "not found" in that language. The
   // server sends these URLs with a 404 status (see public/.htaccess).
