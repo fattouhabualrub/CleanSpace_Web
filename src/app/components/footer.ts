@@ -22,7 +22,7 @@ import { I18n } from '../services/i18n';
           <h4>{{ i18n.t('المنتج', 'Product') }}</h4>
           <a [routerLink]="i18n.to('/')" fragment="features">{{ i18n.t('الميزات', 'Features') }}</a>
           <a [routerLink]="i18n.to('/')" fragment="tools">{{ i18n.t('الأدوات', 'Tools') }}</a>
-          <a [routerLink]="i18n.to('/')" fragment="pricing">{{ i18n.t('الأسعار', 'Plans') }}</a>
+          <a [routerLink]="i18n.to('/pricing')">{{ i18n.t('الأسعار', 'Plans') }}</a>
           <a [routerLink]="i18n.to('/download')">{{ i18n.t('تحميل التطبيق', 'Download the app') }}</a>
         </div>
         <div>
@@ -30,13 +30,13 @@ import { I18n } from '../services/i18n';
           <a [routerLink]="i18n.to('/')" fragment="finds">{{ i18n.t('الصور المكررة', 'Duplicate photos') }}</a>
           <a [routerLink]="i18n.to('/')" fragment="features">{{ i18n.t('ضغط الفيديو', 'Video compression') }}</a>
           <a [routerLink]="i18n.to('/')" fragment="swipe">{{ i18n.t('وضع السحب', 'Swipe mode') }}</a>
-          <a [routerLink]="i18n.to('/')" fragment="features">{{ i18n.t('الخزنة السرية', 'Secret Vault') }}</a>
+          <a [routerLink]="i18n.to('/guides/hide-photos')">{{ i18n.t('الخزنة السرية', 'Secret Vault') }}</a>
           <a [routerLink]="i18n.to('/')" fragment="sources">{{ i18n.t('التنظيف حسب المصدر', 'Clean by source') }}</a>
         </div>
         <div>
           <h4>{{ i18n.t('الأدوات', 'Tools') }}</h4>
           <a [routerLink]="i18n.to('/tools/speaker-cleaner')">{{ i18n.t('منظّف السماعة', 'Speaker Cleaner') }}</a>
-          <a [routerLink]="i18n.to('/')" fragment="tools">{{ i18n.t('سرعة الإنترنت', 'Internet Speed') }}</a>
+          <a [routerLink]="i18n.to('/tools/internet-speed')">{{ i18n.t('سرعة الإنترنت', 'Internet Speed') }}</a>
         </div>
         <div>
           <h4>{{ i18n.t('الأدلة', 'Guides') }}</h4>
@@ -44,6 +44,9 @@ import { I18n } from '../services/i18n';
           <a [routerLink]="i18n.to('/guides/delete-duplicate-photos')">{{ i18n.t('الصور المكررة', 'Duplicate photos') }}</a>
           <a [routerLink]="i18n.to('/guides/whatsapp-storage')">{{ i18n.t('صور واتساب', 'WhatsApp photos') }}</a>
           <a [routerLink]="i18n.to('/guides/compress-iphone-video')">{{ i18n.t('ضغط الفيديو', 'Compress video') }}</a>
+          <a [routerLink]="i18n.to('/guides/icloud-storage-full')">{{ i18n.t('iCloud ممتلئ', 'iCloud full') }}</a>
+          <a [routerLink]="i18n.to('/guides/merge-duplicate-contacts')">{{ i18n.t('جهات الاتصال المكررة', 'Duplicate contacts') }}</a>
+          <a [routerLink]="i18n.to('/guides/cleanup-app-alternatives')">{{ i18n.t('مقارنة التطبيقات', 'Compare apps') }}</a>
           <a [routerLink]="i18n.to('/')" fragment="guides">{{ i18n.t('كل الأدلة', 'All guides') }}</a>
         </div>
         <div>

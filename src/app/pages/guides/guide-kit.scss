@@ -1,0 +1,62 @@
+/* Guide-kit styles: shipped with the guide chunks (unencapsulated, scoped by .cs .gk-*).
+   The shared guide layout (.g-*, .ways, .path, .answer, .cs-faq, .tile-ico…) lives in styles/_cs.scss. */
+.cs .gk-p{margin-top:10px}
+.cs .gk-steps{list-style:decimal;margin:14px 0 0;padding-inline-start:22px;display:flex;flex-direction:column;gap:10px}
+.cs .gk-steps li{line-height:1.7}
+.cs .gk-steps li::marker{color:var(--c-blue);font-weight:800}
+.cs .gk-note{display:flex;gap:10px;align-items:flex-start;background:var(--c-warn-bg);border-radius:16px;padding:12px 14px;margin-top:14px}
+.cs .gk-note.tip{background:var(--c-card)}
+.cs .gk-note img{width:18px;filter:var(--c-ink);margin-top:3px;flex:0 0 auto}
+.cs .gk-note p{font-size:14.5px;line-height:1.65}
+.cs .gk-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.cs .gk-card{background:var(--c-card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cs .gk-card .tile-ico{margin-bottom:4px}
+.cs .gk-card b{font-size:16.5px}
+.cs .gk-card > span:last-child{color:var(--c-sub);font-size:14.5px;line-height:1.6}
+.cs .gk-howto{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
+.cs .gk-howto.noshot{grid-template-columns:minmax(0,1fr)}
+.cs .gk-shot{margin:0}
+.cs .gk-shot img{width:100%;height:auto;display:block}
+.cs .gk-howto .gk-steps{margin-top:6px}
+.cs .gk-table-wrap{margin-top:14px;overflow-x:auto;border-radius:18px;background:var(--c-card)}
+.cs .gk-table{width:100%;border-collapse:collapse;font-size:14px}
+.cs .gk-table.wide{min-width:560px}
+.cs .gk-table th,.cs .gk-table td{padding:12px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--c-rim);line-height:1.5}
+.cs .gk-table thead th{font-size:13px;color:var(--c-sub);font-weight:700}
+.cs .gk-table tbody th{font-weight:800}
+.cs .gk-table tr:last-child th,.cs .gk-table tr:last-child td{border-bottom:0}
+.cs .gk-table tr.ours th,.cs .gk-table tr.ours td{background:color-mix(in srgb,var(--c-blue) 12%,transparent)}
+.cs .gk-cap{margin-top:10px;color:var(--c-sub);font-size:13px;line-height:1.6}
+.cs .gk-limit{margin-top:14px;color:var(--c-sub);font-size:14px;line-height:1.6}
+.cs .gk-calc{margin-top:14px;background:var(--c-card);border-radius:20px;padding:16px}
+.cs .gk-range{display:block;margin-bottom:14px}
+.cs .gk-range span{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:8px}
+.cs .gk-range b{color:var(--c-blue)}
+.cs .gk-range input{width:100%;accent-color:#0A84FF}
+.cs .gk-out{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cs .gk-out div{background:var(--c-card2);border-radius:14px;padding:12px 14px;min-width:0}
+.cs .gk-out small{display:block;color:var(--c-sub);font-size:13px;font-weight:600}
+.cs .gk-out b{font-size:24px;font-weight:800;white-space:nowrap}
+.cs .gk-out .save b{color:var(--c-green-text)}
+.cs .gk-ranges{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.cs .gk-uses{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.cs .gk-uses li{display:grid;grid-template-columns:minmax(0,1fr) auto 72px;align-items:center;gap:12px;background:var(--c-card2);border-radius:14px;padding:12px 14px}
+.cs .gk-uses b{font-size:15px;font-weight:700}
+.cs .gk-uses .dots{display:flex;gap:4px}
+.cs .gk-uses .dots i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--c-grey) 45%,transparent)}
+.cs .gk-uses .dots[data-n="1"] i:nth-child(-n+1),.cs .gk-uses .dots[data-n="2"] i:nth-child(-n+2){background:var(--c-red)}
+.cs .gk-uses .dots[data-n="3"] i:nth-child(-n+3){background:var(--c-orange)}
+.cs .gk-uses .dots[data-n="4"] i:nth-child(-n+4),.cs .gk-uses .dots[data-n="5"] i:nth-child(-n+5){background:var(--c-green)}
+.cs .gk-uses em{font-style:normal;font-weight:800;font-size:14px;text-align:end}
+.cs .gk-uses em[data-n="1"],.cs .gk-uses em[data-n="2"]{color:var(--c-red-text)}
+.cs .gk-uses em[data-n="3"]{color:var(--c-warn)}
+.cs .gk-uses em[data-n="4"],.cs .gk-uses em[data-n="5"]{color:var(--c-green-text)}
+@media (max-width:640px){
+  .cs .gk-cards{grid-template-columns:minmax(0,1fr)}
+  .cs .gk-howto{grid-template-columns:minmax(0,1fr)}
+  .cs .gk-shot{max-width:240px;margin-inline:auto}
+  .cs .gk-out b{font-size:19px}
+  .cs .gk-ranges{grid-template-columns:minmax(0,1fr)}
+  .cs .gk-table:not(.wide){font-size:13.5px}
+  .cs .gk-table:not(.wide) th,.cs .gk-table:not(.wide) td{padding:11px 10px}
+}

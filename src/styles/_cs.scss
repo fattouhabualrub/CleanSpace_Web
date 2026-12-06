@@ -427,6 +427,7 @@ body:has(.cs-page){background:#000}
 .cs .cs-plan li .ck img{width:9px}
 .cs .cs-plan .cs-btn{width:100%}
 .cs .fine{font-size:12.5px;color:var(--c-faint);line-height:1.75;margin-top:24px;max-width:90ch}
+.cs .fine a{color:var(--c-blue);font-weight:600;font-size:14px;display:inline-block;margin-top:8px}
 .cs .cmp-scroll{overflow-x:auto;margin-top:36px}
 .cs .cmp{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;background:var(--c-card);border-radius:var(--c-r-lg);overflow:hidden;font-size:15px}
 .cs .cmp th,.cs .cmp td{padding:15px 22px;text-align:start;border-bottom:1px solid var(--c-rim)}
