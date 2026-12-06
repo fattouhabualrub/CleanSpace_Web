@@ -1,0 +1,164 @@
+<!-- Guide: WhatsApp filling up your iPhone (approved prototype: docs/studies/website/guide-whatsapp.html in the app repo). -->
+<div class="page cs-surface cs-page">
+<div class="wrap">
+  <nav class="crumbs" [attr.aria-label]="i18n.t('مسار الصفحة', 'Breadcrumb')"><a [routerLink]="i18n.to('/')">{{ i18n.t('الرئيسية', 'Home') }}</a><span><a [routerLink]="i18n.to('/')" fragment="guides">{{ i18n.t('الأدلة', 'Guides') }}</a></span><span>{{ i18n.t('صور واتساب', 'WhatsApp photos') }}</span></nav>
+  <header class="g-head">
+    <h1>{{ i18n.t('واتساب يملأ ذاكرة الآيفون؟ هكذا تحذف صوره وتوقف حفظها', 'WhatsApp filling up your iPhone? How to delete its photos and stop saving them') }}</h1>
+    <div class="g-meta"><b><img class="dk" src="img/mark.png" alt=""><img class="lt" src="img/mark-blue.png" alt="">{{ i18n.t('فريق CleanSpace', 'CleanSpace team') }}</b><i></i><span>{{ i18n.t('آخر تحديث', 'Last updated') }} {{ updated() }}</span><i></i><span>{{ i18n.t('٦ دقائق قراءة', '6 min read') }}</span><i></i><span>{{ i18n.t('iOS 16 وأحدث', 'iOS 16 and later') }}</span></div>
+  </header>
+</div>
+
+<div class="wrap g-layout">
+  <article class="g-main">
+    <section class="answer" aria-labelledby="ans">
+      <h2 id="ans">{{ i18n.t('الجواب باختصار', 'The short answer') }}</h2>
+      <p>{{ i18n.t('يأخذ واتساب المساحة في مكانين: داخل التطبيق نفسه، حيث يحتفظ بكل صورة وفيديو ورسالة صوتية وصلتك، وفي تطبيق الصور، لأنه يحفظ نسخة من كل ما يصلك ما دام خيار «حفظ في الصور» مفعّلًا، وهو مفعّل افتراضيًا. أوقف الحفظ من واتساب ‹ الإعدادات ‹ الدردشات. واحذف الوسائط الكبيرة داخل واتساب من الإعدادات ‹ التخزين والبيانات ‹ إدارة مساحة التخزين. أما النسخ في الصور فيعرضها CleanSpace في ألبوم واتساب مرتبة من الأكبر حجمًا، لتحذف ما لا تحتاجه بضغطة. بعدها أفرغ «المحذوفة مؤخرًا».', 'WhatsApp takes space in two places: inside the app itself, where it keeps every photo, video and voice message you’ve received, and in the Photos app, because it saves a copy of everything you receive as long as Save to Photos is on, which it is by default. Turn saving off in WhatsApp › Settings › Chats. Delete large media inside WhatsApp from Settings › Storage and data › Manage storage. As for the copies in Photos, CleanSpace shows them in its WhatsApp album sorted largest first, so you can delete what you don’t need in a tap. Then empty Recently Deleted.') }}</p>
+    </section>
+
+    <details class="toc-m" #tocM><summary>{{ i18n.t('في هذه الصفحة', 'On this page') }}<img src="img/ic/chevron.down.svg" alt=""></summary><ol>
+      @for (s of sections; track s.id) {<li><a [routerLink]="[]" [fragment]="s.id" (click)="tocM.open = false">{{ i18n.t(s.ar, s.en) }}</a></li>}
+    </ol></details>
+
+    <section class="g-sec" id="s1">
+      <h2><span class="n">1</span>{{ i18n.t('أين تذهب مساحة واتساب؟', 'Where WhatsApp’s space goes') }}</h2>
+      <p>{{ i18n.t('كل صورة تصلك قد تأخذ مكانها مرتين.', 'Every photo you receive can take up space twice.') }}</p>
+      <div class="gw-two">
+        <div class="gw-card">
+          <div class="gw-chat" aria-hidden="true">
+            @for (p of pics.slice(0, 3); track p; let odd = $odd) {<div class="gw-b" [class.me]="odd"><img [src]="'tiles/' + p + '.webp'" alt="" loading="lazy"></div>}
+            <div class="gw-voice"><img src="img/ic/play.fill.svg" alt=""><i></i><em>0:42</em></div>
+          </div>
+          <b>{{ i18n.t('داخل واتساب', 'Inside WhatsApp') }}</b><span>{{ i18n.t('الصور والفيديوهات والرسائل الصوتية والمستندات التي وصلتك في المحادثات والمجموعات. لا يحذفها إلا واتساب نفسه.', 'The photos, videos, voice messages and documents you’ve received in chats and groups. Only WhatsApp itself can delete them.') }}</span>
+        </div>
+        <div class="gw-card">
+          <div class="gw-album" aria-hidden="true">
+            <div class="gw-tag"><span class="logo wa" [innerHTML]="waLogo"></span>WhatsApp</div>
+            <div class="gw-tiles">@for (p of pics; track p) {<figure><img [src]="'tiles/' + p + '.webp'" alt="" loading="lazy"></figure>}</div>
+          </div>
+          <b>{{ i18n.t('في تطبيق الصور', 'In the Photos app') }}</b><span>{{ i18n.t('نسخة إضافية من كل صورة وفيديو يصلك، في ألبوم «WhatsApp»، ما دام «حفظ في الصور» مفعّلًا.', 'An extra copy of every photo and video you receive, in the “WhatsApp” album, as long as Save to Photos is on.') }}</span>
+        </div>
+      </div>
+      <div class="gw-note"><img src="img/ic/exclamationmark.triangle.fill.svg" alt=""><p>{{ i18n.t('حذف الصورة من المحادثة لا يحذف نسختها في الصور، والعكس صحيح. كل نسخة ملف مستقل، فاحذف كل واحدة من مكانها.', 'Deleting a photo from the chat doesn’t delete its copy in Photos, and the other way round. Each copy is a separate file, so delete each one where it is.') }}</p></div>
+    </section>
+
+    <section class="g-sec" id="s2">
+      <h2><span class="n">2</span>{{ i18n.t('أوقف حفظ الصور تلقائيًا', 'Stop saving photos automatically') }}</h2>
+      <p>{{ i18n.t('هذه أهم خطوة: من دونها يعود ألبوم واتساب ليمتلئ بعد كل تنظيف.', 'This is the most important step: without it, the WhatsApp album fills up again after every clean-up.') }}</p>
+      <div class="ways">
+        <div class="way"><h3><img src="img/ic/bubble.left.and.text.bubble.right.fill.svg" alt="">{{ i18n.t('لكل الدردشات', 'For all chats') }}</h3><p>{{ i18n.t('افتح واتساب، ثم الإعدادات ‹ الدردشات، وأطفئ «حفظ في الصور».', 'Open WhatsApp, go to Settings › Chats, and turn off Save to Photos.') }}</p>
+          <div class="gw-set"><span>{{ i18n.t('حفظ في الصور', 'Save to Photos') }}</span><button type="button" class="switch" role="switch" [attr.aria-checked]="saveOn()" [attr.aria-label]="i18n.t('حفظ في الصور', 'Save to Photos')" (click)="saveOn.set(!saveOn())"></button></div>
+          <div class="path"><span>{{ i18n.t('واتساب', 'WhatsApp') }}</span><i>›</i><span>{{ i18n.t('الإعدادات', 'Settings') }}</span><i>›</i><span>{{ i18n.t('الدردشات', 'Chats') }}</span></div></div>
+        <div class="way"><h3><img src="img/ic/person.2.fill.svg" alt="">{{ i18n.t('لمجموعة واحدة فقط', 'For one group only') }}</h3><p>{{ i18n.t('افتح المجموعة، اضغط اسمها في الأعلى، ثم «حفظ في الصور» واختر «أبدًا». مفيد إن أردت إبقاء الحفظ لعائلتك وإيقافه لمجموعات العمل والأخبار.', 'Open the group, tap its name at the top, then Save to Photos, and choose Never. Handy if you want to keep saving for family but stop it for work and news groups.') }}</p>
+          <div class="gw-seg" aria-hidden="true"><span>{{ i18n.t('افتراضي (تشغيل)', 'Default (On)') }}</span><span>{{ i18n.t('دائمًا', 'Always') }}</span><span class="on">{{ i18n.t('أبدًا', 'Never') }}</span></div></div>
+      </div>
+      <p class="muted" style="margin-top:12px">{{ i18n.t('تغيير الإعداد العام لا يغيّر ما اخترته سابقًا لكل دردشة على حدة.', 'Changing the general setting doesn’t change what you already chose for individual chats.') }}</p>
+      <div class="gw-note tip"><img src="img/ic/video.fill.svg" alt=""><p>{{ i18n.t('ولتوفير مساحة داخل واتساب أيضًا: من الإعدادات ‹ التخزين والبيانات ‹ التنزيل التلقائي للوسائط، اجعل الفيديو على «أبدًا» أو «Wi-Fi»، فلا يُنزَّل كل مقطع يصلك تلقائيًا.', 'To save space inside WhatsApp too: in Settings › Storage and data › Media auto-download, set Videos to Never or Wi-Fi, so not every clip you receive downloads on its own.') }}</p></div>
+    </section>
+
+    <section class="g-sec" id="s3">
+      <h2><span class="n">3</span>{{ i18n.t('احذف الوسائط داخل واتساب', 'Delete media inside WhatsApp') }}</h2>
+      <p>{{ i18n.t('هذا الجزء لا يصل إليه إلا واتساب: iOS يعزل ملفات كل تطبيق، فلا يستطيع أي منظّف، ومنه CleanSpace، الوصول إليها.', 'Only WhatsApp can reach this part: iOS keeps each app’s files separate, so no cleaner, CleanSpace included, can get to them.') }}</p>
+      <ol class="gw-steps">
+        <li>{{ i18n.t('افتح واتساب، ثم الإعدادات ‹ التخزين والبيانات ‹ إدارة مساحة التخزين. في الأعلى ترى كم يأخذ واتساب من جهازك.', 'Open WhatsApp, then Settings › Storage and data › Manage storage. At the top you’ll see how much space WhatsApp takes on your phone.') }}</li>
+        <li>{{ i18n.t('ابدأ بالعناصر الكبيرة أو التي أُعيد توجيهها عدة مرات، ثم بالدردشات الأثقل.', 'Start with items that are large or have been forwarded many times, then the heaviest chats.') }}</li>
+        <li>{{ i18n.t('داخل أي دردشة: اضغط اسمها ‹ إدارة مساحة التخزين، فتظهر وسائطها مرتبة من الأكبر إلى الأصغر. اضغط «تحديد»، اختر ما لا تحتاجه، واحذفه.', 'Inside any chat: tap its name › Manage storage to see its media sorted from largest to smallest. Tap Select, pick what you don’t need, and delete it.') }}</li>
+      </ol>
+      <div class="path"><span>{{ i18n.t('واتساب', 'WhatsApp') }}</span><i>›</i><span>{{ i18n.t('الإعدادات', 'Settings') }}</span><i>›</i><span>{{ i18n.t('التخزين والبيانات', 'Storage and data') }}</span><i>›</i><span>{{ i18n.t('إدارة مساحة التخزين', 'Manage storage') }}</span></div>
+      <div class="gw-note"><img src="img/ic/exclamationmark.triangle.fill.svg" alt=""><p>{{ i18n.t('الحذف من هنا نهائي: لن تستطيع إعادة تنزيل العنصر من الدردشة. ويُحذف لديك فقط، فيبقى عند بقية أعضاء الدردشة.', 'Deleting here is permanent: you won’t be able to download the item again from the chat. And it’s deleted only for you; everyone else in the chat keeps it.') }}</p></div>
+      <p style="margin-top:14px">{{ i18n.t('ولتفريغ دردشة كاملة من وسائطها: اضغط مطولًا على الدردشة ‹ «مسح الدردشة» ‹ «مسح ملفات الوسائط».', 'To clear all the media from a whole chat: touch and hold the chat › Clear chat › Clear all media.') }}</p>
+    </section>
+
+    <section class="g-sec" id="try">
+      <h2>{{ i18n.t('احسب: كم يأخذ واتساب في سنة؟', 'Estimate: how much WhatsApp takes in a year') }}</h2>
+      <p class="muted">{{ i18n.t('حرّك المؤشرين حسب ما يصلك يوميًا تقريبًا.', 'Move the sliders to roughly what you receive each day.') }}</p>
+      <div class="gw-calc">
+        <label class="gw-range"><span>{{ i18n.t('صور تصلك يوميًا', 'Photos you receive a day') }} <b dir="ltr">{{ photosDay() }}</b></span><input type="range" min="0" max="150" [value]="photosDay()" (input)="onRange('p', $event)"></label>
+        <label class="gw-range"><span>{{ i18n.t('فيديوهات تصلك يوميًا', 'Videos you receive a day') }} <b dir="ltr">{{ videosDay() }}</b></span><input type="range" min="0" max="30" [value]="videosDay()" (input)="onRange('v', $event)"></label>
+        <div class="gw-out" aria-live="polite">
+          <div><small>{{ i18n.t('داخل واتساب', 'Inside WhatsApp') }}</small><b dir="ltr">{{ gb(yearGb()) }}</b></div>
+          <div [class.off]="!calcSave()"><small>{{ i18n.t('نسخ في الصور', 'Copies in Photos') }}</small><b dir="ltr">{{ gb(calcSave() ? yearGb() : 0) }}</b></div>
+        </div>
+        <div class="gw-set" style="margin-top:12px"><span>{{ i18n.t('«حفظ في الصور» مفعّل', 'Save to Photos is on') }}</span><button type="button" class="switch" role="switch" [attr.aria-checked]="calcSave()" [attr.aria-label]="i18n.t('«حفظ في الصور» مفعّل', 'Save to Photos is on')" (click)="calcSave.set(!calcSave())"></button></div>
+        <p class="gw-cap">{{ i18n.t('تقدير تقريبي لسنة واحدة: الصورة بالجودة العادية نحو 0.2 ميغابايت، والفيديو القصير نحو 3 ميغابايت.', 'A rough estimate for one year: a standard-quality photo is about 0.2 MB and a short video about 3 MB.') }}</p>
+      </div>
+    </section>
+
+    <section class="g-sec" id="s4">
+      <h2><span class="n">4</span>{{ i18n.t('نظّف ألبوم واتساب مع CleanSpace', 'Clean the WhatsApp album with CleanSpace') }}</h2>
+      <div class="gw-howto">
+        <figure class="gw-shot"><img [src]="shots.src('whatsapp')" [attr.srcset]="shots.srcset('whatsapp', 720)" sizes="240px" loading="lazy" [alt]="i18n.t('ألبوم واتساب في CleanSpace مرتبًا من الأكبر حجمًا', 'The WhatsApp album in CleanSpace, sorted largest first')"></figure>
+        <ol class="gw-steps">
+          <li>{{ i18n.t('افتح CleanSpace واضغط تبويب «الألبومات». تحت «من تطبيقاتك» يظهر ألبوم WhatsApp وحجمه الكلي.', 'Open CleanSpace and tap the Albums tab. Under From your apps you’ll see the WhatsApp album and its total size.') }}</li>
+          <li>{{ i18n.t('افتحه واختر «الأكبر حجمًا» أو «فيديوهات»، فتبدأ بما يوفّر أكثر. على كل صورة حجمها.', 'Open it and choose Largest or Videos to start with what saves the most. Every photo shows its size.') }}</li>
+          <li>{{ i18n.t('حدّد ما لا تحتاجه، أو اضغط «تحديد الكل» لتاريخ كامل.', 'Select what you don’t need, or tap Select All for a whole day.') }}</li>
+          <li>{{ i18n.t('اضغط زر «حذف • توفير» ثم أكّد في نافذة iOS. وإن لم تكن متأكدًا، ضعها جانبًا في «ألبوم المراجعة».', 'Tap the Delete • free button, then confirm in the iOS prompt. Not sure? Set them aside in the Review Album instead.') }}</li>
+        </ol>
+      </div>
+      <div class="inline-cta"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><div><b>{{ i18n.t('اعرف كم يأخذ ألبوم واتساب عندك', 'See how much your WhatsApp album takes') }}</b><span>{{ i18n.t('الفحص مجاني، وأول ١٠٠ ميغابايت من الحذف مجانًا بلا اشتراك.', 'The scan is free, and the first 100 MB of deleting is free with no subscription.') }}</span></div><app-appstore-badge placement="guide_wa_inline" tone="black" /></div>
+    </section>
+
+    <section class="g-sec" id="s5">
+      <h2><span class="n">5</span>{{ i18n.t('تنظّف جوال أمك أو أبيك؟', 'Cleaning a parent’s phone?') }}</h2>
+      <p>{{ i18n.t('خطة في عشر دقائق تقريبًا. اضغط كل خطوة حين تنتهي منها.', 'A plan of about ten minutes. Tap each step when you’re done with it.') }}</p>
+      <div class="gw-list">
+        @for (s of steps; track $index; let i = $index) {
+          <button type="button" class="gw-step" [attr.aria-pressed]="done()[i]" (click)="toggleStep(i)"><span class="ck"></span><span class="tx">{{ i18n.t(s.ar, s.en) }}</span><em>{{ i18n.t(s.tAr, s.tEn) }}</em></button>
+        }
+      </div>
+      <div class="gw-note tip"><img src="img/ic/person.2.fill.svg" alt=""><p>{{ i18n.t('اسألهم قبل الحذف عن الدردشات التي يريدون الاحتفاظ بصورها، مثل صور الأحفاد.', 'Before deleting, ask which chats they want to keep photos from, like pictures of the grandchildren.') }}</p></div>
+    </section>
+
+    <section class="g-sec" id="s6">
+      <h2><span class="n">6</span>{{ i18n.t('تيليجرام وإنستغرام وسناب', 'Telegram, Instagram and Snapchat') }}</h2>
+      <p>{{ i18n.t('الفكرة نفسها مع كل تطبيق يحفظ صورًا في مكتبتك: ما يحفظه في الصور يظهر في CleanSpace تحت «من تطبيقاتك» في ألبوم خاص به، مثل تيليجرام وإنستغرام وسناب شات وماسنجر. وما يبقى داخل التطبيق يُنظَّف من إعدادات البيانات والتخزين في التطبيق نفسه.', 'The same idea works for every app that saves photos to your library: what it saves to Photos shows up in CleanSpace under From your apps, in its own album — Telegram, Instagram, Snapchat, Messenger and others. What stays inside the app is cleared from that app’s own data and storage settings.') }}</p>
+    </section>
+
+    <section class="g-sec" id="s7">
+      <h2><span class="n">7</span>{{ i18n.t('أفرغ «المحذوفة مؤخرًا»', 'Empty Recently Deleted') }}</h2>
+      <p>{{ i18n.t('ما تحذفه من الصور لا يختفي فورًا: يبقى في ألبوم «المحذوفة مؤخرًا» ٣٠ يومًا حتى تستطيع استرجاعه. افتح الألبوم واضغط «حذف الكل» لتعود المساحة الآن.', 'What you delete from Photos doesn’t disappear right away: it stays in the Recently Deleted album for 30 days so you can get it back. Open the album and tap Delete All to get the space back now.') }}</p>
+      <div class="path"><span>{{ i18n.t('الصور', 'Photos') }}</span><i>›</i><span>{{ i18n.t('أخرى', 'Utilities') }}</span><i>›</i><span>{{ i18n.t('المحذوفة مؤخرًا', 'Recently Deleted') }}</span></div>
+    </section>
+
+    <section class="g-sec" id="faq">
+      <h2>{{ i18n.t('أسئلة شائعة', 'FAQ') }}</h2>
+      <div class="cs-faq" style="margin-top:6px">
+        @for (q of faq; track q.enQ; let first = $first) {
+          <details [open]="first"><summary>{{ i18n.t(q.arQ, q.enQ) }}<img src="img/ic/chevron.down.svg" alt=""></summary><p>{{ i18n.t(q.arA, q.enA) }}</p></details>
+        }
+      </div>
+    </section>
+
+    <section class="g-sec" id="more">
+      <h2>{{ i18n.t('أدلة قريبة', 'Related') }}</h2>
+      <div class="related">
+        <a class="rel" [routerLink]="i18n.to('/guides/delete-duplicate-photos')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('كيف تحذف الصور المكررة والمتشابهة من الآيفون', 'How to delete duplicate and similar photos on iPhone') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
+        <a class="rel" [routerLink]="i18n.to('/guides/iphone-storage-full')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('ذاكرة الآيفون ممتلئة؟ هكذا تحرّر المساحة بدون iCloud', 'iPhone storage full? How to free up space without iCloud') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
+        <a class="rel" [routerLink]="i18n.to('/tools/speaker-cleaner')"><img src="img/ic/speaker.wave.3.fill.svg" alt=""><b>{{ i18n.t('منظّف السماعة: أخرج الماء والغبار من سماعة الآيفون', 'Speaker Cleaner: get water and dust out of your iPhone speaker') }}</b><span class="more">{{ i18n.t('صفحة الأداة', 'Tool page') }}</span></a>
+      </div>
+    </section>
+  </article>
+
+  <aside class="g-side" [attr.aria-label]="i18n.t('في هذه الصفحة', 'On this page')">
+    <nav class="toc"><h4>{{ i18n.t('في هذه الصفحة', 'On this page') }}</h4><ol>
+      @for (s of sections; track s.id) {<li><a [routerLink]="[]" [fragment]="s.id" [class.on]="active() === s.id">{{ i18n.t(s.ar, s.en) }}</a></li>}
+    </ol></nav>
+    <div class="side-app"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><b>{{ i18n.t('اعرف حجم ألبوم واتساب', 'See the size of your WhatsApp album') }}</b><span>{{ i18n.t('افحص جهازك مجانًا قبل أن تحذف أي شيء.', 'Scan your iPhone for free before you delete anything.') }}</span><app-appstore-badge placement="guide_wa_side" tone="black" /></div>
+  </aside>
+</div>
+
+<section id="get" style="padding-top:0;padding-bottom:clamp(56px,8vw,96px)"><div class="wrap">
+  <div class="cs-cta" csLive>
+    <div class="cta-in">
+      <img class="mark dk" src="img/mark.png" alt=""><img class="mark lt" src="img/mark-blue.png" alt="">
+      <h2>{{ i18n.t('جاهز تستعيد مساحتك؟', 'Ready to reclaim your space?') }}</h2>
+      <p class="cs-lede" style="margin-top:0">{{ i18n.t('نزّل CleanSpace وابدأ التنظيف اليوم.', 'Download CleanSpace and start cleaning today.') }}</p>
+      <app-appstore-badge placement="guide_wa_cta" tone="black" />
+      <span class="os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }}</span>
+    </div>
+  </div>
+</div></section>
+
+<div class="sticky-get" [class.show]="showBar()"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt="">
+  <div><b>{{ i18n.t('افحص جهازك مجانًا', 'Scan your iPhone for free') }}</b><span>{{ i18n.t('أول ١٠٠ ميغابايت بلا اشتراك', 'First 100 MB, no subscription') }}</span></div>
+  <a class="cs-btn btn-blue sm" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('guide_wa_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
+</div>

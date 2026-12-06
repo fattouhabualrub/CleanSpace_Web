@@ -1,0 +1,75 @@
+/* Support page styles: loaded with this page only (unencapsulated, scoped by .cs .spp-*). */
+/* ── /support (the approved redesign) — spp-prefixed so nothing on other pages can restyle it ── */
+.cs .spp{padding-block:clamp(28px,5vw,64px) clamp(48px,7vw,88px)}
+.cs .spp-head{text-align:center;max-width:720px;margin-inline:auto}
+.cs .spp-head h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.12;letter-spacing:-.01em;margin-top:6px}
+.cs .spp-head .cs-lede{margin-inline:auto}
+.cs .spp-find{position:relative;max-width:560px;margin:26px auto 0}
+.cs .spp-find input{width:100%;height:54px;border-radius:99px;border:1px solid var(--c-rim);background:var(--c-card);color:var(--c-fg);font:inherit;font-size:16px;
+  padding-block:0;padding-inline:20px 50px;outline:none;transition:border-color .2s,box-shadow .2s}
+.cs .spp-find input:focus{border-color:var(--c-blue);box-shadow:0 0 0 4px rgba(2,118,253,.2)}
+.cs .spp-find img{position:absolute;inset-inline-end:19px;top:50%;width:17px;transform:translateY(-50%);filter:var(--c-ink);opacity:.6}
+.cs .spp-qas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px;align-items:start}
+.cs .spp-qa{background:var(--c-card);border-radius:22px;padding:0 18px;transition:box-shadow .2s}
+.cs .spp-qa[open]{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c-blue) 40%,transparent)}
+.cs .spp-qa summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px 0;cursor:pointer}
+.cs .spp-qa summary::-webkit-details-marker{display:none}
+.cs .spp-qa summary .tile-ico{margin:0;width:40px;height:40px;border-radius:11px;flex:0 0 auto}
+.cs .spp-qa summary .tile-ico img{width:19px}
+.cs .spp-qa summary b{flex:1;font-size:16px;font-weight:800;line-height:1.4;text-align:start}
+.cs .spp-qa .chev{width:14px;filter:var(--c-ink);opacity:.6;transition:transform .25s;flex:0 0 auto}
+.cs .spp-qa[open] .chev{transform:rotate(180deg)}
+.cs .spp-qa p{color:var(--c-sub);font-size:15px;line-height:1.75;padding-inline-start:54px;padding-bottom:16px;text-align:start}
+.cs .spp-qa .more{display:inline-flex;margin-inline-start:54px;margin-top:-8px;margin-bottom:16px}
+.cs .spp-none{text-align:center;color:var(--c-sub);margin-top:22px}
+.cs .spp-contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;margin-top:clamp(40px,6vw,72px);background:var(--c-panel);border:1px solid var(--c-rim);
+  border-radius:var(--c-r-xl);padding:clamp(22px,4vw,40px);text-align:start}
+.cs .spp-contact h2{font-size:clamp(24px,3vw,32px);font-weight:900}
+.cs .spp-contact .cs-lede{font-size:15.5px;margin-top:8px}
+.cs .spp-ch{display:flex;align-items:center;gap:14px;background:var(--c-card);border-radius:18px;padding:16px;margin-top:14px;transition:background .2s}
+.cs .spp-ch:first-of-type{margin-top:24px}
+.cs .spp-ch:hover{background:var(--c-card-hover)}
+.cs .spp-ch .tile-ico{margin:0;flex:0 0 auto}
+.cs .spp-ch b{display:block;font-size:15.5px}
+.cs .spp-ch .ad{display:block;color:var(--c-sub);font-size:14px;text-align:start;unicode-bidi:plaintext}
+.cs .spp-form{background:var(--c-card);border-radius:24px;padding:22px}
+.cs .spp-fields{display:flex;flex-direction:column;gap:16px}
+.cs .spp-form .lbl{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+.cs .spp-topics{display:flex;flex-wrap:wrap;gap:8px}
+.cs .spp-topic{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--c-rim);background:var(--c-card2);color:var(--c-fg);font:inherit;font-size:13.5px;font-weight:700;
+  border-radius:99px;padding:8px 13px;cursor:pointer;transition:background .2s,border-color .2s}
+.cs .spp-topic img{width:14px;filter:var(--c-ink)}
+.cs .spp-topic[aria-pressed="true"]{background:var(--c-blue);border-color:var(--c-blue);color:#fff}
+.cs .spp-topic[aria-pressed="true"] img{filter:none}
+.cs .spp-form input[type=email],.cs .spp-form textarea{width:100%;border-radius:14px;border:1px solid var(--c-rim);background:var(--c-inset);color:var(--c-fg);font:inherit;font-size:15px;
+  padding:13px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.cs .spp-form textarea{min-height:128px;resize:vertical;line-height:1.6}
+.cs .spp-form input[type=email]{text-align:start}
+.cs .spp-form input:focus,.cs .spp-form textarea:focus{border-color:var(--c-blue);box-shadow:0 0 0 4px rgba(2,118,253,.18)}
+.cs .spp-form .err{display:none;color:var(--c-red-text);font-size:13px;font-weight:700;margin-top:6px}
+.cs .spp-form .bad .err{display:block}
+.cs .spp-form .bad input,.cs .spp-form .bad textarea{border-color:var(--c-red)}
+.cs .spp-dev{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--c-sub);cursor:pointer;line-height:1.6}
+.cs .spp-dev input{width:18px;height:18px;accent-color:var(--c-blue);flex:0 0 auto;margin:2px 0 0}
+.cs .spp-dev code{font:inherit;font-weight:700;color:var(--c-fg);background:var(--c-card2);border-radius:8px;padding:1px 8px;white-space:nowrap}
+.cs .spp-send{height:50px;width:100%;white-space:nowrap}
+.cs .spp-send img{width:17px;height:auto}
+.cs .spp-hint{font-size:12.5px;color:var(--c-faint);text-align:center;line-height:1.6;margin-top:-6px}
+.cs .spp-done{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:28px 10px}
+.cs .spp-done .dck{width:64px;height:64px;border-radius:50%;background:var(--c-green);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(48,209,88,.16)}
+.cs .spp-done .dck img{width:28px}
+.cs .spp-done h3{font-size:20px;font-weight:900}
+.cs .spp-done p{color:var(--c-sub);font-size:14.5px;line-height:1.7;max-width:36ch}
+.cs .spp-more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.cs .spp-more a{display:flex;align-items:center;gap:12px;background:var(--c-card);border-radius:18px;padding:16px;font-weight:700;font-size:15px;transition:background .2s}
+.cs .spp-more a:hover{background:var(--c-card-hover)}
+.cs .spp-more img{width:20px;filter:var(--c-ink);opacity:.85}
+.cs .spp-more a::after{content:"›";margin-inline-start:auto;color:var(--c-faint);font-size:20px}
+[dir="rtl"] .cs .spp-more a::after{content:"‹"}
+@media (max-width:900px){ .cs .spp-contact{grid-template-columns:1fr} }
+@media (max-width:700px){
+  .cs .spp-qas,.cs .spp-more{grid-template-columns:1fr}
+  .cs .spp-qa p{padding-inline-start:0}.cs .spp-qa .more{margin-inline-start:0}
+  .cs .spp-contact{border-radius:26px;padding:20px 16px}
+  .cs .spp-form{padding:18px}
+}

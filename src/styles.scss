@@ -1,12 +1,7 @@
 /* CleanSpace landing — "Clean Room"
    The stylesheet is split by concern; order matters only where a later layer
-   overrides an earlier one (base → chrome → sections → pages). */
+   overrides an earlier one (base → chrome → cs; page styles ship with each page). */
 @use 'styles/tokens';
 @use 'styles/base';
 @use 'styles/chrome';
-@use 'styles/hero';
-@use 'styles/swipe';
-@use 'styles/story';
-@use 'styles/privacy';
-@use 'styles/convert';
-@use 'styles/pages';
+@use 'styles/cs';

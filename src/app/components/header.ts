@@ -1,63 +1,94 @@
-import { Component, inject, signal, HostListener, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../services/i18n';
 import { APP_STORE_URL } from '../services/app-links';
-import { APP_NAME, APP_SHORT_NAME } from '../core/brand';
 import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 import { LanguagePickerComponent } from './language-picker';
 import { ThemeToggleComponent } from './theme-toggle';
 
+/**
+ * The redesign's header: logo, section links, theme switch, language, download,
+ * and on phones/tablets (≤1000 px) a menu button that opens the same links as a
+ * sheet under the header. The sheet closes on a link tap, on scroll, on Escape,
+ * and when the window grows past the breakpoint.
+ *
+ * `display: contents` on the host lets the inner <header> stick to the top of
+ * the whole page instead of only its own box.
+ */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-header',
   imports: [RouterLink, LanguagePickerComponent, ThemeToggleComponent],
+  host: { style: 'display:contents' },
   template: `
     <a class="skip-link" href="#main-content">{{ i18n.t('تخطَّ إلى المحتوى', 'Skip to content') }}</a>
-    <nav class="nav" [class.nav--scrolled]="scrolled()">
-      <div class="nav__inner">
-        <a class="brand" routerLink="/" [attr.aria-label]="i18n.t('كلين سبيس — الصفحة الرئيسية', 'CleanSpace — home')">
-          <span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M11.26 6.95 A5.68 5.68 0 1 0 16.94 12.63" fill="none" stroke="currentColor" stroke-width="2.39"/>
-              <path fill="currentColor" transform="translate(15.84 8.17) scale(0.605) translate(-12 -8.6)" d="M12 2.4c.55 4.35 1.85 5.65 6.2 6.2-4.35.55-5.65 1.85-6.2 6.2-.55-4.35-1.85-5.65-6.2-6.2 4.35-.55 5.65-1.85 6.2-6.2Z"/>
-            </svg>
-          </span><span class="brand__name">{{ APP_SHORT_NAME }}<span class="brand__suffix">{{ APP_NAME_SUFFIX }}</span></span>
+    <header class="top cs-surface" #bar>
+      <div class="wrap top-in">
+        <a class="cs-brand" [routerLink]="i18n.to('/')" [attr.aria-label]="i18n.t('كلين سبيس — الصفحة الرئيسية', 'CleanSpace — home')">
+          <img class="dk" src="img/mark.png" alt="" width="28" height="28">
+          <img class="lt" src="img/mark-blue.png" alt="" width="28" height="28">
+          <img class="wm dk" src="img/wordmark-white.png" alt="CleanSpace" height="15">
+          <img class="wm lt" src="img/wordmark-ink.png" alt="CleanSpace" height="15">
         </a>
-        <div class="nav__links">
-          <a routerLink="/" fragment="try">{{ i18n.t('وضع السحب', 'Swipe mode') }}</a>
-          <a routerLink="/" fragment="features">{{ i18n.t('الميزات', 'Features') }}</a>
-          <a routerLink="/" fragment="plans">{{ i18n.t('الأسعار', 'Plans') }}</a>
-          <a routerLink="/support">{{ i18n.t('الدعم', 'Support') }}</a>
-          <a routerLink="/privacy">{{ i18n.t('الخصوصية', 'Privacy') }}</a>
-        </div>
-        <div class="nav__actions">
+        <nav class="cs-nav" [attr.aria-label]="i18n.t('الأقسام', 'Sections')">
+          <a [routerLink]="i18n.to('/')" fragment="features">{{ i18n.t('الميزات', 'Features') }}</a>
+          <a [routerLink]="i18n.to('/')" fragment="tools">{{ i18n.t('الأدوات', 'Tools') }}</a>
+          <a [routerLink]="i18n.to('/')" fragment="pricing">{{ i18n.t('الأسعار', 'Plans') }}</a>
+          <a [routerLink]="i18n.to('/')" fragment="guides">{{ i18n.t('الأدلة', 'Guides') }}</a>
+          <a [routerLink]="i18n.to('/support')">{{ i18n.t('الدعم', 'Support') }}</a>
+        </nav>
+        <div class="top-actions">
           <app-theme-toggle />
-          <app-language-picker />
-          <a class="btn btn--primary"
-             [href]="APP_STORE_URL"
-             target="_blank"
-             rel="noopener noreferrer"
-             (click)="analytics.downloadClick('header')">
-            {{ i18n.t('حمّل الآن', 'Get the App') }}
-          </a>
+          <app-language-picker class="top-lang" />
+          <a class="cs-btn btn-blue sm" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer"
+             (click)="analytics.downloadClick('header')">{{ i18n.t('حمّل الآن', 'Get the App') }}</a>
+          <button class="burger" type="button" [attr.aria-expanded]="open()" aria-controls="cs-menu"
+                  [attr.aria-label]="i18n.t('القائمة', 'Menu')" (click)="toggle(bar)"><i></i><i></i><i></i></button>
         </div>
-        <span class="nav__progress" aria-hidden="true"></span>
+      </div>
+    </header>
+    <nav class="menu cs-surface" id="cs-menu" [hidden]="!open()" [style.top.px]="menuTop()"
+         [attr.aria-label]="i18n.t('القائمة', 'Menu')" (click)="onMenuClick($event)">
+      <div class="wrap">
+        <a [routerLink]="i18n.to('/')" fragment="features">{{ i18n.t('الميزات', 'Features') }}</a>
+        <a [routerLink]="i18n.to('/')" fragment="sources">{{ i18n.t('التنظيف حسب المصدر', 'Clean by source') }}</a>
+        <a [routerLink]="i18n.to('/')" fragment="tools">{{ i18n.t('الأدوات', 'Tools') }} <span class="new">{{ i18n.t('جديد', 'New') }}</span></a>
+        <a [routerLink]="i18n.to('/')" fragment="pricing">{{ i18n.t('الأسعار', 'Plans') }}</a>
+        <a [routerLink]="i18n.to('/')" fragment="guides">{{ i18n.t('الأدلة', 'Guides') }}</a>
+        <a [routerLink]="i18n.to('/support')">{{ i18n.t('الدعم', 'Support') }}</a>
+        <div class="menu-foot">
+          <app-language-picker />
+          <a class="cs-btn btn-blue" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer"
+             (click)="analytics.downloadClick('menu')">{{ i18n.t('حمّل التطبيق', 'Get the app') }}</a>
+        </div>
       </div>
     </nav>
   `,
 })
 export class HeaderComponent {
-  i18n = inject(I18n);
+  readonly i18n = inject(I18n);
   readonly analytics = inject(GoogleAnalyticsService);
-  readonly APP_SHORT_NAME = APP_SHORT_NAME;
-  /** The ": Photo Cleaner" tail, split off so CSS can drop it on narrow screens
-   *  where the full name would wrap and double the navbar's height. */
-  readonly APP_NAME_SUFFIX = APP_NAME.slice(APP_SHORT_NAME.length);
   readonly APP_STORE_URL = APP_STORE_URL;
-  readonly scrolled = signal(false);
+  readonly open = signal(false);
+  readonly menuTop = signal(0);
+
+  toggle(bar: HTMLElement): void {
+    if (!this.open()) this.menuTop.set(bar.getBoundingClientRect().bottom);
+    this.open.update((v) => !v);
+  }
+
+  onMenuClick(e: Event): void {
+    if ((e.target as HTMLElement).closest('a')) this.open.set(false);
+  }
 
   @HostListener('window:scroll')
-  onScroll(): void {
-    this.scrolled.set(window.scrollY > 12);
+  @HostListener('window:keydown.escape')
+  close(): void {
+    if (this.open()) this.open.set(false);
+  }
+
+  @HostListener('window:resize')
+  onResize(): void {
+    if (window.innerWidth > 1000) this.close();
   }
 }

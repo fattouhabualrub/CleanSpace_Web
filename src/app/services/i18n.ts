@@ -1,4 +1,5 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
+import { DICTS } from './i18n-dicts';
 
 export type Lang =
   | 'ar' | 'en' | 'ckb' | 'de' | 'es' | 'fa' | 'fr' | 'hi' | 'id'
@@ -56,13 +57,23 @@ export class I18n {
   /** Screenshots exist only in ar & en; every other language shows the English shots. */
   readonly shotLang = computed<'ar' | 'en'>(() => (this.lang() === 'ar' ? 'ar' : 'en'));
 
+  /**
+   * An internal link under the active language: to('/terms') → '/ar/terms', to('/') → '/ar'.
+   * Unprefixed links still work in the browser (langGuard redirects them), but the prerendered
+   * HTML would hand crawlers '/terms', which the server answers with the empty app shell.
+   */
+  to(path: string): string {
+    const l = this.lang();
+    return path === '/' ? `/${l}` : `/${l}${path}`;
+  }
+
   private readonly codes = new Set<Lang>(this.languages.map((l) => l.code));
 
-  /** ar & en ship inline; the 19-language dictionary is a lazy chunk loaded
-   *  on demand the first time a non-ar/en language is selected. Until then, and as a
-   *  fallback for any missing key, t() returns English. */
+  /** ar & en ship inline; each of the other 19 languages is its own lazy chunk, loaded
+   *  the first time that language is used. Until then, and as a fallback for any missing
+   *  key, t() returns English. */
   private readonly dict = signal<Record<string, Record<string, string>>>({});
-  private dictLoading?: Promise<void>;
+  private readonly dictLoading = new Map<Lang, Promise<void>>();
 
   /** Injected, not the global: during prerendering there is no global `document`. */
   private readonly doc = inject(DOCUMENT);
@@ -73,7 +84,7 @@ export class I18n {
       : null) as Lang | null;
     if (saved && this.codes.has(saved)) this.lang.set(saved);
     this.apply();
-    if (this.lang() !== 'ar' && this.lang() !== 'en') void this.ensureDict();
+    if (this.lang() !== 'ar' && this.lang() !== 'en') void this.ensureDict(this.lang());
   }
 
   /** Inline bilingual helper: t('عربي', 'english'). English doubles as the dictionary key. */
@@ -93,7 +104,7 @@ export class I18n {
     if (!this.codes.has(l)) return Promise.resolve();
     if (l !== 'ar' && l !== 'en') {
       // Load the dictionary first so switching lands directly in the target language.
-      return this.ensureDict().then(() => {
+      return this.ensureDict(l).then(() => {
         this.lang.set(l);
         this.apply();
       });
@@ -103,12 +114,14 @@ export class I18n {
     return Promise.resolve();
   }
 
-  private ensureDict(): Promise<void> {
-    if (this.dictLoading) return this.dictLoading;
-    this.dictLoading = import('./i18n-translations').then((m) => {
-      this.dict.set(m.TRANSLATIONS);
-    });
-    return this.dictLoading;
+  private ensureDict(l: Lang): Promise<void> {
+    let p = this.dictLoading.get(l);
+    if (!p) {
+      const load = DICTS[l];
+      p = load ? load().then((d) => this.dict.update((all) => ({ ...all, [l]: d }))) : Promise.resolve();
+      this.dictLoading.set(l, p);
+    }
+    return p;
   }
 
   /** Kept for back-compat: flips between Arabic and English. */

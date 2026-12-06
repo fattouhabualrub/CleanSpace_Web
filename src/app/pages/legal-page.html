@@ -1,0 +1,61 @@
+<!-- /privacy and /terms — the approved redesign: title with last-updated and reading-time chips, a
+     switch between the two documents, a sticky table of contents (a folding list on phones), the
+     admin text split into numbered sections, a reading-progress bar and a closing card. -->
+<div class="page cs-surface cs-page">
+<div class="lgp-bar" aria-hidden="true"><i #bar></i></div>
+<section class="lgp"><div class="wrap">
+  <div class="lgp-head">
+    <div class="eyebrow"><img [src]="type === 'privacy' ? 'img/ic/lock.shield.fill.svg' : 'img/ic/doc.fill.svg'" alt="">{{ i18n.t('قانوني', 'Legal') }}</div>
+    <h1>{{ doc()?.title || fallbackTitle() }}</h1>
+    @if (doc(); as d) {
+      <div class="lgp-meta">
+        @if (d.updatedAt) {<span><img src="img/ic/clock.arrow.circlepath.svg" alt="">{{ i18n.t('آخر تحديث', 'Last updated') }}: {{ formatDate(d.updatedAt) }}</span>}
+        <span><img src="img/ic/timer.svg" alt="">{{ readTime() }}</span>
+      </div>
+    }
+    <nav class="lgp-tabs" [attr.aria-label]="i18n.t('المستندات القانونية', 'Legal documents')">
+      <a [routerLink]="i18n.to('/privacy')" [attr.aria-current]="type === 'privacy' ? 'page' : null">{{ i18n.t('سياسة الخصوصية', 'Privacy Policy') }}</a>
+      <a [routerLink]="i18n.to('/terms')" [attr.aria-current]="type === 'terms' ? 'page' : null">{{ i18n.t('الشروط والأحكام', 'Terms & Conditions') }}</a>
+    </nav>
+  </div>
+
+  @if (loading()) {
+    <div class="lgp-loading" role="status" aria-live="polite"><span class="lgp-spin" aria-hidden="true"></span>{{ i18n.t('جارٍ التحميل…', 'Loading…') }}</div>
+  } @else if (errored() || !parts()) {
+    <p class="lgp-note">{{ i18n.t('تعذّر تحميل المحتوى حاليًا. يرجى المحاولة لاحقًا.', 'This content is unavailable right now. Please try again later.') }}</p>
+  } @else if (parts(); as p) {
+    <div class="lgp-grid">
+      <nav class="lgp-toc" [attr.aria-label]="i18n.t('في هذه الصفحة', 'On this page')"><b>{{ i18n.t('في هذه الصفحة', 'On this page') }}</b>
+        @for (s of p.sections; track s.id; let i = $index) {
+          <a [href]="path() + '#' + s.id" [class.on]="cur() === i" [attr.aria-current]="cur() === i ? 'location' : null" (click)="go($event, s.id)" [innerHTML]="s.title"></a>
+        }
+      </nav>
+      <div class="lgp-main">
+        <details class="lgp-tocm" #tocM><summary>{{ i18n.t('في هذه الصفحة', 'On this page') }}<img src="img/ic/chevron.down.svg" alt=""></summary>
+          <nav>@for (s of p.sections; track s.id) {<a [href]="path() + '#' + s.id" (click)="go($event, s.id, tocM)" [innerHTML]="s.title"></a>}</nav></details>
+        <article class="lgp-body" #body [attr.dir]="dir()" [attr.lang]="doc()?.servedLocale">
+          @if (p.lead) {<div class="lgp-lead" [innerHTML]="p.lead"></div>}
+          @for (s of p.sections; track s.id) {
+            <h2 [id]="s.id" [innerHTML]="s.title"></h2>
+            <div [innerHTML]="s.html"></div>
+          }
+        </article>
+        <div class="lgp-end"><span class="tile-ico" style="--c:var(--c-blue)"><img src="img/ic/bubble.left.and.text.bubble.right.fill.svg" alt=""></span>
+          <div class="tx">
+            @if (type === 'privacy') {
+              <b>{{ i18n.t('عندك سؤال عن خصوصيتك؟', 'Have a question about your privacy?') }}</b>
+              <span>{{ i18n.t('اقرأ أيضاً «الشروط والأحكام»، أو راسلنا مباشرة.', 'Also read the Terms & Conditions, or write to us directly.') }}</span>
+            } @else {
+              <b>{{ i18n.t('عندك سؤال عن هذه الشروط؟', 'Have a question about these terms?') }}</b>
+              <span>{{ i18n.t('اقرأ أيضاً «سياسة الخصوصية»، أو راسلنا مباشرة.', 'Also read the Privacy Policy, or write to us directly.') }}</span>
+            }
+          </div>
+          <div class="btns">
+            <button class="cs-btn btn-ghost sm" type="button" (click)="print()"><img src="img/ic/doc.fill.svg" alt="">{{ i18n.t('طباعة', 'Print') }}</button>
+            <a class="cs-btn btn-blue sm" [routerLink]="i18n.to('/support')">{{ i18n.t('راسلنا', 'Write to us') }}</a>
+          </div></div>
+      </div>
+    </div>
+  }
+</div></section>
+</div>

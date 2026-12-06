@@ -1,57 +1,62 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../services/i18n';
-import { AppStoreBadgeComponent } from './appstore-badge';
 
+/** The redesign's footer: brand line plus five link columns, including the new tool and guide pages. */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-footer',
-  imports: [RouterLink, AppStoreBadgeComponent],
+  imports: [RouterLink],
+  host: { style: 'display:contents' },
   template: `
-    <footer class="footer">
-      <div class="container footer__top">
-        <div class="footer__brandcol">
-          <div class="brand"><span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M11.26 6.95 A5.68 5.68 0 1 0 16.94 12.63" fill="none" stroke="currentColor" stroke-width="2.39"/>
-              <path fill="currentColor" transform="translate(15.84 8.17) scale(0.605) translate(-12 -8.6)" d="M12 2.4c.55 4.35 1.85 5.65 6.2 6.2-4.35.55-5.65 1.85-6.2 6.2-.55-4.35-1.85-5.65-6.2-6.2 4.35-.55 5.65-1.85 6.2-6.2Z"/>
-            </svg>
-          </span> CleanSpace</div>
-          <p class="footer__tagline">
-            {{ i18n.t('منظّف ذكي وخاص لجهازك — كل المعالجة على جهازك.',
-                      'A smart, private cleaner for your device — all processing stays on-device.') }}
-          </p>
-          <app-appstore-badge placement="footer" />
+    <footer class="foot cs-surface">
+      <div class="wrap foot-in">
+        <div>
+          <a class="cs-brand" [routerLink]="i18n.to('/')" style="display:flex;margin:0" [attr.aria-label]="i18n.t('كلين سبيس — الصفحة الرئيسية', 'CleanSpace — home')">
+            <img class="dk" src="img/mark.png" alt="" width="28" height="28"><img class="lt" src="img/mark-blue.png" alt="" width="28" height="28">
+            <img class="wm dk" src="img/wordmark-white.png" alt="CleanSpace" height="15"><img class="wm lt" src="img/wordmark-ink.png" alt="CleanSpace" height="15">
+          </a>
+          <p class="about">{{ i18n.t('منظّف ذكي وخاص لجهازك — كل المعالجة تبقى على جهازك.', 'A smart, private cleaner for your device — all processing stays on-device.') }}<br><span dir="ltr">© {{ year }} CleanSpace</span></p>
         </div>
-        <nav class="footer__col">
+        <div>
           <h4>{{ i18n.t('المنتج', 'Product') }}</h4>
-          <a routerLink="/download">{{ i18n.t('تحميل التطبيق', 'Download the app') }}</a>
-          <a routerLink="/" fragment="features">{{ i18n.t('الميزات', 'Features') }}</a>
-          <a routerLink="/" fragment="compare">{{ i18n.t('المقارنة', 'Compare') }}</a>
-          <a routerLink="/" fragment="plans">{{ i18n.t('الأسعار', 'Plans') }}</a>
-          <a routerLink="/" fragment="faq">{{ i18n.t('الأسئلة الشائعة', 'FAQ') }}</a>
-        </nav>
-        <nav class="footer__col">
-          <h4>{{ i18n.t('قانوني', 'Legal') }}</h4>
-          <a routerLink="/terms">{{ i18n.t('الشروط والأحكام', 'Terms & Conditions') }}</a>
-          <a routerLink="/privacy">{{ i18n.t('سياسة الخصوصية', 'Privacy Policy') }}</a>
-          <a routerLink="/" fragment="plans">{{ i18n.t('الاشتراكات', 'Subscriptions') }}</a>
-        </nav>
-        <nav class="footer__col">
-          <h4>{{ i18n.t('تواصل', 'Contact') }}</h4>
-          <a routerLink="/support">{{ i18n.t('راسلنا', 'Contact us') }}</a>
-          <a href="mailto:support@cleaningspace.app">{{ i18n.t('الدعم', 'Support') }}</a>
-        </nav>
+          <a [routerLink]="i18n.to('/')" fragment="features">{{ i18n.t('الميزات', 'Features') }}</a>
+          <a [routerLink]="i18n.to('/')" fragment="tools">{{ i18n.t('الأدوات', 'Tools') }}</a>
+          <a [routerLink]="i18n.to('/')" fragment="pricing">{{ i18n.t('الأسعار', 'Plans') }}</a>
+          <a [routerLink]="i18n.to('/download')">{{ i18n.t('تحميل التطبيق', 'Download the app') }}</a>
+        </div>
+        <div>
+          <h4>{{ i18n.t('الميزات', 'Features') }}</h4>
+          <a [routerLink]="i18n.to('/')" fragment="finds">{{ i18n.t('الصور المكررة', 'Duplicate photos') }}</a>
+          <a [routerLink]="i18n.to('/')" fragment="features">{{ i18n.t('ضغط الفيديو', 'Video compression') }}</a>
+          <a [routerLink]="i18n.to('/')" fragment="swipe">{{ i18n.t('وضع السحب', 'Swipe mode') }}</a>
+          <a [routerLink]="i18n.to('/')" fragment="features">{{ i18n.t('الخزنة السرية', 'Secret Vault') }}</a>
+          <a [routerLink]="i18n.to('/')" fragment="sources">{{ i18n.t('التنظيف حسب المصدر', 'Clean by source') }}</a>
+        </div>
+        <div>
+          <h4>{{ i18n.t('الأدوات', 'Tools') }}</h4>
+          <a [routerLink]="i18n.to('/tools/speaker-cleaner')">{{ i18n.t('منظّف السماعة', 'Speaker Cleaner') }}</a>
+          <a [routerLink]="i18n.to('/')" fragment="tools">{{ i18n.t('سرعة الإنترنت', 'Internet Speed') }}</a>
+        </div>
+        <div>
+          <h4>{{ i18n.t('الأدلة', 'Guides') }}</h4>
+          <a [routerLink]="i18n.to('/guides/iphone-storage-full')">{{ i18n.t('ذاكرة ممتلئة', 'Storage full') }}</a>
+          <a [routerLink]="i18n.to('/guides/delete-duplicate-photos')">{{ i18n.t('الصور المكررة', 'Duplicate photos') }}</a>
+          <a [routerLink]="i18n.to('/guides/whatsapp-storage')">{{ i18n.t('صور واتساب', 'WhatsApp photos') }}</a>
+          <a [routerLink]="i18n.to('/')" fragment="guides">{{ i18n.t('كل الأدلة', 'All guides') }}</a>
+        </div>
+        <div>
+          <h4>{{ i18n.t('قانوني وتواصل', 'Legal & contact') }}</h4>
+          <a [routerLink]="i18n.to('/privacy')">{{ i18n.t('سياسة الخصوصية', 'Privacy Policy') }}</a>
+          <a [routerLink]="i18n.to('/terms')">{{ i18n.t('الشروط والأحكام', 'Terms & Conditions') }}</a>
+          <a [routerLink]="i18n.to('/support')">{{ i18n.t('الدعم', 'Support') }}</a>
+          <a href="mailto:support@cleaningspace.app">{{ i18n.t('راسلنا', 'Contact us') }}</a>
+        </div>
       </div>
-      <div class="container footer__bottom">
-        <span class="footer__copy">© {{ year }} CleanSpace. {{ i18n.t('كل الحقوق محفوظة.', 'All rights reserved.') }}</span>
-        <span class="footer__made">{{ i18n.t('صُنع بعناية لخصوصيتك.', 'Made with care for your privacy.') }}</span>
-      </div>
-      <span class="footer__wordmark" aria-hidden="true">CleanSpace</span>
     </footer>
   `,
 })
 export class FooterComponent {
-  i18n = inject(I18n);
-  year = new Date().getFullYear();
+  readonly i18n = inject(I18n);
+  readonly year = 2026;
 }

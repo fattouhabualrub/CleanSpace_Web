@@ -1,0 +1,143 @@
+<!-- Guide: delete duplicate & similar photos (approved prototype: docs/studies/website/guide-duplicates.html in the app repo). -->
+<div class="page cs-surface cs-page">
+<div class="wrap">
+  <nav class="crumbs" [attr.aria-label]="i18n.t('مسار الصفحة', 'Breadcrumb')"><a [routerLink]="i18n.to('/')">{{ i18n.t('الرئيسية', 'Home') }}</a><span><a [routerLink]="i18n.to('/')" fragment="guides">{{ i18n.t('الأدلة', 'Guides') }}</a></span><span>{{ i18n.t('الصور المكررة', 'Duplicate photos') }}</span></nav>
+  <header class="g-head">
+    <h1>{{ i18n.t('كيف تحذف الصور المكررة والمتشابهة من الآيفون', 'How to delete duplicate and similar photos on iPhone') }}</h1>
+    <div class="g-meta"><b><img class="dk" src="img/mark.png" alt=""><img class="lt" src="img/mark-blue.png" alt="">{{ i18n.t('فريق CleanSpace', 'CleanSpace team') }}</b><i></i><span>{{ i18n.t('آخر تحديث', 'Last updated') }} {{ updated() }}</span><i></i><span>{{ i18n.t('٥ دقائق قراءة', '5 min read') }}</span><i></i><span>{{ i18n.t('iOS 16 وأحدث', 'iOS 16 and later') }}</span></div>
+  </header>
+</div>
+
+<div class="wrap g-layout">
+  <article class="g-main">
+    <section class="answer" aria-labelledby="ans">
+      <h2 id="ans">{{ i18n.t('الجواب باختصار', 'The short answer') }}</h2>
+      <p>{{ i18n.t('منذ iOS 16 يجمع تطبيق الصور النسخ المتطابقة في ألبوم «التكرارات» ضمن قسم «أخرى»، ويمكنك دمج كل مجموعة بضغطة. لكنه لا يجمع اللقطات المتشابهة ولا المتتابعة، ولا النسخ التي أُعيد حفظها بجودة مختلفة مثل صور واتساب. يجمع CleanSpace كل هذه الأنواع في مجموعات على جهازك، ويضع شارة «الأفضل» على الصورة التي ننصح بالاحتفاظ بها، فتحذف الباقي بضغطة. بعد الحذف أفرغ «المحذوفة مؤخرًا» لتعود المساحة فورًا.', 'Since iOS 16, the Photos app gathers exact copies in a Duplicates album under Utilities, and you can merge each group in a tap. It doesn’t group similar shots or bursts, or copies saved again at a different quality, like WhatsApp photos. CleanSpace groups all of these on your device and puts a “Best” badge on the photo worth keeping, so you delete the rest in a tap. After deleting, empty Recently Deleted to get the space back right away.') }}</p>
+    </section>
+
+    <details class="toc-m" #tocM><summary>{{ i18n.t('في هذه الصفحة', 'On this page') }}<img src="img/ic/chevron.down.svg" alt=""></summary><ol>
+      @for (s of sections; track s.id) {<li><a [routerLink]="[]" [fragment]="s.id" (click)="tocM.open = false">{{ i18n.t(s.ar, s.en) }}</a></li>}
+    </ol></details>
+
+    <section class="g-sec" id="s1">
+      <h2><span class="n">1</span>{{ i18n.t('المكرر والمتشابه: ما الفرق؟', 'Duplicates vs. look-alikes') }}</h2>
+      <p>{{ i18n.t('هما نوعان مختلفان، ولكل منهما طريقة حذف.', 'They are two different things, and each is deleted differently.') }}</p>
+      <div class="gd-vs">
+        <div class="gd-vs-card"><div class="gd-tiles"><figure><img src="tiles/petra.webp" alt=""></figure><figure><img src="tiles/petra.webp" alt=""></figure><figure><img src="tiles/petra.webp" alt=""></figure></div>
+          <b>{{ i18n.t('مكرر', 'Duplicate') }}</b><span>{{ i18n.t('نفس الصورة تمامًا، محفوظة أكثر من مرة. احذف النسخ بلا تردد: لن تخسر شيئًا.', 'The exact same photo, saved more than once. Delete the copies without a second thought: you lose nothing.') }}</span></div>
+        <div class="gd-vs-card"><div class="gd-tiles"><figure><img src="tiles/kids-hug.webp" alt="" style="object-position:30% 40%"></figure><figure><img src="tiles/kids-hug.webp" alt="" style="object-position:55% 45%;transform:scale(1.12)"></figure><figure><img src="tiles/kids-hug.webp" alt="" style="object-position:70% 50%;filter:brightness(.9)"></figure></div>
+          <b>{{ i18n.t('متشابه', 'Look-alike') }}</b><span>{{ i18n.t('لقطات متقاربة لنفس اللحظة، تختلف قليلًا. اختر الأوضح واحذف الباقي.', 'Near-identical shots of the same moment, slightly different. Keep the sharpest and delete the rest.') }}</span></div>
+      </div>
+    </section>
+
+    <section class="g-sec" id="s2">
+      <h2><span class="n">2</span>{{ i18n.t('الطريقة المجانية: ألبوم «التكرارات»', 'The free way: the Duplicates album') }}</h2>
+      <p>{{ i18n.t('تطبيق الصور يكتشف النسخ المتطابقة وحده، ولا يحتاج أي تطبيق إضافي.', 'The Photos app finds exact copies on its own; you don’t need another app.') }}</p>
+      <ol class="gd-steps">
+        <li>{{ i18n.t('افتح تطبيق الصور وانزل إلى قسم «أخرى».', 'Open the Photos app and scroll down to Utilities.') }}</li>
+        <li>{{ i18n.t('اضغط «التكرارات». إن لم يظهر، فالآيفون لم ينتهِ من فهرسة المكتبة بعد.', 'Tap Duplicates. If it isn’t there, your iPhone hasn’t finished indexing the library yet.') }}</li>
+        <li>{{ i18n.t('اضغط «دمج» بجانب كل مجموعة: يُبقي الآيفون النسخة الأعلى جودة ويجمع معلومات الباقي فيها.', 'Tap Merge next to each group: iPhone keeps the highest-quality copy and folds the others’ details into it.') }}</li>
+      </ol>
+      <div class="path"><span>{{ i18n.t('الصور', 'Photos') }}</span><i>›</i><span>{{ i18n.t('أخرى', 'Utilities') }}</span><i>›</i><span>{{ i18n.t('التكرارات', 'Duplicates') }}</span></div>
+      <div class="gd-note"><img src="img/ic/exclamationmark.triangle.fill.svg" alt=""><p>{{ i18n.t('الألبوم لا يشمل اللقطات المتشابهة ولا المتتابعة، ولا الصورة نفسها إن أُعيد حفظها بحجم مختلف. والفهرسة الأولى قد تستغرق أيامًا في المكتبات الكبيرة، وتسرع حين يكون الجهاز مقفلًا وعلى الشاحن.', 'The album leaves out similar shots and bursts, and the same photo saved again at a different size. The first indexing can take days for a large library, and goes faster while the phone is locked and charging.') }}</p></div>
+    </section>
+
+    <section class="g-sec" id="s3">
+      <h2><span class="n">3</span>{{ i18n.t('اللقطات المتشابهة والمتتابعة', 'Similar shots and bursts') }}</h2>
+      <p>{{ i18n.t('السيلفي المتكررة، وعشر لقطات لنفس الغروب، وصور «التتابع» السريعة: هذه لا يجمعها تطبيق الصور، فتبقى تملأ المكتبة. حذفها يدويًا يعني أن تقارن الصور واحدة واحدة.', 'Repeated selfies, ten shots of the same sunset, quick bursts: the Photos app doesn’t group these, so they keep filling your library. Deleting them by hand means comparing photos one by one.') }}</p>
+      <div class="ways"><div class="way"><h3><img src="img/ic/gearshape.fill.svg" alt="">{{ i18n.t('بدون تطبيق', 'Without an app') }}</h3><p>{{ i18n.t('للصور المتتابعة: افتح الصورة واضغط «تحديد»، اختر اللقطات التي تريدها، واحذف الباقي. أما المتشابهة فلا بد من مراجعتها يدويًا.', 'For bursts: open the photo, tap Select, choose the shots you want and delete the rest. Similar shots have to be reviewed by hand.') }}</p></div>
+        <div class="way app"><h3><img class="dk" src="img/mark.png" alt=""><img class="lt" src="img/mark-blue.png" alt="">{{ i18n.t('مع CleanSpace', 'With CleanSpace') }}</h3><p>{{ i18n.t('يجمع اللقطات المتشابهة في مجموعات، ويختار الأوضح منها تلقائيًا ليبقى، ويحدد الباقي للحذف. أنت تراجع وتؤكد.', 'Groups similar shots, picks the sharpest to keep and selects the rest for deletion. You review and confirm.') }}</p></div></div>
+    </section>
+
+    <section class="g-sec" id="try">
+      <h2>{{ i18n.t('جرّب: اختر الأفضل', 'Try it: pick the best') }}</h2>
+      <p class="muted">{{ i18n.t('هذه لقطات متشابهة لنفس اللحظة. الأولى عليها شارة «الأفضل»؛ اضغط أي صورة لتحددها أو تلغيها.', 'These are similar shots of one moment. The first has the “Best” badge; tap any photo to select or unselect it.') }}</p>
+      <div class="gd-pick">
+        @for (p of picks; track $index; let i = $index) {
+          <button type="button" class="gd-pk" [attr.aria-pressed]="picked()[i]" (click)="togglePick(i)" [attr.aria-label]="(p.best ? i18n.t('الأفضل', 'Best') + ' · ' : '') + p.mb + ' MB'">
+            <img src="tiles/kid-sea.webp" alt="" [attr.style]="p.style">
+            @if (p.best) {<span class="gd-pk-best">{{ i18n.t('الأفضل', 'Best') }}</span>}
+            <span class="gd-pk-ck"></span><em dir="ltr">{{ p.mb }} MB</em>
+          </button>
+        }
+      </div>
+      <div class="gd-sum" aria-live="polite">
+        @if (pickCount()) {
+          {{ i18n.t('المحدد للحذف', 'Selected') }}: <bdi>{{ pickCount() }}</bdi> · {{ i18n.t('التوفير', 'You save') }} <b><bdi>{{ pickMb().toFixed(1) }} MB</bdi></b>
+        } @else {
+          {{ i18n.t('لن تحذف شيئًا', 'Nothing selected') }}
+        }
+      </div>
+    </section>
+
+    <section class="g-sec" id="s4">
+      <h2><span class="n">4</span>{{ i18n.t('مع CleanSpace خطوة بخطوة', 'With CleanSpace, step by step') }}</h2>
+      <div class="gd-howto">
+        <figure class="gd-shot"><img [src]="shots.src('duplicates')" [attr.srcset]="shots.srcset('duplicates', 720)" sizes="240px" loading="lazy" [alt]="i18n.t('شاشة الصور المكررة في CleanSpace', 'The Duplicate Photos screen in CleanSpace')"></figure>
+        <ol class="gd-steps">
+          <li>{{ i18n.t('افتح CleanSpace واترك الفحص يكتمل. يتم على جهازك، ولا يحتاج إنترنت.', 'Open CleanSpace and let the scan finish. It runs on your device and needs no internet.') }}</li>
+          <li>{{ i18n.t('اضغط «صور مكررة». تظهر المجموعات مرتبة من الأكبر توفيرًا، ولكل مجموعة عدد نسخها وحجمها.', 'Tap Duplicate Photos. Groups are sorted by how much they save, each with its number of copies and size.') }}</li>
+          <li>{{ i18n.t('في كل مجموعة صورة عليها شارة «الأفضل» وهي غير محددة؛ الباقي محدد للحذف. غيّر ما تريد.', 'In each group, the photo with the “Best” badge is left unselected; the rest are selected for deletion. Change anything you like.') }}</li>
+          <li>{{ i18n.t('اضغط زر الحذف في الأسفل، ثم أكّد في نافذة iOS. تنتقل الصور إلى «المحذوفة مؤخرًا».', 'Tap the delete button at the bottom, then confirm in the iOS prompt. The photos move to Recently Deleted.') }}</li>
+        </ol>
+      </div>
+      <div class="inline-cta"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><div><b>{{ i18n.t('اعرف كم نسخة مكررة عندك', 'See how many duplicates you have') }}</b><span>{{ i18n.t('الفحص مجاني، وأول ١٠٠ ميغابايت من الحذف مجانًا بلا اشتراك.', 'The scan is free, and the first 100 MB of deleting is free with no subscription.') }}</span></div><app-appstore-badge placement="guide_dups_inline" tone="black" /></div>
+    </section>
+
+    <section class="g-sec" id="s5">
+      <h2><span class="n">5</span>{{ i18n.t('صور واتساب المحفوظة مرتين', 'WhatsApp photos saved twice') }}</h2>
+      <p>{{ i18n.t('حين تصلك الصورة نفسها في أكثر من محادثة، أو تحفظها ثم تعيد إرسالها، تُحفظ أحيانًا بأحجام وجودة مختلفة. هذه لا يعتبرها ألبوم «التكرارات» نسخة، لأن ملفاتها ليست متطابقة.', 'When the same photo reaches you in several chats, or you save it and send it again, it is sometimes stored at different sizes and quality. The Duplicates album doesn’t count these as copies, because the files aren’t identical.') }}</p>
+      <div class="ways"><div class="way"><h3><img src="img/ic/gearshape.fill.svg" alt="">{{ i18n.t('بدون تطبيق', 'Without an app') }}</h3><p>{{ i18n.t('أوقف حفظ الصور تلقائيًا حتى لا تتكرر من جديد: من إعدادات الدردشات في واتساب، أطفئ خيار حفظ الوسائط في الصور.', 'Stop photos from saving automatically so they don’t pile up again: in WhatsApp’s chat settings, turn off saving media to Photos.') }}</p>
+        <div class="path"><span>{{ i18n.t('واتساب', 'WhatsApp') }}</span><i>›</i><span>{{ i18n.t('الإعدادات', 'Settings') }}</span><i>›</i><span>{{ i18n.t('الدردشات', 'Chats') }}</span></div></div>
+        <div class="way app"><h3><img class="dk" src="img/mark.png" alt=""><img class="lt" src="img/mark-blue.png" alt="">{{ i18n.t('مع CleanSpace', 'With CleanSpace') }}</h3><p>{{ i18n.t('يقارن الصور بمحتواها لا بملفاتها، فيكتشف النسخة التي أُعيد حفظها بجودة أقل ويجمعها مع الأصل، ويبقي الأوضح.', 'Compares photos by what they show, not by their files, so it finds the copy saved again at lower quality, groups it with the original and keeps the sharper one.') }}</p></div></div>
+    </section>
+
+    <section class="g-sec" id="s6">
+      <h2><span class="n">6</span>{{ i18n.t('أفرغ «المحذوفة مؤخرًا»', 'Empty Recently Deleted') }}</h2>
+      <p>{{ i18n.t('ما تحذفه لا يختفي فورًا: يبقى في ألبوم «المحذوفة مؤخرًا» ٣٠ يومًا حتى تستطيع استرجاعه. لذلك قد لا تزيد المساحة بعد الحذف مباشرة. افتح الألبوم واضغط «حذف الكل» لتعود المساحة الآن.', 'What you delete doesn’t disappear right away: it stays in the Recently Deleted album for 30 days so you can get it back. That’s why space may not go up right after deleting. Open the album and tap Delete All to get the space back now.') }}</p>
+      <div class="path"><span>{{ i18n.t('الصور', 'Photos') }}</span><i>›</i><span>{{ i18n.t('أخرى', 'Utilities') }}</span><i>›</i><span>{{ i18n.t('المحذوفة مؤخرًا', 'Recently Deleted') }}</span></div>
+    </section>
+
+    <section class="g-sec" id="faq">
+      <h2>{{ i18n.t('أسئلة شائعة', 'FAQ') }}</h2>
+      <div class="cs-faq" style="margin-top:6px">
+        @for (q of faq; track q.enQ; let first = $first) {
+          <details [open]="first"><summary>{{ i18n.t(q.arQ, q.enQ) }}<img src="img/ic/chevron.down.svg" alt=""></summary><p>{{ i18n.t(q.arA, q.enA) }}</p></details>
+        }
+      </div>
+    </section>
+
+    <section class="g-sec" id="more">
+      <h2>{{ i18n.t('أدلة قريبة', 'Related') }}</h2>
+      <div class="related">
+        <a class="rel" [routerLink]="i18n.to('/guides/iphone-storage-full')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('ذاكرة الآيفون ممتلئة؟ هكذا تحرّر المساحة بدون iCloud', 'iPhone storage full? How to free up space without iCloud') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
+        <a class="rel" [routerLink]="i18n.to('/guides/whatsapp-storage')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('واتساب يملأ ذاكرة الآيفون؟ هكذا تحذف صوره وتوقف حفظها', 'WhatsApp filling up your iPhone? How to delete its photos and stop saving them') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
+        <a class="rel" [routerLink]="i18n.to('/tools/speaker-cleaner')"><img src="img/ic/speaker.wave.3.fill.svg" alt=""><b>{{ i18n.t('منظّف السماعة: أخرج الماء والغبار من سماعة الآيفون', 'Speaker Cleaner: get water and dust out of your iPhone speaker') }}</b><span class="more">{{ i18n.t('صفحة الأداة', 'Tool page') }}</span></a>
+      </div>
+    </section>
+  </article>
+
+  <aside class="g-side" [attr.aria-label]="i18n.t('في هذه الصفحة', 'On this page')">
+    <nav class="toc"><h4>{{ i18n.t('في هذه الصفحة', 'On this page') }}</h4><ol>
+      @for (s of sections; track s.id) {<li><a [routerLink]="[]" [fragment]="s.id" [class.on]="active() === s.id">{{ i18n.t(s.ar, s.en) }}</a></li>}
+    </ol></nav>
+    <div class="side-app"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><b>{{ i18n.t('اعرف كم نسخة عندك', 'See how many copies you have') }}</b><span>{{ i18n.t('افحص جهازك مجانًا قبل أن تحذف أي شيء.', 'Scan your iPhone for free before you delete anything.') }}</span><app-appstore-badge placement="guide_dups_side" tone="black" /></div>
+  </aside>
+</div>
+
+<section id="get" style="padding-top:0;padding-bottom:clamp(56px,8vw,96px)"><div class="wrap">
+  <div class="cs-cta" csLive>
+    <div class="cta-in">
+      <img class="mark dk" src="img/mark.png" alt=""><img class="mark lt" src="img/mark-blue.png" alt="">
+      <h2>{{ i18n.t('جاهز تستعيد مساحتك؟', 'Ready to reclaim your space?') }}</h2>
+      <p class="cs-lede" style="margin-top:0">{{ i18n.t('نزّل CleanSpace وابدأ التنظيف اليوم.', 'Download CleanSpace and start cleaning today.') }}</p>
+      <app-appstore-badge placement="guide_dups_cta" tone="black" />
+      <span class="os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }}</span>
+    </div>
+  </div>
+</div></section>
+
+<div class="sticky-get" [class.show]="showBar()"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt="">
+  <div><b>{{ i18n.t('افحص جهازك مجانًا', 'Scan your iPhone for free') }}</b><span>{{ i18n.t('أول ١٠٠ ميغابايت بلا اشتراك', 'First 100 MB, no subscription') }}</span></div>
+  <a class="cs-btn btn-blue sm" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('guide_dups_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
+</div>

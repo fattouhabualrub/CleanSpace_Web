@@ -3,8 +3,7 @@ import { environment } from '../../../environments/environment';
 import { I18n, LANGUAGES, type Lang } from '../../services/i18n';
 import { APP_NAME, APP_SHORT_NAME, OG_IMAGE_PATH } from '../brand';
 import { SEO_COPY } from './seo-copy';
-import { APP_RATING } from './app-rating';
-import { FAQ } from '../content/faq';
+import { FAQ, type FaqItem } from '../content/faq';
 
 /** Marks the nodes this service owns, so it can replace exactly its own. */
 const OWNED = 'data-jsonld';
@@ -16,10 +15,7 @@ const OWNED = 'data-jsonld';
  */
 const PUBLISHER = { '@type': 'Organization', name: 'Animi-soft' } as const;
 
-/**
- * Below this many ratings the stars aren't shown on the page, so they aren't
- * claimed in the schema either — the two must always match.
- */
+/** Below this many App Store ratings the stars aren't shown on the page at all. */
 export const MIN_RATINGS_SHOWN = 3;
 
 /**
@@ -37,6 +33,23 @@ export class StructuredDataService {
 
   private readonly site = environment.siteUrl;
 
+  /** Page FAQs registered by lazy pages (guides), keyed by path, so their text stays in their chunk. */
+  private readonly pageFaqs = new Map<string, readonly FaqItem[]>();
+  /** The path the owned blocks currently describe. */
+  private current: string | null = null;
+
+  /**
+   * A page with its own FAQ (a guide) registers it on creation. The page is created before
+   * NavigationEnd, so update() usually finds it here; if update() already ran for this path
+   * (first render), the FAQPage block is emitted right away.
+   */
+  registerFaq(path: string, items: readonly FaqItem[]): void {
+    this.pageFaqs.set(path, items);
+    if (this.current !== path) return;
+    this.doc.head.querySelectorAll(`script[${OWNED}="faq"]`).forEach((n) => n.remove());
+    this.emit('faq', this.faqPage(items, this.i18n.lang()));
+  }
+
   /** Rewrites all owned JSON-LD blocks for the active locale and given path. */
   update(path: string): void {
     const lang = this.i18n.lang();
@@ -45,6 +58,7 @@ export class StructuredDataService {
     // The rating and the FAQ are only printed on the home page, and markup may
     // only describe what the page itself shows.
     const isHome = clean === '';
+    this.current = clean;
 
     this.doc.head.querySelectorAll(`script[${OWNED}]`).forEach((n) => n.remove());
 
@@ -91,33 +105,29 @@ export class StructuredDataService {
         { '@type': 'Offer', price: '39.99', priceCurrency: 'USD', name: 'Pro Lifetime' },
       ],
       featureList: FEATURE_LIST[lang] ?? FEATURE_LIST['en'],
-      // Real App Store figures only (scripts/fetch-rating.mjs) — never invented.
-      // The same numbers are printed in the hero, as Google requires.
-      ...(isHome && APP_RATING.count >= MIN_RATINGS_SHOWN && {
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: APP_RATING.value.toFixed(1),
-          ratingCount: APP_RATING.count,
-          bestRating: '5',
-          worstRating: '1',
-        },
-      }),
+      // No aggregateRating: the pages show the average but not the number of ratings (the owner's
+      // choice, 2026-12-06), and Google requires the count, which markup may only claim if shown.
     });
 
     // The FAQ renders translated in every locale (ar/en inline, the rest from the
     // dictionary, which is loaded before the page is prerendered), so the schema
     // is built from the very same i18n.t() calls and always mirrors the page.
-    if (!isHome) return;
-    this.emit('faq', {
+    // Guides carry their own FAQ, rendered by the guide page and registered via registerFaq().
+    const faq = isHome ? FAQ : this.pageFaqs.get(clean);
+    if (faq) this.emit('faq', this.faqPage(faq, lang));
+  }
+
+  private faqPage(items: readonly FaqItem[], lang: Lang) {
+    return {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       inLanguage: lang,
-      mainEntity: FAQ.map((q) => ({
+      mainEntity: items.map((q) => ({
         '@type': 'Question',
         name: this.i18n.t(q.arQ, q.enQ),
         acceptedAnswer: { '@type': 'Answer', text: this.i18n.t(q.arA, q.enA) },
       })),
-    });
+    };
   }
 
   private emit(id: string, data: unknown): void {

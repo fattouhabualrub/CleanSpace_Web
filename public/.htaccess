@@ -66,10 +66,23 @@
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.+?)/?$ /$1/index.html [L]
 
-  # --- 3. Unknown URL → the client-rendered shell -------------------------------
+  # --- 3. Known short links → the client-rendered shell ------------------------
   # index.html is the shell, copied from index.csr.html by scripts/root-index.mjs.
-  RewriteRule ^ /index.html [L]
+  # /<lang>/get (QR codes, bio links) and the bare page paths (/download,
+  # /support, /guides/…) have no prerendered file; the client router answers
+  # them (get → download, a bare path → /<lang>/path), so they stay at 200.
+  RewriteRule ^(?:[A-Za-z-]+/)?get/?$ /index.html [L]
+  RewriteRule ^(?:download|support|privacy|terms|guides/[a-z0-9-]+|tools/[a-z0-9-]+)/?$ /index.html [L]
+
+  # --- 4. Everything else is a real "not found" --------------------------------
+  # A 404 status, with the shell as the body (ErrorDocument below): the client
+  # router renders the "not found" page in the URL's language. Before this, an
+  # unknown URL got the home page at 200 — a "soft 404" that search engines
+  # index as a duplicate of the home page.
+  RewriteRule ^ - [R=404,L]
 </IfModule>
+
+ErrorDocument 404 /index.html
 
 <IfModule mod_headers.c>
   # HTML must never be cached: a stale shell would pin visitors to an old bundle.

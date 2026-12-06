@@ -1,0 +1,306 @@
+<!-- The redesign's home page (approved prototype: docs/studies/website in the app repo). -->
+<div class="page cs-surface cs-page">
+
+<!-- HERO -->
+<section class="hero" id="top"><div class="wrap hero-in">
+  <div class="hero-copy">
+    <span class="live-tag"><i></i>{{ i18n.t('منظّف صور يعمل على جهازك', 'On-device photo cleaner') }}</span>
+    <h1>{{ i18n.t('نظّف مساحة آيفونك بضغطة واحدة', 'Clean up your iPhone storage in one tap') }}</h1>
+    <p class="cs-lede">{{ i18n.t('يفحص CleanSpace مكتبتك ويجمع المكرر والمتشابه واللقطات المتتابعة والصور غير الواضحة والسكرينشوت والفيديوهات الكبيرة في مكان واحد — ثم يحذف ما لا تحتاجه بضغطة. كل ذلك على جهازك، بلا رفع ولا حساب.', 'CleanSpace scans your library and gathers duplicates, look-alikes, bursts, blurry shots, screenshots and oversized videos in one place — then clears what you don’t need in a tap. All on your device. No uploads, no account.') }}</p>
+    <div class="hero-cta">
+      <app-appstore-badge placement="home_hero" tone="black" [eager]="true" />
+      <a class="cs-btn btn-ghost" [routerLink]="i18n.to('/')" fragment="swipe"><img class="sym" style="--s:13px" src="img/ic/play.fill.svg" alt="">{{ i18n.t('شاهده وهو يعمل', 'See it in action') }}</a>
+    </div>
+    @if (rating.count >= minRatings) {<div class="rating"><span class="stars" aria-hidden="true">@for (s of five; track $index) {<img src="img/ic/star.fill.svg" alt="">}</span><span>{{ ratingText() }}</span></div>}
+    <ul class="cs-facts">
+      <li><img src="img/ic/lock.shield.fill.svg" alt="">{{ i18n.t('خصوصية كاملة', 'Full privacy') }}</li>
+      <li><img src="img/ic/wifi.slash.svg" alt="">{{ i18n.t('بدون إنترنت', 'Works offline') }}</li>
+      <li><img src="img/ic/person.crop.circle.badge.xmark.svg" alt="">{{ i18n.t('بلا حساب', 'No account') }}</li>
+      <li><img src="img/ic/globe.svg" alt="">{{ i18n.t('بـ 21 لغة', 'In 21 languages') }}</li>
+    </ul>
+  </div>
+  <div class="hero-art" csLive>
+    <div class="halo"></div>
+    <figure class="polar" style="--w:112px;--r:-9deg;top:6%;right:-2%;--d:-1s;margin:0"><img src="tiles/santorini.webp" alt=""></figure>
+    <figure class="polar" style="--w:96px;--r:8deg;top:58%;right:-6%;--d:-3s;margin:0"><img src="tiles/puppy.webp" alt=""></figure>
+    <figure class="polar" style="--w:104px;--r:7deg;top:10%;left:-4%;--d:-2s;margin:0"><img src="tiles/burj.webp" alt=""></figure>
+    <figure class="polar" style="--w:92px;--r:-7deg;top:64%;left:-2%;--d:-4.5s;margin:0"><img src="tiles/kids-hug.webp" alt=""></figure>
+    <div class="phone" role="img" [attr.aria-label]="i18n.t('الشاشة الرئيسية في CleanSpace', 'The CleanSpace home screen')">
+      <div class="screen">
+        <div class="isl"></div>
+        <div class="sb"><span class="tm">9:41</span><span></span><span class="ic">
+          <svg width="15" height="10" viewBox="0 0 17 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx=".9"/><rect x="4.6" y="4.8" width="3" height="6.2" rx=".9"/><rect x="9.2" y="2.4" width="3" height="8.6" rx=".9"/><rect x="13.8" y="0" width="3" height="11" rx=".9"/></svg>
+          <svg width="14" height="10.5" viewBox="0 0 16 12" aria-hidden="true" stroke="currentColor" stroke-width=".5" stroke-linejoin="round"><path d="M.646 3.946A10.4 10.4 0 0 1 15.354 3.946L13.728 5.572A8.1 8.1 0 0 0 2.272 5.572Z"/><path d="M3.121 6.421A6.9 6.9 0 0 1 12.879 6.421L11.253 8.047A4.6 4.6 0 0 0 4.747 8.047Z"/><path d="M8 11.3L5.596 8.896A3.4 3.4 0 0 1 10.404 8.896Z"/></svg>
+          <svg width="24" height="11.5" viewBox="0 0 28 13" aria-hidden="true"><rect x=".5" y=".5" width="24" height="12" rx="3.8" fill="none" stroke="currentColor" stroke-opacity=".38"/><rect x="2" y="2" width="21" height="9" rx="2.4"/><path d="M26 4.6v3.8c.8-.3 1.35-1.05 1.35-1.9S26.8 4.9 26 4.6Z" fill-opacity=".45"/></svg>
+        </span></div>
+        <div class="ph-top">
+          <div class="ph-label">{{ i18n.t('يمكن تحريره', 'Can be freed') }}</div>
+          <div class="ph-num"><bdi><span class="tnum" [appCountUp]="28.4" [decimals]="1">28.4</span><small>GB</small></bdi></div>
+          <div class="libbar"><i style="--w:44%;--c:var(--c-purple)"></i><i style="--w:30%;--c:var(--c-yellow)"></i><i style="--w:9%;--c:var(--c-teal)"></i></div>
+          <div class="ph-legend"><span><i class="dot" style="--c:var(--c-purple)"></i>{{ i18n.t('فيديوهات', 'Videos') }}</span><span><i class="dot" style="--c:var(--c-yellow)"></i>{{ i18n.t('الصور', 'Photos') }}</span><span><i class="dot" style="--c:var(--c-teal)"></i>{{ i18n.t('سكرينشوت', 'Screenshots') }}</span></div>
+          <div class="ph-status"><bdi>98%</bdi> {{ i18n.t('مستخدم · تم التحديث الآن', 'used · Updated now') }} ↻</div>
+        </div>
+        <div class="ph-h">{{ i18n.t('تنظيف', 'Clean up') }}</div>
+        <div class="tiles">
+          <div class="tile big" style="--img:url(tiles/maldives.webp)"><span class="pl"><img src="img/ic/play.fill.svg" alt=""></span><b>{{ i18n.t('الفيديوهات الكبيرة', 'Large videos') }}</b><span><bdi>11.2 GB</bdi></span></div>
+          <div class="tile" style="--img:url(tiles/santorini.webp)"><b>{{ i18n.t('الصور المكررة', 'Duplicate photos') }}</b><span><bdi>6.4 GB</bdi></span></div>
+          <div class="tile shot"><i class="lines"></i><b style="color:#000">{{ i18n.t('السكرينشوت', 'Screenshots') }}</b><span style="color:#000"><bdi>1.3 GB</bdi></span></div>
+        </div>
+        <div class="tabbar"><span class="on"><img src="img/ic/house.fill.svg" alt=""></span><span><img src="img/ic/wrench.and.screwdriver.fill.svg" alt=""></span><span><img src="img/ic/rectangle.stack.fill.svg" alt=""></span><span><img src="img/ic/square.grid.2x2.fill.svg" alt=""></span><span><img src="img/ic/gearshape.fill.svg" alt=""></span></div>
+        <div class="sweep"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<cs-story />
+
+<!-- NUMBERS -->
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">{{ i18n.t('بالأرقام', 'In numbers') }}</div>
+  <div class="nums-grid">
+    <div class="num"><b><bdi class="tnum" [appCountUp]="8">8</bdi></b><span>{{ i18n.t('أنواع من الفوضى يكتشفها', 'kinds of clutter scanned') }}</span><p>{{ i18n.t('مكرر، متشابه، متتابع، غير واضح، سكرينشوت، فيديوهات كبيرة وأكثر.', 'Duplicates, look-alikes, bursts, blurry shots, screenshots, big videos and more.') }}</p></div>
+    <div class="num"><b><bdi><span class="tnum" [appCountUp]="100">100</span><small>MB</small></bdi></b><span>{{ i18n.t('تنظيف مجاني بلا اشتراك', 'free to clean, no subscription') }}</span><p>{{ i18n.t('احذف أول ١٠٠ ميغابايت مجاناً — بدون أي اشتراك.', 'Delete your first 100 MB for free — no subscription needed.') }}</p></div>
+    <div class="num"><b><bdi class="tnum" [appCountUp]="21">21</bdi></b><span>{{ i18n.t('لغة مدعومة بالكامل', 'fully supported languages') }}</span><p>{{ i18n.t('واجهة كاملة بلغتك — بما فيها الكردية والعربية والفارسية.', 'A fully localized interface in your language — including Kurdish, Arabic and Persian.') }}</p></div>
+    <div class="num"><b>0</b><span>{{ i18n.t('صورة تغادر جهازك', 'photos uploaded anywhere') }}</span><p>{{ i18n.t('كل المعالجة على جهازك — لا يُرفع أي شيء إلى أي خادم.', 'Everything runs on-device — nothing is uploaded anywhere.') }}</p></div>
+  </div>
+</div></section>
+
+<!-- SWIPE -->
+<section class="band" id="swipe"><div class="wrap swipe-in">
+  <div class="sw-copy">
+    <div class="eyebrow"><img src="img/ic/hand.draw.fill.svg" alt="">{{ i18n.t('وضع السحب', 'Swipe mode') }}</div>
+    <h2 class="cs-h2">{{ i18n.t('جرّبه هنا مباشرة', 'Try it right here') }}</h2>
+    <p class="cs-lede">{{ i18n.t('راجع صورك بسرعة — اسحب للاحتفاظ أو الحذف، مع سلة تراجع.', 'Review fast — swipe to keep or delete, with an undo bin.') }}</p>
+  </div>
+  <cs-swipe />
+</div></section>
+
+<!-- WHAT IT FINDS -->
+<section class="band" id="finds"><div class="wrap">
+  <div class="eyebrow">{{ i18n.t('ما الذي يجده', 'What it finds') }}</div>
+  <h2 class="cs-h2">{{ i18n.t('ثماني فئات من الفوضى', 'Eight kinds of clutter') }}</h2>
+  <p class="cs-lede">{{ i18n.t('فحص واحد يفرز مكتبتك كلها إلى فئات واضحة، كلٌّ منها بحجمها بالميغابايت.', 'One scan sorts your whole library into clear categories, each with its size on disk.') }}</p>
+  <div class="cs-bento">
+    <a class="cat wide" [routerLink]="i18n.to('/')" fragment="finds"><div class="viz"><div class="stack3">
+      <figure><img src="tiles/santorini.webp" alt=""><span class="best">{{ i18n.t('الأفضل', 'Best') }}</span></figure>
+      <figure class="dim"><img src="tiles/santorini.webp" alt=""><span class="chk"><img src="img/ic/checkmark.svg" alt=""></span></figure>
+      <figure class="dim"><img src="tiles/santorini.webp" alt=""><span class="chk"><img src="img/ic/checkmark.svg" alt=""></span></figure>
+    </div></div><h3>{{ i18n.t('الصور المكررة', 'Duplicate photos') }}</h3><p>{{ i18n.t('نسخ متطابقة تماماً — نجمعها ونختار الأفضل تلقائياً.', 'Byte-for-byte copies, grouped with the best one picked for you.') }}</p><span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span></a>
+    <a class="cat wide" [routerLink]="i18n.to('/')" fragment="finds"><div class="viz"><div class="stack3">
+      <figure><img src="tiles/pyramids.webp" alt=""><span class="best">{{ i18n.t('الأفضل', 'Best') }}</span></figure>
+      <figure class="dim"><img src="tiles/pyramids2.webp" alt=""></figure>
+      <figure class="dim"><img src="tiles/pyramids3.webp" alt=""></figure>
+    </div></div><h3>{{ i18n.t('الصور المتشابهة', 'Similar photos') }}</h3><p>{{ i18n.t('لقطات متقاربة لنفس المشهد، مرتّبة في مجموعات.', 'Near-identical shots of the same moment, sorted into groups.') }}</p><span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span></a>
+    <a class="cat" [routerLink]="i18n.to('/')" fragment="finds"><div class="viz"><div class="burst">
+      <img src="tiles/kid-sea.webp" alt="" style="transform:rotate(-8deg) translateX(-14px)"><img src="tiles/kid-sea.webp" alt="" style="transform:rotate(5deg) translateX(10px)"><img src="tiles/kid-sea.webp" alt=""><span class="x5">×5</span>
+    </div></div><h3>{{ i18n.t('اللقطات المتتابعة', 'Burst photos') }}</h3><p>{{ i18n.t('سلاسل الـ Burst الطويلة — احتفظ بواحدة واحذف الباقي.', 'Long burst sequences — keep one, clear the rest.') }}</p><span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span></a>
+    <a class="cat" [routerLink]="i18n.to('/')" fragment="finds"><div class="viz full"><img src="tiles/blur-kid-sea.webp" alt=""></div><h3>{{ i18n.t('الصور غير الواضحة', 'Blurry photos') }}</h3><p>{{ i18n.t('الصور المهزوزة أو الخارجة عن التركيز.', 'Shaky or out-of-focus shots you meant to delete.') }}</p><span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span></a>
+    <a class="cat" [routerLink]="i18n.to('/')" fragment="finds"><div class="viz"><div class="shotsviz"><i></i><i></i><i></i></div></div><h3>{{ i18n.t('السكرينشوت', 'Screenshots') }}</h3><p>{{ i18n.t('لقطات الشاشة القديمة التي تراكمت لسنوات.', 'Old screen grabs that piled up over the years.') }}</p><span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span></a>
+    <a class="cat" [routerLink]="i18n.to('/')" fragment="finds"><div class="viz full"><img src="tiles/maldives.webp" alt=""><span class="pl"><img src="img/ic/play.fill.svg" alt=""></span><span class="tag">1.2 GB</span></div><h3>{{ i18n.t('الفيديوهات الكبيرة', 'Large videos') }}</h3><p>{{ i18n.t('أثقل الفيديوهات في مكتبتك، مرتّبة حسب الحجم.', 'Your heaviest videos, sorted biggest first.') }}</p><span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span></a>
+    <a class="cat wide" [routerLink]="i18n.to('/')" fragment="finds"><div class="viz"><div class="vids">
+      <figure><img src="tiles/burj.webp" alt=""><span class="dur">0:42</span></figure><em>≈</em><figure><img src="tiles/burj.webp" alt="" style="filter:saturate(.8) brightness(.9)"><span class="dur">0:40</span></figure>
+    </div></div><h3>{{ i18n.t('الفيديوهات المتشابهة', 'Similar videos') }}</h3><p>{{ i18n.t('مقاطع مكررة أو متقاربة تحتل مساحة مضاعفة.', 'Duplicate or near-identical clips taking up double the space.') }}</p><span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span></a>
+    <a class="cat wide" [routerLink]="i18n.to('/')" fragment="finds"><div class="viz"><div class="files">
+      <div><span>MOV</span><u style="--w:92%;--c:var(--c-green)"></u><span>1.4 GB</span></div>
+      <div><span>ZIP</span><u style="--w:58%;--c:var(--c-orange)"></u><span>640 MB</span></div>
+      <div><span>PDF</span><u style="--w:30%;--c:var(--c-pink)"></u><span>212 MB</span></div>
+    </div></div><h3>{{ i18n.t('ملفات كبيرة أخرى', 'Other large files') }}</h3><p>{{ i18n.t('كل ما تبقّى من ملفات ثقيلة تستحق المراجعة.', 'Everything else that’s heavy enough to be worth a look.') }}</p><span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span></a>
+  </div>
+</div></section>
+
+<!-- CLEAN BY SOURCE -->
+<section class="band" id="sources" style="padding-top:0"><div class="wrap src">
+  <div>
+    <div class="eyebrow"><img src="img/ic/rectangle.stack.fill.svg" alt="">{{ i18n.t('الألبومات', 'Albums') }} <span class="new">{{ i18n.t('جديد', 'New') }}</span></div>
+    <h2 class="cs-h2">{{ i18n.t('نظّف حسب المصدر', 'Clean by source') }}</h2>
+    <p class="cs-lede">{{ i18n.t('يعيد تبويب «الألبومات» ترتيب مكتبتك حسب التطبيق الذي جاءت منه الصور — واتساب، إنستغرام، تيليجرام، سناب شات وغيرها — مع عرض المساحة الفعلية التي يستهلكها كل مصدر.', 'The Albums tab reorganizes your library by the app your photos came from — WhatsApp, Instagram, Telegram, Snapchat, and more — with the actual storage used by each source.') }}</p>
+    <p class="cs-lede" style="margin-top:10px">{{ i18n.t('افتح ألبومًا واحدًا وأفرغ الوسائط المحفوظة من تطبيق كامل بجولة واحدة.', 'Open one album and clear an entire app\'s saved media in one pass.') }}</p>
+    <p class="honest">{{ i18n.t('وبكل وضوح: ينظّف CleanSpace النسخ المحفوظة في مكتبة الصور. أما التخزين الداخلي للتطبيقات الأخرى، فيمنع iOS أي تطبيق من الوصول إليه — ونفضّل أن نخبرك بذلك مقدّمًا.', 'To be completely transparent: CleanSpace cleans copies saved in your Photos library. iOS prevents apps from accessing the internal storage of other apps — and we\'d rather tell you that upfront.') }}</p>
+  </div>
+  <div class="src-card">
+    <div class="src-sum"><div><b><bdi>5.7 GB</bdi></b><small>{{ i18n.t('من 4 تطبيقات · 1,199 عنصر', 'from 4 apps · 1,199 items') }}</small></div><span class="src-tag">{{ i18n.t('الألبومات', 'Albums') }}</span></div>
+    <div class="src-share" aria-hidden="true"><i style="--w:63%;--c:#25D366"></i><i style="--w:19%;--c:#229ED9"></i><i style="--w:11%;--c:#E1306C"></i><i style="--w:7%;--c:#FFC800"></i></div>
+    <div class="src-grid">
+      <a class="story" [routerLink]="i18n.to('/')" fragment="sources" style="--img:url(tiles/kids-hug.webp)"><span class="logo wa" [innerHTML]="logos.wa"></span><span class="cs-btn btn-blue sm go">{{ i18n.t('راجعها', 'Review') }}</span><div class="st-b"><b>{{ i18n.t('واتساب', 'WhatsApp') }}</b><small>757 {{ i18n.t('عنصر', 'items') }}</small><strong><bdi>3.6 GB</bdi></strong></div></a>
+      <a class="story" [routerLink]="i18n.to('/')" fragment="sources" style="--img:url(tiles/burj.webp)"><span class="logo tg" [innerHTML]="logos.tg"></span><div class="st-b"><b>{{ i18n.t('تيليجرام', 'Telegram') }}</b><small>214 {{ i18n.t('عنصر', 'items') }}</small><strong><bdi>1.1 GB</bdi></strong></div></a>
+      <a class="story" [routerLink]="i18n.to('/')" fragment="sources" style="--img:url(tiles/santorini.webp)"><span class="logo ig" [innerHTML]="logos.ig"></span><div class="st-b"><b>{{ i18n.t('إنستغرام', 'Instagram') }}</b><small>132 {{ i18n.t('عنصر', 'items') }}</small><strong><bdi>640 MB</bdi></strong></div></a>
+      <a class="story" [routerLink]="i18n.to('/')" fragment="sources" style="--img:url(tiles/puppy.webp)"><span class="logo sc" [innerHTML]="logos.sc"></span><div class="st-b"><b>{{ i18n.t('سناب شات', 'Snapchat') }}</b><small>96 {{ i18n.t('عنصر', 'items') }}</small><strong><bdi>400 MB</bdi></strong></div></a>
+    </div>
+  </div>
+</div></section>
+
+<!-- TOUR -->
+<section class="band" id="tour" style="padding-bottom:clamp(48px,7vw,88px)">
+  <div class="wrap">
+    <div class="eyebrow">{{ i18n.t('جولة إرشادية', 'Guided tour') }}</div>
+    <h2 class="cs-h2">{{ i18n.t('مرّر لترى كيف يعمل', 'Scroll to see how it works') }}</h2>
+    <p class="cs-lede">{{ i18n.t('لقطات حقيقية من CleanSpace — بلا تجميل.', 'Real screenshots from CleanSpace — nothing staged.') }}</p>
+  </div>
+  <div class="rail" #rail tabindex="0" [attr.aria-label]="i18n.t('جولة في التطبيق', 'A tour of the app')">
+    @for (s of tour; track s.shot; let i = $index) {
+      <figure class="cs-step"><div class="cs-mini"><img loading="lazy" [src]="shots.src(s.shot)" [attr.srcset]="shots.srcset(s.shot, 720)" sizes="270px" alt=""></div>
+        <figcaption><b><i>{{ i + 1 }}</i>{{ i18n.t(s.arT, s.enT) }}</b><span>{{ i18n.t(s.arD, s.enD) }}</span></figcaption></figure>
+    }
+  </div>
+  <div class="wrap rail-nav"><button type="button" (click)="scrollRail(rail, -1)" [attr.aria-label]="i18n.t('السابق', 'Previous')">‹</button><button type="button" (click)="scrollRail(rail, 1)" [attr.aria-label]="i18n.t('التالي', 'Next')">›</button></div>
+</section>
+
+<!-- FEATURES -->
+<section class="band" id="features"><div class="wrap">
+  <div class="eyebrow">{{ i18n.t('المميزات', 'Features') }}</div>
+  <h2 class="cs-h2">{{ i18n.t('أكثر بكثير من حذف المكرر', 'Far more than a duplicate finder') }}</h2>
+  <p class="cs-lede">{{ i18n.t('أدوات قوية، بواجهة بسيطة، وخصوصية كاملة.', 'Powerful tools, a simple interface, and full privacy.') }}</p>
+  <div class="feat-grid">
+    @for (f of features; track f.icon + f.enT) {
+      <a class="feat" [routerLink]="i18n.to('/')" fragment="features"><span class="tile-ico" [style.--c]="f.c" [style.--s]="f.s"><img [src]="'img/ic/' + f.icon + '.svg'" alt=""></span><h3>{{ i18n.t(f.arT, f.enT) }}</h3><p>{{ i18n.t(f.arD, f.enD) }}</p><span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span></a>
+    }
+  </div>
+</div></section>
+
+<!-- DEVICE TOOLS -->
+<section class="band" id="tools"><div class="wrap">
+  <div class="eyebrow"><img src="img/ic/wrench.and.screwdriver.fill.svg" alt="">{{ i18n.t('الأدوات', 'Tools') }} <span class="new">{{ i18n.t('جديد', 'New') }}</span></div>
+  <h2 class="cs-h2">{{ i18n.t('أدوات لجهازك كمان', 'Tools for your phone, too') }}</h2>
+  <p class="cs-lede">{{ i18n.t('مش بس صور وفيديو: نظّف سماعة الآيفون من الماء والغبار، واعرف سرعة الإنترنت الحقيقية بضغطة. كل أداة إلها صفحة خاصة.', 'Not just photos and videos: clear water and dust from your iPhone speaker, and see your real internet speed in a tap. Each tool has its own page.') }}</p>
+  <div class="tools-grid">
+    <a class="tool" [routerLink]="i18n.to('/tools/speaker-cleaner')" csLive>
+      <div class="spk"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="grille"></span><span class="drop a"></span><span class="drop b"></span><span class="drop c"></span></div>
+      <div>
+        <span class="new">{{ i18n.t('جديد', 'New') }}</span>
+        <h3>{{ i18n.t('منظّف السماعة', 'Speaker Cleaner') }}</h3>
+        <p>{{ i18n.t('نغمة تُشغَّل عبر سماعة الهاتف نفسه، تطرد ما علق بها.', 'A tone played through the phone\'s own speaker shakes out whatever is stuck in it.') }}</p>
+        <ul><li><img class="sym" style="--s:16px" src="img/ic/speaker.wave.3.fill.svg" alt=""><b>{{ i18n.t('إزالة الماء', 'Water Cleaning') }}</b><span>· {{ i18n.t('يطرد الماء والرطوبة', 'Pushes out water and moisture') }}</span></li><li><img class="sym" style="--s:16px" src="img/ic/sparkles.svg" alt=""><b>{{ i18n.t('إزالة الغبار', 'Dust Cleaning') }}</b><span>· {{ i18n.t('يُخلخل الغبار والوبر', 'Shakes loose dust and lint') }}</span></li></ul>
+        <span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span>
+      </div>
+    </a>
+    <a class="tool" [routerLink]="i18n.to('/')" fragment="tools" csLive (csLiveChange)="gauge.live($event)">
+      <cs-gauge #gauge />
+      <div>
+        <span class="new">{{ i18n.t('جديد', 'New') }}</span>
+        <h3>{{ i18n.t('سرعة الإنترنت', 'Internet Speed') }}</h3>
+        <p>{{ i18n.t('اختبار سريع يقيس التنزيل والرفع والبينغ، مع رسم للسرعة بمرور الوقت.', 'A quick test of download, upload and ping, with a graph of speed over time.') }}</p>
+        <ul><li><img class="sym" style="--s:16px" src="img/ic/speedometer.svg" alt=""><b>{{ i18n.t('التنزيل والرفع', 'Download & upload') }}</b><span>· Mbps</span></li><li><img class="sym" style="--s:16px" src="img/ic/bolt.fill.svg" alt=""><b>{{ i18n.t('بينغ', 'Ping') }}</b><span>· {{ i18n.t('زمن الاستجابة', 'response time') }}</span></li></ul>
+        <span class="more">{{ i18n.t('اعرف أكثر', 'Learn more') }}</span>
+      </div>
+    </a>
+  </div>
+</div></section>
+
+<!-- HOW IT WORKS -->
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">{{ i18n.t('كيف يعمل', 'How it works') }}</div>
+  <h2 class="cs-h2">{{ i18n.t('ثلاث خطوات فقط', 'Just three steps') }}</h2>
+  <p class="cs-lede">{{ i18n.t('من الفوضى إلى مساحة نظيفة في دقيقة.', 'From clutter to clean space in a minute.') }}</p>
+  <div class="cs-steps">
+    @for (s of steps; track s.enT; let i = $index) {
+      <div class="stp"><span class="n">{{ i + 1 }}</span><div><h3>{{ i18n.t(s.arT, s.enT) }}</h3><p>{{ i18n.t(s.arD, s.enD) }}</p></div></div>
+    }
+  </div>
+</div></section>
+
+<!-- PRIVACY -->
+<section class="band" id="privacy" style="padding-top:0"><div class="wrap">
+  <div class="priv">
+    <div>
+      <div class="mark-glow"><img class="dk" src="img/mark.png" alt=""><img class="lt" src="img/mark-blue.png" alt=""></div>
+      <div class="eyebrow">{{ i18n.t('الخصوصية أولاً', 'Privacy first') }}</div>
+      <h2 class="cs-h2">{{ i18n.t('صورك لا تغادر جهازك — أبداً', 'Your photos never leave your device — ever') }}</h2>
+      <p class="cs-lede">{{ i18n.t('كل الفحص والمقارنة والحذف يتم محلياً على الـ iPhone بقوة الشريحة نفسها. لا خوادم، لا رفع، لا تتبّع.', 'All scanning, matching and deleting happen locally on your iPhone, powered by the chip itself. No servers, no uploads, no tracking.') }}</p>
+      <ul class="reasons">
+        <li><span class="rc"><img src="img/ic/lock.fill.svg" alt=""></span><span><b>{{ i18n.t('الفحص يتم على جهازك', 'Checked on your iPhone') }}</b><small>{{ i18n.t('صورك لا تُرفع إلى أي مكان', 'Your photos are never uploaded') }}</small></span></li>
+        <li><span class="rc"><img src="img/ic/hand.raised.fill.svg" alt=""></span><span><b>{{ i18n.t('القرار الأخير لك', 'You have the last word') }}</b><small>{{ i18n.t('لا يُحذف شيء دون موافقتك', 'Nothing is deleted without your OK') }}</small></span></li>
+        <li><span class="rc"><img src="img/ic/person.fill.svg" alt=""></span><span><b>{{ i18n.t('بلا حساب ولا تسجيل', 'No account, no sign-up') }}</b><small>{{ i18n.t('افتح التطبيق ونظّف مباشرة', 'Just open and clean') }}</small></span></li>
+      </ul>
+      <a class="more" [routerLink]="i18n.to('/privacy')">{{ i18n.t('سياسة الخصوصية', 'Privacy Policy') }}</a>
+    </div>
+    <cs-airplane />
+  </div>
+</div></section>
+
+<!-- LANGUAGES -->
+<section class="band center" csLive style="padding-top:0;overflow:hidden">
+  <div class="wrap"><h2 class="cs-h2">{{ i18n.t('بـ 21 لغة', 'In 21 languages') }}</h2><p class="cs-lede">{{ i18n.t('واجهة كاملة بلغتك — بما فيها الكردية والعربية والفارسية.', 'A fully localized interface in your language — including Kurdish, Arabic and Persian.') }}</p></div>
+  <div class="marq" aria-hidden="true">
+    <div class="lane a">@for (n of laneA; track $index) {<span>{{ n }}</span>}</div>
+    <div class="lane b">@for (n of laneB; track $index) {<span>{{ n }}</span>}</div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="band" id="pricing" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">{{ i18n.t('الأسعار', 'Pricing') }}</div>
+  <h2 class="cs-h2">{{ i18n.t('اختر خطتك', 'Choose your plan') }}</h2>
+  <p class="cs-lede">{{ i18n.t('ابدأ بـ٧ أيام مجاناً على الخطة الأسبوعية، أو افحص وحرّر أول ١٠٠ ميغابايت بلا أي اشتراك.', 'Start with 7 days free on the weekly plan, or scan and clear your first 100 MB with no subscription at all.') }}</p>
+  <div class="cs-plans">
+    <div class="cs-plan hot"><span class="badge">{{ i18n.t('الأكثر شيوعًا', 'Most popular') }}</span><h3>{{ i18n.t('أسبوعي', 'Weekly') }}</h3><div class="trial">{{ i18n.t('٧ أيام مجاناً', '7 days free') }}</div><div class="price"><small>{{ i18n.t('ثم', 'then') }}</small><b>$6.99</b><small>{{ i18n.t('/ أسبوع', '/ week') }}</small></div><div class="once">{{ i18n.t('تجربة واحدة لكل حساب Apple', 'One trial per Apple account') }}</div>
+      <ul>@for (f of proFeatures; track f.en) {<li><span class="ck"><img src="img/ic/checkmark.svg" alt=""></span>{{ i18n.t(f.ar, f.en) }}</li>}</ul>
+      <a class="cs-btn btn-blue" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('plan_weekly')">{{ i18n.t('جرّبه مجاناً', 'Try it free') }}</a></div>
+    <div class="cs-plan"><span class="badge alt">{{ i18n.t('خصم ٥٠٪', '50% off') }}</span><h3>{{ i18n.t('سنوي', 'Yearly') }}</h3><div class="price" style="margin-top:38px"><b>$19.99</b><s>$39.99</s><small>{{ i18n.t('/ سنة', '/ year') }}</small></div><div class="once">&nbsp;</div>
+      <ul>@for (f of proFeatures; track f.en) {<li><span class="ck"><img src="img/ic/checkmark.svg" alt=""></span>{{ i18n.t(f.ar, f.en) }}</li>}</ul>
+      <a class="cs-btn btn-ghost" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('plan_yearly')">{{ i18n.t('اشترك', 'Subscribe') }}</a></div>
+    <div class="cs-plan"><span class="badge alt">{{ i18n.t('أفضل قيمة', 'Best value') }}</span><h3>{{ i18n.t('مدى الحياة', 'Lifetime') }}</h3><div class="price" style="margin-top:38px"><b>$39.99</b><small>{{ i18n.t('دفعة واحدة', 'one-time') }}</small></div><div class="once">&nbsp;</div>
+      <ul>@for (f of proFeatures; track f.en) {<li><span class="ck"><img src="img/ic/checkmark.svg" alt=""></span>{{ i18n.t(f.ar, f.en) }}</li>}</ul>
+      <a class="cs-btn btn-ghost" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('plan_lifetime')">{{ i18n.t('اشترك', 'Subscribe') }}</a></div>
+  </div>
+  <p class="fine">{{ i18n.t('الأسعار توضيحية وتُعرض بعملتك داخل التطبيق. خطتا الأسبوع والسنة اشتراكان يتجدّدان تلقائياً ما لم يتم إيقاف التجديد قبل ٢٤ ساعة من نهاية الفترة، أما «مدى الحياة» فهي عملية شراء واحدة بلا تجديد. يُحصَّل المبلغ من حساب Apple، ويمكن إدارة الاشتراك أو إلغاؤه من إعدادات الـ App Store.', 'Prices are illustrative and shown in your currency inside the app. The weekly and yearly plans are subscriptions that renew automatically unless auto-renew is turned off at least 24 hours before the period ends; Lifetime is a one-time purchase with no renewal. Payment is charged to your Apple account, and you can manage or cancel from your App Store settings.') }}<br>{{ i18n.t('تنطبق تجربة الـ٧ أيام المجانية على الخطة الأسبوعية فقط، وهي متاحة مرة واحدة لكل حساب Apple. تتحوّل تلقائياً إلى اشتراك أسبوعي مدفوع ما لم يتم الإلغاء قبل ٢٤ ساعة على الأقل من انتهائها، ويسقط الجزء غير المستخدم منها عند شراء أي اشتراك.', 'The 7-day free trial applies to the weekly plan only and is available once per Apple account. It converts to a paid weekly subscription unless you cancel at least 24 hours before it ends, and any unused portion is forfeited when you purchase a subscription.') }}</p>
+</div></section>
+
+<!-- COMPARE -->
+<section class="band" id="compare" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">{{ i18n.t('المقارنة', 'Compare') }}</div>
+  <h2 class="cs-h2">{{ i18n.t('المجاني مقابل Pro', 'Free vs Pro') }}</h2>
+  <p class="cs-lede">{{ i18n.t('افحص وحلّل مجاناً. افتح التنظيف بلا حدود مع Pro.', 'Scan and analyze for free. Unlock unlimited cleaning with Pro.') }}</p>
+  <div class="cmp-scroll"><table class="cmp">
+    <thead><tr><th>{{ i18n.t('الميزة', 'Feature') }}</th><th>{{ i18n.t('مجاني', 'Free') }}</th><th class="pro">Pro</th></tr></thead>
+    <tbody>
+      @for (r of compare; track r.en) {
+        <tr><td>{{ i18n.t(r.ar, r.en) }}</td>
+          <td>@if (r.free) {<img src="img/ic/checkmark.svg" [attr.alt]="i18n.t('نعم', 'Yes')">} @else {<img class="no" src="img/ic/xmark.svg" [attr.alt]="i18n.t('لا', 'No')">}
+            @if (r.noteEn) {<span class="note2">{{ i18n.t(r.noteAr!, r.noteEn) }}</span>}</td>
+          <td><img src="img/ic/checkmark.svg" [attr.alt]="i18n.t('نعم', 'Yes')"></td></tr>
+      }
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- GUIDES -->
+<section class="band" id="guides" style="padding-top:0"><div class="wrap">
+  <div class="ghead"><div><div class="eyebrow"><img src="img/ic/doc.text.magnifyingglass.svg" alt="">{{ i18n.t('الأدلة', 'Guides') }} <span class="new">{{ i18n.t('جديد', 'New') }}</span></div><h2 class="cs-h2">{{ i18n.t('أسئلة يسألها الناس', 'Step-by-step guides') }}</h2><p class="cs-lede">{{ i18n.t('كل سؤال له صفحة خاصة تجاوب عليه خطوة بخطوة.', 'Each question has its own page that answers it step by step.') }}</p></div></div>
+  <div class="guides">
+    <a class="guide" [routerLink]="i18n.to('/guides/iphone-storage-full')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('ذاكرة الآيفون ممتلئة؟ هكذا تحرّر المساحة بدون iCloud', 'iPhone storage full? How to free up space without iCloud') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/delete-duplicate-photos')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('كيف تحذف الصور المكررة والمتشابهة من الآيفون', 'How to delete duplicate and similar photos on iPhone') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/guides/whatsapp-storage')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('واتساب يملأ ذاكرة الآيفون؟ هكذا تحذف صوره وتوقف حفظها', 'WhatsApp filling up your iPhone? How to delete its photos and stop saving them') }}</span></a>
+    <a class="guide" [routerLink]="i18n.to('/tools/speaker-cleaner')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><span>{{ i18n.t('سماعة الآيفون صوتها ضعيف بعد الماء؟', 'iPhone speaker muffled after water?') }}</span></a>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section class="band" id="faq" style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">{{ i18n.t('الأسئلة الشائعة', 'FAQ') }}</div>
+  <h2 class="cs-h2">{{ i18n.t('أسئلة يطرحها الجميع', 'Questions people ask') }}</h2>
+  <div class="cs-faq">
+    @for (q of faq; track q.enQ; let first = $first) {
+      <details [open]="first"><summary>{{ i18n.t(q.arQ, q.enQ) }}<img src="img/ic/chevron.down.svg" alt=""></summary><p>{{ i18n.t(q.arA, q.enA) }}</p></details>
+    }
+  </div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section id="get" style="padding-top:0;padding-bottom:clamp(56px,8vw,96px)"><div class="wrap">
+  <div class="cs-cta" csLive>
+    <figure class="polar" style="--r:-9deg;top:12%;right:5%;--d:-1s;margin:0;--w:120px"><img src="tiles/eiffel.webp" alt=""></figure>
+    <figure class="polar" style="--r:7deg;bottom:10%;right:12%;--d:-3s;margin:0;--w:100px"><img src="tiles/baby.webp" alt=""></figure>
+    <figure class="polar" style="--r:8deg;top:14%;left:6%;--d:-2s;margin:0;--w:120px"><img src="tiles/petra.webp" alt=""></figure>
+    <figure class="polar" style="--r:-6deg;bottom:12%;left:12%;--d:-4s;margin:0;--w:96px"><img src="tiles/pyramids.webp" alt=""></figure>
+    <div class="cta-in">
+      <img class="mark dk" src="img/mark.png" alt=""><img class="mark lt" src="img/mark-blue.png" alt="">
+      <h2>{{ i18n.t('جاهز تستعيد مساحتك؟', 'Ready to reclaim your space?') }}</h2>
+      <p class="cs-lede" style="margin-top:0">{{ i18n.t('نزّل CleanSpace وابدأ التنظيف اليوم.', 'Download CleanSpace and start cleaning today.') }}</p>
+      <app-appstore-badge placement="home_cta_band" tone="black" />
+      <span class="os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }}</span>
+    </div>
+  </div>
+</div></section>
+
+</div>

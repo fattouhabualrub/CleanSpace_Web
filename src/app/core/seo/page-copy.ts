@@ -1,6 +1,7 @@
 import type { Lang } from '../../services/i18n';
 
-/** The secondary routes that get their own title and description. */
+/** The secondary routes whose title and description ship with the shell. Guides and tool pages
+ *  carry their own copy (core/seo/copy/*), registered by the page through SeoService.registerCopy. */
 export type SeoPage = 'download' | 'support' | 'privacy' | 'terms';
 
 export interface PageCopy {
@@ -86,7 +87,7 @@ export const PAGE_COPY: Record<SeoPage, Record<Lang, PageCopy>> = {
     'zh-Hant': { title: '隱私權政策 — CleanSpace: Photo Cleaner', description: 'CleanSpace 如何處理你的資料：所有掃描都在你的 iPhone 上進行，不會上傳任何照片，也不需要帳號。' },
     fa: { title: 'حریم خصوصی — CleanSpace: Photo Cleaner', description: 'CleanSpace چطور با داده‌های شما رفتار می‌کند: هر اسکن روی آیفون شما انجام می‌شود، هیچ عکسی آپلود نمی‌شود و نیازی به حساب نیست.' },
     ur: { title: 'رازداری کی پالیسی — CleanSpace: Photo Cleaner', description: 'CleanSpace آپ کا ڈیٹا کیسے سنبھالتا ہے: ہر اسکین آپ کے آئی فون پر ہوتا ہے، کوئی تصویر اپ لوڈ نہیں ہوتی اور اکاؤنٹ کی ضرورت نہیں۔' },
-    ckb: { title: 'تایبەتمەندی — CleanSpace: Photo Cleaner', description: 'CleanSpace چۆن مامەڵە لەگەڵ داتاکانت دەکات: هەموو پشکنینێک لەسەر ئایفۆنەکەت دەکرێت، هیچ وێنەیەک بار ناکرێت و پێویستت بە هەژمار نییە.' },
+    ckb: { title: 'سیاسەتی تایبەتێتی — CleanSpace: Photo Cleaner', description: 'CleanSpace چۆن مامەڵە لەگەڵ داتاکانت دەکات: هەموو پشکنینێک لەسەر ئایفۆنەکەت دەکرێت، هیچ وێنەیەک بار ناکرێت و پێویستت بە هەژمار نییە.' },
   },
   terms: {
     en: { title: 'Terms & Conditions — CleanSpace: Photo Cleaner', description: 'The terms for using CleanSpace: Photo Cleaner, including subscriptions, the free trial, renewals, cancellation and acceptable use.' },
@@ -114,5 +115,5 @@ export const PAGE_COPY: Record<SeoPage, Record<Lang, PageCopy>> = {
 };
 
 export function isSeoPage(path: string): path is SeoPage {
-  return path === 'download' || path === 'support' || path === 'privacy' || path === 'terms';
+  return Object.prototype.hasOwnProperty.call(PAGE_COPY, path);
 }
