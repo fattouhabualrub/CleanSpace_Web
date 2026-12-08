@@ -44,6 +44,7 @@ import { I18n } from '../services/i18n';
           <a [routerLink]="i18n.to('/guides/delete-duplicate-photos')">{{ i18n.t('الصور المكررة', 'Duplicate photos') }}</a>
           <a [routerLink]="i18n.to('/guides/whatsapp-storage')">{{ i18n.t('صور واتساب', 'WhatsApp photos') }}</a>
           <a [routerLink]="i18n.to('/guides/compress-iphone-video')">{{ i18n.t('ضغط الفيديو', 'Compress video') }}</a>
+          <a [routerLink]="i18n.to('/guides/delete-duplicate-videos')">{{ i18n.t('الفيديوهات المكررة', 'Duplicate videos') }}</a>
           <a [routerLink]="i18n.to('/guides/icloud-storage-full')">{{ i18n.t('iCloud ممتلئ', 'iCloud full') }}</a>
           <a [routerLink]="i18n.to('/guides/merge-duplicate-contacts')">{{ i18n.t('جهات الاتصال المكررة', 'Duplicate contacts') }}</a>
           <a [routerLink]="i18n.to('/guides/cleanup-app-alternatives')">{{ i18n.t('مقارنة التطبيقات', 'Compare apps') }}</a>
