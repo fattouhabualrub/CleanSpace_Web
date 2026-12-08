@@ -1,0 +1,40 @@
+# CleanSpace: Photo Cleaner
+
+> CleanSpace is an iPhone app that frees up storage by finding duplicate, similar, burst and blurry photos, large and look-alike videos, old screenshots and duplicate contacts. Everything runs on the iPhone itself: photos and videos are never uploaded, no account is needed, and the App Store privacy label says Data Not Collected. The app comes in 21 languages, including Arabic.
+
+- App Store: https://apps.apple.com/app/id6790139624
+- Free: the full scan and its results, plus the first 100 MB of deleting. Pro adds unlimited deleting, video compression, Live Photo conversion, contact merging and a vault with more than 10 items.
+- Plans (US prices): Weekly $6.99 with a 7-day free trial, Yearly $19.99 when offered at 50% off inside the app (regular price $39.99), Lifetime $39.99 one-time.
+- Free tools: Speaker Cleaner and Internet Speed.
+- Every page below exists in 21 languages: replace /en/ with ar, de, es, fr, it, nl, pl, pt-BR, ru, tr, id, vi, hi, ja, ko, zh-Hans, zh-Hant, fa, ur or ckb.
+
+## Guides
+
+- [iPhone storage full? How to free up space without iCloud](https://cleaningspace.app/en/guides/iphone-storage-full)
+- [How to delete duplicate and similar photos on iPhone](https://cleaningspace.app/en/guides/delete-duplicate-photos)
+- [How to find and delete duplicate videos on iPhone](https://cleaningspace.app/en/guides/delete-duplicate-videos)
+- [How to compress video on iPhone without losing quality](https://cleaningspace.app/en/guides/compress-iphone-video)
+- [WhatsApp filling up your iPhone? How to delete its photos and stop saving them](https://cleaningspace.app/en/guides/whatsapp-storage)
+- [iCloud storage full? How to free it up without paying more](https://cleaningspace.app/en/guides/icloud-storage-full)
+- [What is System Data on iPhone, and how do you shrink it?](https://cleaningspace.app/en/guides/system-data)
+- [How to delete screenshots, bursts and blurry photos on iPhone](https://cleaningspace.app/en/guides/delete-screenshots)
+- [How to hide and lock photos on iPhone](https://cleaningspace.app/en/guides/hide-photos)
+- [How to merge duplicate contacts on iPhone](https://cleaningspace.app/en/guides/merge-duplicate-contacts)
+
+## Comparison and pricing
+
+- [The best iPhone cleaner app? An honest comparison](https://cleaningspace.app/en/guides/cleanup-app-alternatives): CleanSpace, Cleanup, Cleaner Kit and the iPhone's own tools, with prices, languages, privacy labels, size, duplicate videos and contact cleanup.
+- [CleanSpace pricing: what's free and what needs Pro](https://cleaningspace.app/en/pricing)
+
+## Tools
+
+- [Internet speed test on iPhone](https://cleaningspace.app/en/tools/internet-speed)
+- [Speaker Cleaner: get water and dust out of your iPhone speaker](https://cleaningspace.app/en/tools/speaker-cleaner)
+
+## About
+
+- [Home](https://cleaningspace.app/en)
+- [Download](https://cleaningspace.app/en/download)
+- [Support](https://cleaningspace.app/en/support)
+- [Privacy Policy](https://cleaningspace.app/en/privacy)
+- [Sitemap](https://cleaningspace.app/sitemap.xml)

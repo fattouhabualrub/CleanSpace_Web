@@ -1,5 +1,5 @@
 // AUTO-GENERATED — do not edit by hand. Run `node scripts/i18n/build.js` to regenerate.
-// Lazy loader per language (19 languages; 1208 catalog strings).
+// Lazy loader per language (19 languages; 1272 catalog strings).
 export const DICTS: Record<string, () => Promise<Record<string, string>>> = {
   'de': () => import('./i18n-dict/de').then((m) => m.default),
   'es': () => import('./i18n-dict/es').then((m) => m.default),
