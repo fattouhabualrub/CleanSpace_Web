@@ -7,7 +7,7 @@
       <div class="eyebrow" style="margin:18px 0 0"><img src="img/ic/wrench.and.screwdriver.fill.svg" alt="">{{ i18n.t('الأدوات', 'Tools') }} <span class="new">{{ i18n.t('جديد', 'New') }}</span></div>
       <h1>{{ i18n.t('منظّف السماعة: أخرج الماء والغبار من سماعة الآيفون', 'Speaker Cleaner: get water and dust out of your iPhone speaker') }}</h1>
       <p class="cs-lede">{{ i18n.t('إذا صار صوت الآيفون ضعيفًا أو مكتومًا بعد الماء، شغّل منظّف السماعة في CleanSpace: نغمة 165 هرتز لمدة 30 ثانية تهزّ السماعة فتطرد الماء والرطوبة، ونغمة 200 هرتز تخلخل الغبار والوبر. بعدها يشغّل مقطعًا موسيقيًا قصيرًا لتسمع النتيجة.', 'If your iPhone sounds weak or muffled after water, run the Speaker Cleaner in CleanSpace: a 165 Hz tone for 30 seconds shakes the speaker and pushes out water and moisture, and a 200 Hz tone shakes loose dust and lint. Then a short music clip plays so you can hear the result.') }}</p>
-      <div class="t-cta"><app-appstore-badge placement="tool_speaker_hero" tone="black" [eager]="true" /><a class="cs-btn btn-ghost" [routerLink]="[]" fragment="how"><img class="sym" style="--s:13px" src="img/ic/play.fill.svg" alt="">{{ i18n.t('كيف يعمل', 'How it works') }}</a></div>
+      <div class="t-cta"><app-appstore-badge [href]="storeUrl()" placement="tool_speaker_hero" tone="black" [eager]="true" /><a class="cs-btn btn-ghost" [routerLink]="[]" fragment="how"><img class="sym" style="--s:13px" src="img/ic/play.fill.svg" alt="">{{ i18n.t('كيف يعمل', 'How it works') }}</a></div>
       <ul class="t-facts"><li><img src="img/ic/timer.svg" alt="">{{ i18n.t('30 ثانية', '30 seconds') }}</li><li><img src="img/ic/wifi.slash.svg" alt="">{{ i18n.t('بدون إنترنت', 'Works offline') }}</li><li><img src="img/ic/speaker.wave.3.fill.svg" alt="">{{ i18n.t('السماعة وسماعات الرأس', 'Speaker and headphones') }}</li></ul>
     </div>
     <div class="sp" csLive [class.dusty]="mode() === 'dust'" [class.playing]="playing()">
@@ -88,7 +88,7 @@
       <img class="mark dk" src="img/mark.png" alt=""><img class="mark lt" src="img/mark-blue.png" alt="">
       <h2>{{ i18n.t('جاهز تستعيد مساحتك؟', 'Ready to reclaim your space?') }}</h2>
       <p class="cs-lede" style="margin-top:0">{{ i18n.t('نزّل CleanSpace وابدأ التنظيف اليوم.', 'Download CleanSpace and start cleaning today.') }}</p>
-      <app-appstore-badge placement="tool_speaker_cta" tone="black" />
+      <app-appstore-badge [href]="storeUrl()" placement="tool_speaker_cta" tone="black" />
       <span class="os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }}</span>
     </div>
   </div>
@@ -96,5 +96,5 @@
 
 <div class="sticky-get" [class.show]="showBar()"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt="">
   <div><b>{{ i18n.t('منظّف السماعة في CleanSpace', 'Speaker Cleaner in CleanSpace') }}</b><span>{{ i18n.t('30 ثانية، بدون إنترنت', '30 seconds, works offline') }}</span></div>
-  <a class="cs-btn btn-blue sm" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('tool_speaker_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
+  <a class="cs-btn btn-blue sm" [href]="storeUrl()" target="_blank" rel="noopener noreferrer" (click)="analytics.downloadClick('tool_speaker_bar')">{{ i18n.t('حمّل', 'Get') }}</a></div>
 </div>

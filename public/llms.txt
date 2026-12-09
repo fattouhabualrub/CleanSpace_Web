@@ -13,7 +13,7 @@
 - [iPhone storage full? How to free up space without iCloud](https://cleaningspace.app/en/guides/iphone-storage-full)
 - [How to delete duplicate and similar photos on iPhone](https://cleaningspace.app/en/guides/delete-duplicate-photos)
 - [How to find and delete duplicate videos on iPhone](https://cleaningspace.app/en/guides/delete-duplicate-videos)
-- [How to compress video on iPhone without losing quality](https://cleaningspace.app/en/guides/compress-iphone-video)
+- [How to shrink videos on iPhone at the quality you choose](https://cleaningspace.app/en/guides/compress-iphone-video)
 - [WhatsApp filling up your iPhone? How to delete its photos and stop saving them](https://cleaningspace.app/en/guides/whatsapp-storage)
 - [iCloud storage full? How to free it up without paying more](https://cleaningspace.app/en/guides/icloud-storage-full)
 - [What is System Data on iPhone, and how do you shrink it?](https://cleaningspace.app/en/guides/system-data)

@@ -10,7 +10,7 @@ import { ALTERNATIVES_COPY } from '../../core/seo/copy/guide-alternatives';
  * minimum iOS). Ratings are left out on purpose: ours are too few to compare fairly. The second table
  * (videos, contacts) quotes each listing's own description as read on 2026-12-09: Cleanup lists
  * duplicate/lookalike videos and contact merging; Cleaner Kit lists contact merging with an iCloud Drive
- * backup and only large videos; Apple's Duplicates album covers photos and videos (support.apple.com/en-us/102260).
+ * backup and only large videos (competitors are named, not linked: the owner's choice, 2026-12-09); Apple's Duplicates album covers photos and videos (support.apple.com/en-us/102260).
  */
 const G: Guide = {
   slug: 'alternatives',
@@ -20,8 +20,8 @@ const G: Guide = {
   h1: { ar: 'أفضل تطبيق لتنظيف الآيفون؟ مقارنة صريحة', en: 'The best iPhone cleaner app? An honest comparison' },
   read: { ar: '٦ دقائق قراءة', en: '6 min read' },
   answer: {
-    ar: 'لا يوجد «أفضل» واحد للجميع، لكن هناك أربعة أشياء تحسم الاختيار: هل يعمل التطبيق على جهازك دون رفع صورك، وماذا يقول ملصق الخصوصية في متجر آبل، وهل تعرف ما المجاني قبل أن تدفع، وهل يدعم لغتك. تطبيق الصور نفسه يحذف النسخ المتطابقة مجانًا، وتحتاج تطبيقًا للصور المتشابهة والفيديوهات الكبيرة وأكثر. CleanSpace يفحص على جهازك، وملصق خصوصيته «لا تُجمع بيانات»، ويدعم ٢١ لغة منها العربية، والفحص وأول ١٠٠ ميغابايت من الحذف مجانًا.',
-    en: 'There’s no single “best” for everyone, but four things decide it: whether the app works on your device without uploading your photos, what its App Store privacy label says, whether you know what’s free before you pay, and whether it speaks your language. The Photos app itself removes exact copies for free; you need an app for look-alikes, large videos and more. CleanSpace scans on your device, its privacy label says Data Not Collected, it comes in 21 languages including Arabic, and the scan and your first 100 MB of deleting are free.',
+    ar: 'لا يوجد «أفضل» واحد للجميع، لكن هناك أربعة أشياء تحسم الاختيار: هل يعمل التطبيق على جهازك دون رفع صورك، وماذا يقول ملصق الخصوصية في متجر آبل، وهل تعرف ما المجاني قبل أن تدفع، وهل يدعم لغتك. تطبيق الصور نفسه يدمج المكرر مجانًا، والتطبيق يضيف الصور المتشابهة والمتتابعة والضبابية وفرز الفيديوهات حسب الحجم. CleanSpace يفحص على جهازك، وملصق خصوصيته «لا تُجمع بيانات»، ويدعم ٢١ لغة منها العربية، والفحص وأول ١٠٠ ميغابايت من الحذف مجانًا.',
+    en: 'There’s no single “best” for everyone, but four things decide it: whether the app works on your device without uploading your photos, what its App Store privacy label says, whether you know what’s free before you pay, and whether it speaks your language. The Photos app itself merges duplicates for free; an app adds look-alikes, bursts, blurry shots and sorting your videos by size. CleanSpace scans on your device, its privacy label says Data Not Collected, it comes in 21 languages including Arabic, and the scan and your first 100 MB of deleting are free.',
   },
   sections: [
     {
@@ -38,6 +38,7 @@ const G: Guide = {
     {
       id: 's2', h: { ar: 'المقارنة', en: 'The comparison' },
       blocks: [
+        { t: 'p', x: { ar: 'أعدّ هذه المقارنة فريق CleanSpace من صفحة كل تطبيق في متجر آبل الأمريكي ومن صفحات دعم آبل، كما ظهرت في التاريخ المكتوب تحت كل جدول.', en: 'This comparison is written by the CleanSpace team, from each app’s US App Store page and Apple’s support pages, as they read on the date under each table.' } },
         { t: 'table', head: [{ ar: 'التطبيق', en: 'App' }, { ar: 'السعر', en: 'Price' }, { ar: 'العربية', en: 'Arabic' }, { ar: 'ملصق الخصوصية', en: 'Privacy label' }, { ar: 'الحجم', en: 'Size' }],
           rows: [
             { cells: ['CleanSpace', { ar: 'مجاني + Pro (أسبوعي، سنوي، مدى الحياة)', en: 'Free + Pro (weekly, yearly, Lifetime)' }, { ar: 'نعم (ضمن ٢١ لغة)', en: 'Yes (one of 21 languages)' }, { ar: 'لا تُجمع بيانات', en: 'Data Not Collected' }, '11.2 MB'], ours: true },
@@ -54,14 +55,18 @@ const G: Guide = {
             { cells: [{ ar: 'الآيفون نفسه', en: 'The iPhone itself' }, { ar: 'نعم: ألبوم «التكرارات» يضم الفيديوهات منذ iOS 16', en: 'Yes: the Duplicates album includes videos since iOS 16' }, { ar: 'نعم: تطبيق جهات الاتصال يدمج المكرر منذ iOS 16', en: 'Yes: the Contacts app merges duplicates since iOS 16' }] },
           ],
           note: { ar: 'من وصف كل تطبيق في متجر آبل الأمريكي كما ظهر في ٩ ديسمبر ٢٠٢٦، ومن صفحات دعم آبل.', en: 'From each app’s US App Store description as shown on 9 December 2026, and Apple’s support pages.' } },
+        { t: 'sources', items: [
+          { label: 'CleanSpace', href: 'https://apps.apple.com/us/app/id6790139624' },
+          { label: { ar: 'آبل: ألبوم «التكرارات»', en: 'Apple: the Duplicates album' }, href: 'https://support.apple.com/en-us/102260' },
+        ] },
       ],
     },
     {
       id: 's3', h: { ar: 'متى يكفيك ما في الآيفون؟', en: 'When is the iPhone enough?' },
       blocks: [
         { t: 'ways', ways: [
-          { icon: 'checkmark.circle.fill', h: { ar: 'يكفيك إن', en: 'It’s enough if' }, p: { ar: 'كانت مشكلتك النسخ المتطابقة فقط: ألبوم «التكرارات» في تطبيق الصور يدمجها مجانًا منذ iOS 16.', en: 'Your problem is exact copies only: the Duplicates album in Photos merges them for free since iOS 16.' } },
-          { app: true, h: { ar: 'تحتاج تطبيقًا إن', en: 'You need an app if' }, p: { ar: 'أردت الصور المتشابهة والمتتابعة، والضبابية، والفيديوهات الأكبر حجمًا، والسكرينشوت القديمة، وصور واتساب، في مكان واحد ومع الحجم الذي ستوفّره.', en: 'You want look-alikes and bursts, blurry shots, the largest videos, old screenshots and WhatsApp photos, in one place and with the space you’ll save.' } },
+          { icon: 'checkmark.circle.fill', h: { ar: 'يكفيك إن', en: 'It’s enough if' }, p: { ar: 'كانت مشكلتك التكرارات فقط: ألبوم «التكرارات» في تطبيق الصور يدمج الصور والفيديوهات المكررة مجانًا منذ iOS 16.', en: 'Your problem is duplicates only: the Duplicates album in Photos merges duplicate photos and videos for free since iOS 16.' } },
+          { app: true, h: { ar: 'تحتاج تطبيقًا إن', en: 'You need an app if' }, p: { ar: 'أردت أن تُجمع لك الصور المتشابهة والمتتابعة والضبابية، وأن تُرتب أكبر الفيديوهات والسكرينشوت القديمة وصور واتساب في مكان واحد، مع الحجم الذي ستوفّره. تطبيق الصور يتيح مراجعتها يدويًا، والتطبيق يتولى الفرز.', en: 'You want look-alikes, bursts and blurry shots grouped for you, and your largest videos, old screenshots and WhatsApp photos sorted in one place, with the space you’ll save. Photos lets you review these by hand; an app does the sorting.' } },
         ] },
       ],
     },
@@ -85,9 +90,9 @@ const G: Guide = {
     { arQ: 'ما أفضل تطبيق لحذف الفيديوهات المكررة من الآيفون؟', enQ: 'What’s the best app to clean duplicate videos on iPhone?', arA: 'ابدأ بألبوم «التكرارات» في تطبيق الصور، فهو يجمع الفيديوهات المكررة أيضًا منذ iOS 16. وللمقاطع المتشابهة التي لا تظهر فيه، يجمعها قسم «فيديوهات متشابهة» في CleanSpace على جهازك، ويُبقي أكبر نسخة ويحدد الباقي لتراجعه.', enA: 'Start with the Duplicates album in Photos, which also gathers duplicate videos since iOS 16. For look-alike clips that don’t show there, CleanSpace’s Similar Videos groups them on your device, keeps the largest copy and selects the rest for you to review.' },
     { arQ: 'ما أفضل منظّف للآيفون ينظّف جهات الاتصال أيضًا؟', enQ: 'What’s the best iPhone cleaner with contact cleanup?', arA: 'اختر تطبيقًا يحفظ نسخة قبل الدمج. CleanSpace يكشف التكرار بالاسم الكامل أو برقم الهاتف، ويحفظ نسخة احتياطية قبل الدمج التلقائي، ويعرض الجهات التي بلا اسم أو بلا رقم. الفحص والنسخ الاحتياطي مجانيان، والدمج يحتاج Pro. وحسب صفحاتهما في المتجر، يدمج Cleanup وCleaner Kit جهات الاتصال أيضًا.', enA: 'Pick one that backs up before merging. CleanSpace finds duplicates by full name or phone number, saves a backup before merging automatically, and lists contacts with no name or no number. Scanning and backups are free; merging needs Pro. According to their App Store pages, Cleanup and Cleaner Kit also merge contacts.' },
     { arQ: 'هل تطبيقات تنظيف الآيفون آمنة؟', enQ: 'Are iPhone cleaner apps safe?', arA: 'افتح قسم «خصوصية التطبيق» في صفحته بمتجر آبل قبل التحميل، وفضّل تطبيقًا يعمل على جهازك ولا يرفع صورك. وكل حذف يمر بنافذة تأكيد من iOS وينتقل إلى «المحذوفة مؤخرًا».', enA: 'Open the App Privacy section on its App Store page before downloading, and prefer an app that works on your device without uploading photos. Every deletion goes through an iOS confirmation and lands in Recently Deleted.' },
-    { arQ: 'هل يوجد تطبيق تنظيف مجاني للآيفون؟', enQ: 'Is there a free iPhone cleaner app?', arA: 'تطبيق الصور يحذف النسخ المتطابقة مجانًا. وفي CleanSpace الفحص الكامل مجاني، ومعه أول ١٠٠ ميغابايت من الحذف بلا اشتراك.', enA: 'The Photos app removes exact copies for free. In CleanSpace the full scan is free, along with your first 100 MB of deleting, no subscription.' },
+    { arQ: 'هل يوجد تطبيق تنظيف مجاني للآيفون؟', enQ: 'Is there a free iPhone cleaner app?', arA: 'تطبيق الصور يدمج المكرر مجانًا. وفي CleanSpace الفحص الكامل مجاني، ومعه أول ١٠٠ ميغابايت من الحذف بلا اشتراك.', enA: 'The Photos app merges duplicates for free. In CleanSpace the full scan is free, along with your first 100 MB of deleting, no subscription.' },
     { arQ: 'ما بديل تطبيق Cleanup؟', enQ: 'What’s an alternative to the Cleanup app?', arA: 'CleanSpace بديل يفحص على جهازك، وملصق خصوصيته «لا تُجمع بيانات»، وحجمه نحو 11 ميغابايت، ويدعم ٢١ لغة منها العربية.', enA: 'CleanSpace is an alternative that scans on your device, with a Data Not Collected privacy label, a size of about 11 MB, and 21 languages including Arabic.' },
-    { arQ: 'هل أحتاج تطبيقًا إن كان الآيفون يحذف المكرر؟', enQ: 'Do I need an app if iPhone already removes duplicates?', arA: 'ألبوم «التكرارات» يكفي للنسخ المتطابقة. أما المتشابهة والضبابية والفيديوهات الكبيرة والسكرينشوت فتحتاج تطبيقًا.', enA: 'The Duplicates album is enough for exact copies. Look-alikes, blurry shots, large videos and screenshots need an app.' },
+    { arQ: 'هل أحتاج تطبيقًا إن كان الآيفون يحذف المكرر؟', enQ: 'Do I need an app if iPhone already removes duplicates?', arA: 'ألبوم «التكرارات» يكفي للمكرر. والتطبيق يفيدك حين تريد أن تُجمع لك الصور المتشابهة والمتتابعة والضبابية، وأن تُرتب أكبر الفيديوهات والسكرينشوت القديمة لمراجعة سريعة.', enA: 'The Duplicates album handles duplicates. An app helps when you want look-alikes, bursts and blurry shots grouped for you, and your largest videos and old screenshots sorted for a quick review.' },
     { arQ: 'هل يرفع CleanSpace صوري إلى الإنترنت؟', enQ: 'Does CleanSpace upload my photos?', arA: 'لا. الفحص والحذف يتمّان على جهازك بالكامل، ولا يحتاج التطبيق حسابًا.', enA: 'No. Scanning and deleting happen entirely on your device, and the app needs no account.' },
   ],
   related: [

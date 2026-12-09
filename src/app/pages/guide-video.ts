@@ -22,7 +22,7 @@ const RATES = [
 const BASE_MB = 60;
 
 /**
- * Guide: "How to shrink videos on iPhone without losing quality" (approved prototype:
+ * Guide: "How to shrink videos on iPhone at the quality you choose" (approved prototype:
  * docs/studies/website/guide-video.html in the app repo).
  *
  * Answers the "video" questions people ask answer engines: why video is big (Apple's per-minute

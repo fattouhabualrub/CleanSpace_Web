@@ -66,7 +66,7 @@ const G: Guide = {
         { t: 'steps', items: [
           { ar: 'إن كانت «صور iCloud» مفعّلة، فالحذف من الآيفون يحذف المقطع من iCloud ومن أجهزتك الأخرى أيضًا.', en: 'If iCloud Photos is on, deleting from your iPhone also deletes the clip from iCloud and your other devices.' },
           { ar: 'شغّل المقطع قبل حذفه إن لم تكن متأكدًا، فالمقاطع المتشابهة قد تختلف في لحظة مهمة.', en: 'Play a clip before deleting it if you’re not sure: look-alike clips can differ at a moment that matters.' },
-          { ar: 'بعد الحذف، أفرغ «المحذوفة مؤخرًا» لتحصل على المساحة الآن بدل انتظار ٣٠ يومًا.', en: 'After deleting, empty Recently Deleted to get the space back now instead of in 30 days.' },
+          { ar: 'بعد الحذف، أفرغ «المحذوفة مؤخرًا» لتحصل على المساحة الآن بدل انتظار ٣٠ يومًا. الإفراغ نهائي، فراجع ما فيه أولًا أو احذف عناصر بعينها بدل «حذف الكل».', en: 'After deleting, empty Recently Deleted to get the space back now instead of in 30 days. Emptying it is permanent, so check what’s in it first, or delete chosen items instead of Delete All.' },
         ] },
         { t: 'cta', h: { ar: 'اعثر على المقاطع المكررة مجانًا', en: 'Find repeated clips for free' }, p: { ar: 'الفحص على جهازك ومجاني، وأول ١٠٠ ميغابايت من الحذف بلا اشتراك.', en: 'The scan runs on your device for free, and your first 100 MB of deleting needs no subscription.' } },
       ],
@@ -82,7 +82,7 @@ const G: Guide = {
     { arQ: 'هل يرفع CleanSpace فيديوهاتي إلى الإنترنت؟', enQ: 'Does CleanSpace upload my videos?', arA: 'لا. البحث والحذف يتمّان على الآيفون نفسه، ولا يحتاج التطبيق حسابًا.', enA: 'No. Finding and deleting happen on your iPhone itself, and the app needs no account.' },
   ],
   related: [
-    { to: '/guides/compress-iphone-video', icon: 'doc.text.magnifyingglass', h: { ar: 'كيف تصغّر حجم الفيديو على الآيفون دون أن تخسر الجودة', en: 'How to shrink videos on iPhone without losing quality' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
+    { to: '/guides/compress-iphone-video', icon: 'doc.text.magnifyingglass', h: { ar: 'كيف تصغّر حجم الفيديو على الآيفون بالجودة التي تختارها', en: 'How to shrink videos on iPhone at the quality you choose' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
     { to: '/guides/delete-duplicate-photos', icon: 'doc.text.magnifyingglass', h: { ar: 'كيف تحذف الصور المكررة والمتشابهة من الآيفون', en: 'How to delete duplicate and similar photos on iPhone' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
     { to: '/guides/cleanup-app-alternatives', icon: 'doc.text.magnifyingglass', h: { ar: 'أفضل تطبيق لتنظيف الآيفون؟ مقارنة صريحة', en: 'The best iPhone cleaner app? An honest comparison' }, more: { ar: 'اقرأ المقارنة', en: 'Read the comparison' } },
   ],

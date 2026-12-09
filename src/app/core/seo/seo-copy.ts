@@ -71,7 +71,7 @@ export const SEO_COPY: Record<Lang, SeoCopy> = {
     imageAlt: 'Slimme, private opslagopruimer voor iPhone',
   },
   'pt-BR': {
-    title: 'CleanSpace: Photo Cleaner — Fotos duplicadas iPhone',
+    title: 'CleanSpace: Photo Cleaner — Fotos duplicadas no iPhone',
     description:
       'Libere gigabytes no seu iPhone: encontre fotos duplicadas e parecidas, comprima vídeos e mescle contatos repetidos. Tudo processado no seu aparelho.',
     imageAlt: 'Limpador de armazenamento do iPhone inteligente e privado',

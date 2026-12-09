@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, HostListener, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../services/i18n';
-import { APP_STORE_URL } from '../services/app-links';
+import { storeUrlFor } from '../services/app-links';
 import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 import { LanguagePickerComponent } from './language-picker';
 import { ThemeToggleComponent } from './theme-toggle';
@@ -40,7 +40,7 @@ import { ThemeToggleComponent } from './theme-toggle';
         <div class="top-actions">
           <app-theme-toggle />
           <app-language-picker class="top-lang" />
-          <a class="cs-btn btn-blue sm" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer"
+          <a class="cs-btn btn-blue sm" [href]="storeUrl()" target="_blank" rel="noopener noreferrer"
              (click)="analytics.downloadClick('header')">{{ i18n.t('حمّل الآن', 'Get the App') }}</a>
           <button class="burger" type="button" [attr.aria-expanded]="open()" aria-controls="cs-menu"
                   [attr.aria-label]="i18n.t('القائمة', 'Menu')" (click)="toggle(bar)"><i></i><i></i><i></i></button>
@@ -58,7 +58,7 @@ import { ThemeToggleComponent } from './theme-toggle';
         <a [routerLink]="i18n.to('/support')">{{ i18n.t('الدعم', 'Support') }}</a>
         <div class="menu-foot">
           <app-language-picker />
-          <a class="cs-btn btn-blue" [href]="APP_STORE_URL" target="_blank" rel="noopener noreferrer"
+          <a class="cs-btn btn-blue" [href]="storeUrl()" target="_blank" rel="noopener noreferrer"
              (click)="analytics.downloadClick('menu')">{{ i18n.t('حمّل التطبيق', 'Get the app') }}</a>
         </div>
       </div>
@@ -67,8 +67,9 @@ import { ThemeToggleComponent } from './theme-toggle';
 })
 export class HeaderComponent {
   readonly i18n = inject(I18n);
+  /** The header's "Get the App" button has its own campaign link (web_header_<lang>). */
+  readonly storeUrl = computed(() => storeUrlFor(`web_header_${this.i18n.lang()}`));
   readonly analytics = inject(GoogleAnalyticsService);
-  readonly APP_STORE_URL = APP_STORE_URL;
   readonly open = signal(false);
   readonly menuTop = signal(0);
 

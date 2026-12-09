@@ -12,7 +12,7 @@ import { ICLOUD_COPY } from '../../core/seo/copy/guide-icloud';
 const G: Guide = {
   slug: 'icloud',
   path: 'guides/icloud-storage-full',
-  updated: '2026-12-07',
+  updated: '2026-12-09',
   crumb: { ar: 'تخزين iCloud', en: 'iCloud storage' },
   h1: { ar: 'تخزين iCloud ممتلئ؟ هكذا تفرّغه دون أن تدفع أكثر', en: 'iCloud storage full? How to free it up without paying more' },
   read: { ar: '٦ دقائق قراءة', en: '6 min read' },
@@ -47,7 +47,7 @@ const G: Guide = {
       id: 's3', h: { ar: 'احذف النسخ الاحتياطية القديمة', en: 'Delete old backups' },
       blocks: [
         { t: 'ways', ways: [
-          { icon: 'trash.fill', h: { ar: 'نسخ الأجهزة القديمة', en: 'Old devices’ backups' }, p: { ar: 'من «إدارة التخزين» افتح «النسخ الاحتياطية»، اختر جهازًا لم تعد تستخدمه، واحذف نسخته. نسخة جهازك الحالي تُنشأ من جديد تلقائيًا.', en: 'In Manage Storage, open Backups, pick a device you no longer use, and delete its backup. Your current device’s backup is made again automatically.' } },
+          { icon: 'trash.fill', h: { ar: 'نسخ الأجهزة القديمة', en: 'Old devices’ backups' }, p: { ar: 'من «إدارة التخزين» افتح «النسخ الاحتياطية»، اختر جهازًا لم تعد تستخدمه ولا تحتاج استرجاعه، واحذف نسخته. لا تحذف نسخة جهاز تستخدمه: حذفها يوقف النسخ الاحتياطي على iCloud لذلك الجهاز.', en: 'In Manage Storage, open Backups, pick a device you no longer use and won’t need to restore, and delete its backup. Don’t delete the backup of a device you still use: deleting it turns off iCloud Backup for that device.' } },
           { icon: 'gearshape.fill', h: { ar: 'استثنِ التطبيقات الكبيرة', en: 'Leave big apps out' }, p: { ar: 'افتح نسخة جهازك الحالي في «النسخ الاحتياطية»، وأطفئ التطبيقات التي لا تحتاج حفظ بياناتها. القائمة مرتبة من الأكبر.', en: 'Open your current device’s backup in Backups and turn off apps whose data you don’t need saved. The list is sorted largest first.' } },
         ] },
         { t: 'note', x: { ar: 'إن كانت «صور iCloud» مفعّلة، فالصور لا تدخل في النسخة الاحتياطية أصلًا لأنها محفوظة في iCloud بطريقة أخرى. لذلك لا يوفّر إطفاء «الصور» من النسخة الاحتياطية شيئًا في هذه الحالة.', en: 'If iCloud Photos is on, photos aren’t part of the backup at all, because iCloud already keeps them another way. So turning Photos off in the backup saves nothing in that case.' }, icon: 'exclamationmark.triangle.fill' },
@@ -100,13 +100,13 @@ const G: Guide = {
     { arQ: 'لماذا امتلأ iCloud رغم أن الآيفون فيه مساحة؟', enQ: 'Why is iCloud full when my iPhone has space?', arA: 'لأنهما مساحتان مختلفتان: iCloud يحفظ الصور والنسخ الاحتياطية والرسائل لكل أجهزتك، و5 غيغابايت المجانية تمتلئ بسرعة.', enA: 'Because they’re two different storages: iCloud keeps photos, backups and messages for all your devices, and the free 5 GB fills up quickly.' },
     { arQ: 'هل حذف الصور من الآيفون يحذفها من iCloud؟', enQ: 'Does deleting photos from iPhone delete them from iCloud?', arA: 'نعم، إذا كانت «صور iCloud» مفعّلة: الحذف ينعكس على iCloud وكل أجهزتك، ويمكنك استرجاعها خلال ٣٠ يومًا من «المحذوفة مؤخرًا».', enA: 'Yes, if iCloud Photos is on: the deletion applies to iCloud and all your devices, and you can get them back within 30 days from Recently Deleted.' },
     { arQ: 'هل «تحسين تخزين iPhone» يوفّر مساحة iCloud؟', enQ: 'Does Optimize iPhone Storage free iCloud space?', arA: 'لا. يبقي الأصول في iCloud ونسخًا أصغر على الجوال، فيوفّر مساحة الآيفون فقط.', enA: 'No. It keeps the originals in iCloud and smaller copies on the phone, so it only saves iPhone space.' },
-    { arQ: 'هل حذف النسخة الاحتياطية القديمة آمن؟', enQ: 'Is it safe to delete an old backup?', arA: 'نعم، إن كانت لجهاز لم تعد تحتاج استرجاعه. نسخة جهازك الحالي تُنشأ من جديد في النسخ الاحتياطي التالي.', enA: 'Yes, if it’s for a device you no longer need to restore. Your current device’s backup is made again at the next backup.' },
+    { arQ: 'هل حذف النسخة الاحتياطية القديمة آمن؟', enQ: 'Is it safe to delete an old backup?', arA: 'نعم، إن كانت لجهاز لم تعد تحتاج استرجاعه. أما إن حذفت نسخة جهاز تستخدمه، فيتوقف النسخ الاحتياطي على iCloud له، فأعد تشغيله من الإعدادات وتأكد من تاريخ آخر نسخة.', enA: 'Yes, if it’s for a device you no longer need to restore. If you delete the backup of a device you still use, iCloud Backup turns off for it, so turn it back on in Settings and check the date of the latest backup.' },
     { arQ: 'كيف أوقف امتلاء iCloud بالرسائل؟', enQ: 'How do I stop Messages filling iCloud?', arA: 'من الإعدادات ‹ الرسائل ‹ «الاحتفاظ بالرسائل» اختر سنة واحدة، واحذف المرفقات الكبيرة من «إدارة التخزين».', enA: 'In Settings › Messages › Keep Messages choose 1 Year, and delete large attachments from Manage Storage.' },
     { arQ: 'هل يحتاج CleanSpace حساب iCloud أو يرفع صوري؟', enQ: 'Does CleanSpace need my iCloud account or upload my photos?', arA: 'لا. يعمل على جهازك بالكامل، وما تحذفه فيه يُحذف عبر تطبيق الصور، فيصل الحذف إلى iCloud إن كانت «صور iCloud» مفعّلة.', enA: 'No. It works entirely on your device, and what you delete in it is deleted through the Photos app, so the deletion reaches iCloud if iCloud Photos is on.' },
   ],
   related: [
     { to: '/guides/delete-duplicate-photos', icon: 'doc.text.magnifyingglass', h: { ar: 'كيف تحذف الصور المكررة والمتشابهة من الآيفون', en: 'How to delete duplicate and similar photos on iPhone' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
-    { to: '/guides/compress-iphone-video', icon: 'doc.text.magnifyingglass', h: { ar: 'كيف تصغّر حجم الفيديو على الآيفون دون أن تخسر الجودة', en: 'How to shrink videos on iPhone without losing quality' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
+    { to: '/guides/compress-iphone-video', icon: 'doc.text.magnifyingglass', h: { ar: 'كيف تصغّر حجم الفيديو على الآيفون بالجودة التي تختارها', en: 'How to shrink videos on iPhone at the quality you choose' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
     { to: '/guides/iphone-storage-full', icon: 'doc.text.magnifyingglass', h: { ar: 'ذاكرة الآيفون ممتلئة؟ هكذا تحرّر المساحة بدون iCloud', en: 'iPhone storage full? How to free up space without iCloud' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
   ],
   side: { h: { ar: 'اعرف ما يمكنك حذفه', en: 'See what you can delete' }, p: { ar: 'افحص جهازك مجانًا قبل أن تحذف أي شيء.', en: 'Scan your iPhone for free before you delete anything.' } },

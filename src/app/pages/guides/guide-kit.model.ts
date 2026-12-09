@@ -17,7 +17,9 @@ export type Block =
   | { t: 'table'; head: T[]; rows: { cells: (T | string)[]; ours?: boolean }[]; note?: T }
   | { t: 'calc'; kind: 'icloud' | 'speed' | 'shots' }
   | { t: 'cta'; h: T; p: T }
-  | { t: 'limit'; x: T };
+  | { t: 'limit'; x: T }
+  /** Outside sources, shown as a short line of links under a table or claim. */
+  | { t: 'sources'; items: { label: T | string; href: string }[] };
 
 export interface Section { id: string; h: T; num?: boolean; blocks: Block[] }
 
