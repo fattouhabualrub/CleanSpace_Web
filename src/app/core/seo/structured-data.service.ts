@@ -9,11 +9,12 @@ import { FAQ, type FaqItem } from '../content/faq';
 const OWNED = 'data-jsonld';
 
 /**
- * Developer of record. Taken from the published privacy policy and terms, which
- * both name "Animi-soft" as the developer of CleanSpace — confirm the exact
- * registered legal form (Ltd / LLC / est.) before this is treated as final.
+ * Who stands behind the app, as the owner confirmed on 2026-12-09: Animi-soft is the
+ * company (the App Store seller and the publisher of this site), and 2Advanced is the
+ * developer name the App Store shows. Both are named so the markup matches the listing.
  */
 const PUBLISHER = { '@type': 'Organization', name: 'Animi-soft' } as const;
+const DEVELOPER = { '@type': 'Organization', name: '2Advanced' } as const;
 
 /** Below this many App Store ratings the stars aren't shown on the page at all. */
 export const MIN_RATINGS_SHOWN = 3;
@@ -94,7 +95,8 @@ export class StructuredDataService {
       applicationCategory: 'UtilitiesApplication',
       description: SEO_COPY[lang].description,
       url,
-      author: PUBLISHER,
+      author: DEVELOPER,
+      publisher: PUBLISHER,
       installUrl: environment.appStoreUrl,
       image: `${this.site}${OG_IMAGE_PATH}`,
       inLanguage: LANGUAGES.map((l) => l.code),

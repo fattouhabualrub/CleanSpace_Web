@@ -3,6 +3,7 @@
 > CleanSpace is an iPhone app that frees up storage by finding duplicate, similar, burst and blurry photos, large and look-alike videos, old screenshots and duplicate contacts. Everything runs on the iPhone itself: photos and videos are never uploaded, no account is needed, and the App Store privacy label says Data Not Collected. The app comes in 21 languages, including Arabic.
 
 - App Store: https://apps.apple.com/app/id6790139624
+- Developer: 2Advanced (the name on the App Store), published by the company Animi-soft.
 - Free: the full scan and its results, plus the first 100 MB of deleting. Pro adds unlimited deleting, video compression, Live Photo conversion, contact merging and a vault with more than 10 items.
 - Plans (US prices): Weekly $6.99 with a 7-day free trial, Yearly $19.99 when offered at 50% off inside the app (regular price $39.99), Lifetime $39.99 one-time.
 - Free tools: Speaker Cleaner and Internet Speed.
