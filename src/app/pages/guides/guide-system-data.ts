@@ -80,7 +80,7 @@ const G: Guide = {
   related: [
     { to: '/guides/iphone-storage-full', icon: 'doc.text.magnifyingglass', h: { ar: 'ذاكرة الآيفون ممتلئة؟ هكذا تحرّر المساحة بدون iCloud', en: 'iPhone storage full? How to free up space without iCloud' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
     { to: '/guides/icloud-storage-full', icon: 'doc.text.magnifyingglass', h: { ar: 'تخزين iCloud ممتلئ؟ هكذا تفرّغه دون أن تدفع أكثر', en: 'iCloud storage full? How to free it up without paying more' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
-    { to: '/guides/compress-iphone-video', icon: 'doc.text.magnifyingglass', h: { ar: 'كيف تصغّر حجم الفيديو على الآيفون دون أن تخسر الجودة', en: 'How to shrink videos on iPhone without losing quality' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
+    { to: '/guides/compress-iphone-video', icon: 'doc.text.magnifyingglass', h: { ar: 'كيف تصغّر حجم الفيديو على الآيفون بالجودة التي تختارها', en: 'How to shrink videos on iPhone at the quality you choose' }, more: { ar: 'اقرأ الدليل', en: 'Read the guide' } },
   ],
   side: { h: { ar: 'ابدأ بالأكبر', en: 'Start with the biggest' }, p: { ar: 'الصور والفيديو تأخذ عادةً أكثر من «بيانات النظام». افحصها مجانًا.', en: 'Photos and videos usually take more than System Data. Scan them for free.' } },
   copy: SYSTEM_DATA_COPY,

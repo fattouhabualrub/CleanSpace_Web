@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../services/i18n';
-import { APP_STORE_URL } from '../services/app-links';
+import { APP_STORE_URL, storeUrlFor } from '../services/app-links';
 import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 import { Shots } from '../core/shots';
 import { FAQ } from '../core/content/faq';
@@ -28,6 +28,8 @@ export class HomeComponent {
   readonly shots = inject(Shots);
   readonly analytics = inject(GoogleAnalyticsService);
   readonly APP_STORE_URL = APP_STORE_URL;
+  /** Home's own App Store campaign link (web_home_<lang>), so its downloads show apart in App Analytics. */
+  readonly storeUrl = computed(() => storeUrlFor(`web_home_${this.i18n.lang()}`));
   readonly rating = APP_RATING;
   readonly minRatings = MIN_RATINGS_SHOWN;
 
@@ -87,11 +89,11 @@ export class HomeComponent {
 
   readonly features = [
     { icon: 'hand.draw.fill', c: 'var(--c-purple)', s: '22px', arT: 'وضع السحب', enT: 'Swipe mode', arD: 'راجع صورك بسرعة — اسحب للاحتفاظ أو الحذف، مع سلة تراجع.', enD: 'Review fast — swipe to keep or delete, with an undo bin.' },
-    { icon: 'lock.fill', c: 'var(--c-pink)', s: '18px', arT: 'الخزنة السرية', enT: 'Secret Vault', arD: 'صور محمية برمز أو Face ID ومشفّرة على جهازك.', enD: 'Photos locked with a passcode or Face ID, encrypted on-device.' },
-    { icon: 'person.2.fill', c: 'var(--c-green)', s: '26px', arT: 'جهات الاتصال والنسخ الاحتياطي', enT: 'Contacts & backup', arD: 'ادمج المكرر، أكمل الناقص، واحتفظ بنسخة قبل أي تعديل.', enD: 'Merge duplicates, complete partial cards, and back up before any change.' },
+    { to: '/guides/hide-photos', icon: 'lock.fill', c: 'var(--c-pink)', s: '18px', arT: 'الخزنة السرية', enT: 'Secret Vault', arD: 'صور محمية برمز أو Face ID ومشفّرة على جهازك.', enD: 'Photos locked with a passcode or Face ID, encrypted on-device.' },
+    { to: '/guides/merge-duplicate-contacts', icon: 'person.2.fill', c: 'var(--c-green)', s: '26px', arT: 'جهات الاتصال والنسخ الاحتياطي', enT: 'Contacts & backup', arD: 'ادمج المكرر، أكمل الناقص، مع نسخة احتياطية تُحفظ قبل الدمج التلقائي.', enD: 'Merge duplicates and complete partial cards, with a backup saved before automatic merging.' },
     { icon: 'folder.fill', c: 'var(--c-orange)', s: '22px', arT: 'الملفات والوثائق', enT: 'Files & documents', arD: 'افحص أي مجلد في «الملفات» ورتّب PDF والفيديو والصور حسب الحجم.', enD: 'Scan any folder in Files and rank PDFs, videos and images by size.' },
     { icon: 'rectangle.stack.fill', c: 'var(--c-teal)', s: '22px', arT: 'ألبومات ومجموعات ذكية', enT: 'Albums & smart collections', arD: 'يجمع صورك في مجموعات كالأشخاص والطبيعة والسفر — واحفظها كألبوم.', enD: 'Groups your photos into collections like People, Nature and Travel — save any as an album.' },
-    { icon: 'video.fill', c: 'var(--c-yellow)', s: '22px', arT: 'ضغط وتحويل الوسائط', enT: 'Compress & convert', arD: 'صغّر الفيديو، وحوّل الصور الحية إلى صور ثابتة بضغطة.', enD: 'Shrink videos and convert Live Photos into stills in a tap.' },
+    { to: '/guides/compress-iphone-video', icon: 'video.fill', c: 'var(--c-yellow)', s: '22px', arT: 'ضغط وتحويل الوسائط', enT: 'Compress & convert', arD: 'صغّر الفيديو، وحوّل الصور الحية إلى صور ثابتة بضغطة.', enD: 'Shrink videos and convert Live Photos into stills in a tap.' },
     { icon: 'clock.arrow.circlepath', c: '#40C8E0', s: '22px', arT: 'في مثل هذا اليوم', enT: 'On This Day', arD: 'ذكريات السنوات الماضية، مع اقتراح ما يمكن تنظيفه منها.', enD: 'Memories from past years, with a suggestion of what to clean in them.' },
     { icon: 'chart.bar.fill', c: 'var(--c-blue)', s: '22px', arT: 'سجلّ التنظيف', enT: 'Cleaning history', arD: 'تتبّع كل ميغابايت حرّرته، بمخطط لآخر ١٤ يوماً.', enD: 'Track every megabyte you’ve freed, charted over the last 14 days.' },
     { icon: 'square.grid.2x2.fill', c: 'var(--c-indigo)', s: '22px', arT: 'ويدجت الشاشة الرئيسية', enT: 'Home Screen widgets', arD: 'المساحة والبطارية بنظرة واحدة، بخمس ثيمات ألوان.', enD: 'Storage and battery at a glance, in five colour themes.' },

@@ -188,7 +188,10 @@ export class DownloadPageComponent implements OnInit, OnDestroy {
     // ?ct=<campaign> (e.g. from an ad) turns the store link into an App Store Connect campaign link.
     const params = new URLSearchParams(window.location.search);
     this.campaign.set(params.get('ct'));
-    this.storeUrl.set(storeUrlFor(this.campaign()));
+    // No ?ct: the page's own campaign, web_qr_<lang> for QR scans (?ref=qr) and web_download_<lang>
+    // otherwise, so direct visits and scans show apart in App Analytics.
+    const own = params.get('ref') === 'qr' ? 'web_qr' : 'web_download';
+    this.storeUrl.set(storeUrlFor(this.campaign() ?? `${own}_${this.i18n.lang()}`));
     this.inApp.set(detectInAppBrowser());
 
     if (platform !== 'ios') return;

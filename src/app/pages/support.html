@@ -63,7 +63,7 @@
           <label class="spp-dev"><input type="checkbox" [checked]="withDevice()" (change)="withDevice.set($any($event.target).checked)">
             <span>{{ i18n.t('أرفق معلومات جهازي لنفهم المشكلة أسرع:', 'Add my device details so we understand faster:') }} <code dir="ltr">{{ device() }}</code></span></label>
         }
-        <button class="cs-btn btn-blue spp-send" type="submit"><img src="img/ic/envelope.fill.svg" alt="">{{ i18n.t('أرسل الرسالة', 'Send message') }}</button>
+        <button class="cs-btn btn-blue spp-send" type="submit"><img src="img/ic/envelope.fill.svg" alt="">{{ i18n.t('افتح مسودة بريد', 'Open Mail draft') }}</button>
         <p class="spp-hint">{{ i18n.t('سيفتح تطبيق البريد عندك والرسالة جاهزة — لا يُرسل شيء قبل أن تضغط «إرسال».', 'Your mail app opens with the message ready — nothing is sent until you press Send.') }}</p>
       </div>
     </form>

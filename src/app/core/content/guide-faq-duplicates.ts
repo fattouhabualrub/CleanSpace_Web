@@ -11,14 +11,14 @@ export const DUPLICATES_FAQ: readonly FaqItem[] = [
   {
     arQ: 'هل الآيفون فيه ميزة لحذف الصور المكررة؟',
     enQ: 'Does iPhone have a built-in way to delete duplicate photos?',
-    arA: 'نعم، منذ iOS 16: ألبوم «التكرارات» في تطبيق الصور يجمع النسخ المتطابقة ويتيح دمجها. لكنه لا يشمل اللقطات المتشابهة ولا المتتابعة.',
-    enA: 'Yes, since iOS 16: the Duplicates album in the Photos app gathers exact copies and lets you merge them. It doesn’t include similar shots or bursts.',
+    arA: 'نعم، منذ iOS 16: ألبوم «التكرارات» في تطبيق الصور يجمع الصور والفيديوهات المكررة ويتيح دمجها. لكنه لا يشمل اللقطات المتشابهة ولا المتتابعة.',
+    enA: 'Yes, since iOS 16: the Duplicates album in the Photos app gathers duplicate photos and videos and lets you merge them. It doesn’t include similar shots or bursts.',
   },
   {
     arQ: 'لماذا لا يظهر ألبوم «التكرارات» أو لا يعرض كل الصور؟',
     enQ: 'Why is the Duplicates album missing or not showing all my duplicates?',
-    arA: 'يظهر بعد أن ينتهي الآيفون من فهرسة المكتبة، وقد يستغرق ذلك أيامًا في المكتبات الكبيرة. وهو يعرض النسخ المتطابقة فقط، لا المتشابهة.',
-    enA: 'It appears once your iPhone has finished indexing the library, which can take days for a large one. And it only shows exact copies, not similar photos.',
+    arA: 'يظهر بعد أن ينتهي الآيفون من فهرسة المكتبة، وقد يستغرق ذلك أيامًا في المكتبات الكبيرة، ولا يظهر إلا إن وجد تكرارات. وهو لا يعرض الصور المتشابهة.',
+    enA: 'It appears once your iPhone has finished indexing the library, which can take days for a large one, and only if it has found duplicates. It doesn’t show similar photos.',
   },
   {
     arQ: 'كيف أحذف الصور المتشابهة وأحتفظ بأحلاها؟',

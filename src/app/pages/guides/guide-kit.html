@@ -109,6 +109,9 @@
               <div class="inline-cta"><img class="m dk" src="img/mark.png" alt=""><img class="m lt" src="img/mark-blue.png" alt=""><div><b>{{ t(c.h) }}</b><span>{{ t(c.p) }}</span></div><app-appstore-badge [href]="storeUrl()" [placement]="placement('inline')" tone="black" /></div>
             }
             @case ('limit') { <p class="gk-limit">{{ t(asBlock(b, 'limit').x) }}</p> }
+            @case ('sources') {
+              <p class="gk-cap gk-src">{{ i18n.t('المصادر', 'Sources') }}: @for (x of asBlock(b, 'sources').items; track x.href; let last = $last) {<a [href]="x.href" target="_blank" rel="noopener">{{ cell(x.label) }}</a>@if (!last) {<span aria-hidden="true"> · </span>}}</p>
+            }
           }
         }
       </section>

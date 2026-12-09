@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../services/i18n';
-import { APP_STORE_URL } from '../services/app-links';
+import { APP_STORE_URL, storeUrlFor } from '../services/app-links';
 import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 import { AppStoreBadgeComponent } from '../components/appstore-badge';
 import { LiveDirective } from '../directives/live';
@@ -31,6 +31,8 @@ export class ToolSpeakerComponent {
   readonly i18n = inject(I18n);
   readonly analytics = inject(GoogleAnalyticsService);
   readonly APP_STORE_URL = APP_STORE_URL;
+  /** The tool page's own App Store campaign link (web_speaker_<lang>). */
+  readonly storeUrl = computed(() => storeUrlFor(`web_speaker_${this.i18n.lang()}`));
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly mode = signal<Mode>('water');

@@ -12,7 +12,7 @@
   <article class="g-main">
     <section class="answer" aria-labelledby="ans">
       <h2 id="ans">{{ i18n.t('الجواب باختصار', 'The short answer') }}</h2>
-      <p>{{ i18n.t('منذ iOS 16 يجمع تطبيق الصور النسخ المتطابقة في ألبوم «التكرارات» ضمن قسم «أخرى»، ويمكنك دمج كل مجموعة بضغطة. لكنه لا يجمع اللقطات المتشابهة ولا المتتابعة، ولا النسخ التي أُعيد حفظها بجودة مختلفة مثل صور واتساب. يجمع CleanSpace كل هذه الأنواع في مجموعات على جهازك، ويضع شارة «الأفضل» على الصورة التي ننصح بالاحتفاظ بها، فتحذف الباقي بضغطة. بعد الحذف أفرغ «المحذوفة مؤخرًا» لتعود المساحة فورًا.', 'Since iOS 16, the Photos app gathers exact copies in a Duplicates album under Utilities, and you can merge each group in a tap. It doesn’t group similar shots or bursts, or copies saved again at a different quality, like WhatsApp photos. CleanSpace groups all of these on your device and puts a “Best” badge on the photo worth keeping, so you delete the rest in a tap. After deleting, empty Recently Deleted to get the space back right away.') }}</p>
+      <p>{{ i18n.t('منذ iOS 16 يجمع تطبيق الصور الصور والفيديوهات المكررة في ألبوم «التكرارات» ضمن قسم «أخرى»، ويمكنك دمج كل مجموعة بضغطة. لكنه لا يجمع اللقطات المتشابهة ولا المتتابعة، وقد تفوته نسخ أُعيد حفظها بجودة مختلفة مثل صور واتساب. يجمع CleanSpace كل هذه الأنواع في مجموعات على جهازك، ويضع شارة «الأفضل» على الصورة التي ننصح بالاحتفاظ بها، فتحذف الباقي بضغطة. بعد الحذف أفرغ «المحذوفة مؤخرًا» لتعود المساحة فورًا.', 'Since iOS 16, the Photos app gathers duplicate photos and videos in a Duplicates album under Utilities, and you can merge each group in a tap. It doesn’t group similar shots or bursts, and it can miss copies saved again at a different quality, like WhatsApp photos. CleanSpace groups all of these on your device and puts a “Best” badge on the photo worth keeping, so you delete the rest in a tap. After deleting, empty Recently Deleted to get the space back right away.') }}</p>
     </section>
 
     <details class="toc-m" #tocM><summary>{{ i18n.t('في هذه الصفحة', 'On this page') }}<img src="img/ic/chevron.down.svg" alt=""></summary><ol>
@@ -32,7 +32,7 @@
 
     <section class="g-sec" id="s2">
       <h2><span class="n">2</span>{{ i18n.t('الطريقة المجانية: ألبوم «التكرارات»', 'The free way: the Duplicates album') }}</h2>
-      <p>{{ i18n.t('تطبيق الصور يكتشف النسخ المتطابقة وحده، ولا يحتاج أي تطبيق إضافي.', 'The Photos app finds exact copies on its own; you don’t need another app.') }}</p>
+      <p>{{ i18n.t('تطبيق الصور يكتشف الصور والفيديوهات المكررة وحده، ولا يحتاج أي تطبيق إضافي.', 'The Photos app finds duplicate photos and videos on its own; you don’t need another app.') }}</p>
       <ol class="gd-steps">
         <li>{{ i18n.t('افتح تطبيق الصور وانزل إلى قسم «أخرى».', 'Open the Photos app and scroll down to Utilities.') }}</li>
         <li>{{ i18n.t('اضغط «التكرارات». إن لم يظهر، فالآيفون لم ينتهِ من فهرسة المكتبة بعد.', 'Tap Duplicates. If it isn’t there, your iPhone hasn’t finished indexing the library yet.') }}</li>
@@ -86,7 +86,7 @@
 
     <section class="g-sec" id="s5">
       <h2><span class="n">5</span>{{ i18n.t('صور واتساب المحفوظة مرتين', 'WhatsApp photos saved twice') }}</h2>
-      <p>{{ i18n.t('حين تصلك الصورة نفسها في أكثر من محادثة، أو تحفظها ثم تعيد إرسالها، تُحفظ أحيانًا بأحجام وجودة مختلفة. هذه لا يعتبرها ألبوم «التكرارات» نسخة، لأن ملفاتها ليست متطابقة.', 'When the same photo reaches you in several chats, or you save it and send it again, it is sometimes stored at different sizes and quality. The Duplicates album doesn’t count these as copies, because the files aren’t identical.') }}</p>
+      <p>{{ i18n.t('حين تصلك الصورة نفسها في أكثر من محادثة، أو تحفظها ثم تعيد إرسالها، تُحفظ أحيانًا بأحجام وجودة مختلفة. وهذه قد لا يعتبرها ألبوم «التكرارات» نسخة، لأن ملفاتها مختلفة.', 'When the same photo reaches you in several chats, or you save it and send it again, it is sometimes stored at different sizes and quality. The Duplicates album may not count these as copies, because the files differ.') }}</p>
       <div class="ways"><div class="way"><h3><img src="img/ic/gearshape.fill.svg" alt="">{{ i18n.t('بدون تطبيق', 'Without an app') }}</h3><p>{{ i18n.t('أوقف حفظ الصور تلقائيًا حتى لا تتكرر من جديد: من إعدادات الدردشات في واتساب، أطفئ خيار حفظ الوسائط في الصور.', 'Stop photos from saving automatically so they don’t pile up again: in WhatsApp’s chat settings, turn off saving media to Photos.') }}</p>
         <div class="path"><span>{{ i18n.t('واتساب', 'WhatsApp') }}</span><i>›</i><span>{{ i18n.t('الإعدادات', 'Settings') }}</span><i>›</i><span>{{ i18n.t('الدردشات', 'Chats') }}</span></div></div>
         <div class="way app"><h3><img class="dk" src="img/mark.png" alt=""><img class="lt" src="img/mark-blue.png" alt="">{{ i18n.t('مع CleanSpace', 'With CleanSpace') }}</h3><p>{{ i18n.t('يقارن الصور بمحتواها لا بملفاتها، فيكتشف النسخة التي أُعيد حفظها بجودة أقل ويجمعها مع الأصل، ويبقي الأوضح.', 'Compares photos by what they show, not by their files, so it finds the copy saved again at lower quality, groups it with the original and keeps the sharper one.') }}</p></div></div>
@@ -112,7 +112,7 @@
       <div class="related">
         <a class="rel" [routerLink]="i18n.to('/guides/iphone-storage-full')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('ذاكرة الآيفون ممتلئة؟ هكذا تحرّر المساحة بدون iCloud', 'iPhone storage full? How to free up space without iCloud') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
         <a class="rel" [routerLink]="i18n.to('/guides/whatsapp-storage')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('واتساب يملأ ذاكرة الآيفون؟ هكذا تحذف صوره وتوقف حفظها', 'WhatsApp filling up your iPhone? How to delete its photos and stop saving them') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
-        <a class="rel" [routerLink]="i18n.to('/tools/speaker-cleaner')"><img src="img/ic/speaker.wave.3.fill.svg" alt=""><b>{{ i18n.t('منظّف السماعة: أخرج الماء والغبار من سماعة الآيفون', 'Speaker Cleaner: get water and dust out of your iPhone speaker') }}</b><span class="more">{{ i18n.t('صفحة الأداة', 'Tool page') }}</span></a>
+        <a class="rel" [routerLink]="i18n.to('/guides/delete-duplicate-videos')"><img src="img/ic/doc.text.magnifyingglass.svg" alt=""><b>{{ i18n.t('كيف تحذف الفيديوهات المكررة من الآيفون', 'How to find and delete duplicate videos on iPhone') }}</b><span class="more">{{ i18n.t('اقرأ الدليل', 'Read the guide') }}</span></a>
       </div>
     </section>
   </article>
