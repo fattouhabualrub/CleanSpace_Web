@@ -41,8 +41,8 @@ const RING = 1600;
  *
  * The visitor's device decides the download box: on iOS the store opens by itself (a button
  * appears only if it didn't), Messenger/Facebook's in-app browsers get the button straight away
- * plus how to escape to a real browser, Android is told the app is iPhone-only (with a link to
- * copy), and a computer gets a QR code to scan with the iPhone.
+ * plus how to escape to a real browser, Android is told the app is for iPhone and iPad only (with a
+ * link to copy), and a computer gets a QR code to scan with an iPhone or iPad.
  *
  * Beside it a phone plays the whole story — the App Store download ring fills on the home screen,
  * the app opens from its icon, scans, shows the duplicates it keeps and deletes, and frees the
