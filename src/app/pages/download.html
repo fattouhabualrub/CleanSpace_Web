@@ -35,13 +35,13 @@
           <p class="dlp-sub">{{ i18n.t('لم يُفتح App Store تلقائياً؟ اضغط الزر أدناه.', 'The App Store did not open automatically? Tap the button below.') }}</p>
           <div class="dlp-store"><app-appstore-badge size="lg" [eager]="true" [newTab]="false" placement="download_page_fallback" [href]="storeUrl()" [extra]="trackParams()" /></div>
         } @else if (platform() === 'android') {
-          <h2>{{ i18n.t('CleanSpace متوفر على iPhone', 'CleanSpace is on iPhone') }}</h2>
-          <p class="dlp-sub">{{ i18n.t('التطبيق متوفر حالياً على iPhone فقط. انسخ الرابط وافتحه من آيفون.', 'The app is on iPhone only for now. Copy the link and open it on an iPhone.') }}</p>
+          <h2>{{ i18n.t('CleanSpace متوفر على iPhone و iPad', 'CleanSpace is on iPhone and iPad') }}</h2>
+          <p class="dlp-sub">{{ i18n.t('التطبيق متوفر حالياً على iPhone و iPad فقط. انسخ الرابط وافتحه من آيفون أو آيباد.', 'The app is on iPhone and iPad only for now. Copy the link and open it on an iPhone or iPad.') }}</p>
           <div class="dlp-link"><span class="ln" dir="ltr">cleaningspace.app/get</span>
             <button class="dlp-copy" type="button" [class.done]="copied()" (click)="copyLink()"><img src="img/ic/square.on.square.fill.svg" alt=""><span>{{ copied() ? i18n.t('تم النسخ', 'Copied') : i18n.t('نسخ الرابط', 'Copy link') }}</span></button></div>
           <div class="dlp-store"><app-appstore-badge placement="download_page_android" [href]="storeUrl()" [extra]="trackParams()" /></div>
         } @else {
-          <h2>{{ i18n.t('امسح الرمز بكاميرا آيفونك', 'Scan with your iPhone camera') }}</h2>
+          <h2>{{ i18n.t('امسح الرمز بكاميرا آيفونك أو آيبادك', 'Scan with your iPhone or iPad camera') }}</h2>
           <p class="dlp-sub">{{ i18n.t('سيفتح CleanSpace على App Store مباشرة.', 'It opens CleanSpace on the App Store.') }}</p>
           <div class="dlp-qr">
             <img class="dlp-qr-code" [src]="'qr/' + i18n.lang() + '.svg'" width="158" height="158" [alt]="i18n.t('رمز QR لتحميل CleanSpace', 'QR code to download CleanSpace')">
@@ -50,7 +50,7 @@
           <div class="dlp-or"><i></i>{{ i18n.t('أو', 'or') }}<i></i></div>
           <div class="dlp-store"><app-appstore-badge placement="download_page_desktop" [href]="storeUrl()" [extra]="trackParams()" /></div>
         }
-        <span class="dlp-os">{{ i18n.t('لـ iPhone • iOS 16 وأحدث', 'For iPhone • iOS 16 and later') }} • {{ i18n.t('مجاني', 'Free') }}</span>
+        <span class="dlp-os">{{ i18n.t('لـ iPhone و iPad‏ • iOS / iPadOS 16 وأحدث', 'For iPhone & iPad • iOS / iPadOS 16 and later') }} • {{ i18n.t('مجاني', 'Free') }}</span>
         <span class="dlp-help">{{ i18n.t('هل تواجه مشكلة في التحميل؟', 'Trouble downloading?') }} <a [routerLink]="i18n.to('/support')">{{ i18n.t('راسل الدعم', 'Contact support') }}</a></span>
       </div>
 

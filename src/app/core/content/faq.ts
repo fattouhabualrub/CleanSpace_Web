@@ -22,6 +22,12 @@ export const FAQ: readonly FaqItem[] = [
     enA: 'No. All scanning and deleting happen entirely on your device, and the app works even offline. We never upload or see your photos.',
   },
   {
+    arQ: 'هل يعمل CleanSpace على الآيباد؟',
+    enQ: 'Does CleanSpace work on iPad?',
+    arA: 'نعم، من الإصدار 2.1.0. كل الصفحات تستفيد من الشاشة الأكبر عموديًا وأفقيًا، وتعرض صفحات «السحب» و«ريلز» و«ضغط الفيديو» قائمة جانبية. يحتاج iPadOS 16 أو أحدث، ويعمل Pro على الآيفون والآيباد معًا بنفس حساب Apple.',
+    enA: 'Yes, from version 2.1.0. Every page uses the larger screen, upright or sideways, and Swipe Mode, Reels and Video Compression add a list at the side. It needs iPadOS 16 or later, and Pro works on both your iPhone and iPad with the same Apple Account.',
+  },
+  {
     arQ: 'ماذا أحصل عليه مجاناً؟',
     enQ: 'What do I get for free?',
     arA: 'الفحص الكامل وتحليل المكتبة واكتشاف المكرر والمتشابه مجاني، إضافة إلى تحرير أول ١٠٠ ميغابايت و١٠ عناصر في الخزنة السرية — بلا اشتراك. بعدها يفتح Pro التنظيف بلا حدود وضغط الفيديو ودمج جهات الاتصال.',
