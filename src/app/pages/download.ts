@@ -206,7 +206,7 @@ export class DownloadPageComponent implements OnInit, OnDestroy {
     // Which box this visitor got: the automatic hand-off, the button only (Meta's in-app browsers),
     // the Android notice or the desktop QR code — split by campaign and in-app browser.
     const flow = platform === 'android' ? 'android' : platform === 'desktop' ? 'desktop' : this.tapOnly() ? 'tap_only' : 'auto';
-    this.analytics.event('download_page_open', { platform, flow, source: this.source, ...this.trackParams() });
+    this.analytics.event('download_page_open', { platform, flow, entry_source: this.source, ...this.trackParams() });
 
     if (platform !== 'ios') return;
     // Messenger ignores the automatic hand-off: the button is shown straight away instead.
@@ -224,7 +224,7 @@ export class DownloadPageComponent implements OnInit, OnDestroy {
     window.setTimeout(() => {
       // Still on screen: the store didn't open by itself, so the visitor now sees the button.
       if (document.visibilityState === 'visible' && !this.leftForStore) {
-        this.analytics.event('download_fallback_shown', { source: this.source, ...this.trackParams() });
+        this.analytics.event('download_fallback_shown', { entry_source: this.source, ...this.trackParams() });
       }
       this.giveUp();
     }, 1800);
@@ -243,7 +243,7 @@ export class DownloadPageComponent implements OnInit, OnDestroy {
   private trackReturn(): void {
     if (this.returnTracked) return;
     this.returnTracked = true;
-    this.analytics.event('download_page_return', { source: this.source, ...this.trackParams() });
+    this.analytics.event('download_page_return', { entry_source: this.source, ...this.trackParams() });
   }
 
   ratingLabel(): string {
@@ -260,7 +260,7 @@ export class DownloadPageComponent implements OnInit, OnDestroy {
   async copyLink(): Promise<void> {
     let outcome = 'copied';
     try { await navigator.clipboard.writeText('https://cleaningspace.app/get'); } catch { outcome = 'failed'; /* the link is on screen anyway */ }
-    this.analytics.event('copy_link', { link_url: '/get', outcome, area: 'download_page', platform: this.platform(), source: this.source, ...this.trackParams() });
+    this.analytics.event('copy_link', { link_url: '/get', outcome, area: 'download_page', platform: this.platform(), entry_source: this.source, ...this.trackParams() });
     this.copied.set(true);
     window.setTimeout(() => this.copied.set(false), 1800);
   }

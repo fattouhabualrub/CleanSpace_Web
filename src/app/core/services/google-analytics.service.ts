@@ -149,6 +149,10 @@ export class GoogleAnalyticsService {
   /**
    * Sends a GA4 event, e.g. event('copy_link', { area: 'download_page' }). Adds `site_language`,
    * drops empty values and trims long ones. A no-op when analytics are off.
+   *
+   * Never name a parameter campaign, source, medium, term, content or language: GA4 reads
+   * those as traffic-source or browser fields, so they would rewrite "where visitors came
+   * from". Hence entry_source, document_type and site_language.
    */
   event(name: string, params: GtagParams = {}): void {
     if (!this.active) return;

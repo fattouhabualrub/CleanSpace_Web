@@ -53,7 +53,7 @@ export class LegalPageComponent {
           startWith({ status: 'loading' } as State),
           catchError(() => {
             // The text comes from the admin panel; a failed load means visitors see an error box.
-            this.analytics.event('content_load_error', { content: this.type, served_language: loc });
+            this.analytics.event('content_load_error', { document_type: this.type, served_language: loc });
             return of({ status: 'error' } as State);
           }),
         ),
