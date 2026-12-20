@@ -7,21 +7,21 @@ import { CONTACTS_COPY } from '../../core/seo/copy/guide-contacts';
  * Guide: find and merge duplicate contacts on iPhone. Apple: since iOS 16 the Contacts app shows a
  * duplicates notice under your own card and can merge them. App facts (Dev): duplicates are contacts
  * with the same first and last name or a shared phone number (last 10 digits; email isn't used);
- * "No name or no number" lists incomplete contacts, deleting them is free; "Merge N automatically"
- * merges only groups whose names all match and saves a "Before merge" backup first; merging one
- * group makes no automatic backup (use Backups › Back up now); scanning and backups are free,
- * merging needs Pro.
+ * "No name or no number" lists incomplete contacts; "Merge N automatically" merges only groups whose
+ * names all match and saves a "Before merge" backup first; merging one group makes no automatic backup
+ * (use Backups › Back up now). In app 2.1.0 scanning, backups and restoring are free, deleting is free
+ * for 10 contacts in all (then Pro), and merging, sharing a backup and fixing numbers need Pro.
  */
 const G: Guide = {
   slug: 'contacts',
   path: 'guides/merge-duplicate-contacts',
-  updated: '2026-12-07',
+  updated: '2026-12-20',
   crumb: { ar: 'جهات الاتصال المكررة', en: 'Duplicate contacts' },
   h1: { ar: 'كيف تدمج جهات الاتصال المكررة على الآيفون', en: 'How to merge duplicate contacts on iPhone' },
   read: { ar: '٥ دقائق قراءة', en: '5 min read' },
   answer: {
-    ar: 'افتح تطبيق جهات الاتصال: إن وجد الآيفون تكرارات يظهر تنبيه تحت بطاقتك في أعلى القائمة، اضغطه ثم ادمجها. لكنه لا يلتقط كل تكرار، مثل جهتين بالرقم نفسه واسمين مختلفين. CleanSpace يجمع الجهات المتشابهة بالاسم الكامل أو برقم الهاتف، ويحفظ نسخة احتياطية قبل الدمج التلقائي، ويعرض الجهات التي بلا اسم أو بلا رقم لتحذفها مجانًا. الدمج نفسه يحتاج اشتراك Pro.',
-    en: 'Open the Contacts app: if your iPhone finds duplicates, a notice shows under your card at the top of the list; tap it, then merge them. But it doesn’t catch every duplicate, such as two contacts with the same number and different names. CleanSpace groups similar contacts by full name or phone number, saves a backup before merging automatically, and lists contacts with no name or no number so you can delete them for free. Merging itself needs Pro.',
+    ar: 'افتح تطبيق جهات الاتصال: إن وجد الآيفون تكرارات يظهر تنبيه تحت بطاقتك في أعلى القائمة، اضغطه ثم ادمجها. لكنه لا يلتقط كل تكرار، مثل جهتين بالرقم نفسه واسمين مختلفين. CleanSpace يجمع الجهات المتشابهة بالاسم الكامل أو برقم الهاتف، ويحفظ نسخة احتياطية قبل الدمج التلقائي، ويعرض الجهات التي بلا اسم أو بلا رقم لتحذفها، وأول ١٠ منها مجانًا. الدمج نفسه يحتاج اشتراك Pro.',
+    en: 'Open the Contacts app: if your iPhone finds duplicates, a notice shows under your card at the top of the list; tap it, then merge them. But it doesn’t catch every duplicate, such as two contacts with the same number and different names. CleanSpace groups similar contacts by full name or phone number, saves a backup before merging automatically, and lists contacts with no name or no number so you can delete them, the first 10 for free. Merging itself needs Pro.',
   },
   sections: [
     {
@@ -52,7 +52,7 @@ const G: Guide = {
     {
       id: 's3', h: { ar: 'جهات بلا اسم أو بلا رقم', en: 'Contacts with no name or no number' },
       blocks: [
-        { t: 'p', x: { ar: 'جهات قديمة بلا اسم، أو باسم بلا رقم، تملأ القائمة وتربك البحث. في CleanSpace افتح «غير المكتملة» لتراها كلها في مكان واحد، وحدّد ما لا تحتاجه واحذفه. الحذف مجاني ولا يمكن التراجع عنه، فراجع القائمة أولًا.', en: 'Old contacts with no name, or a name with no number, clutter the list and confuse search. In CleanSpace open Incomplete to see them all in one place, then select what you don’t need and delete it. Deleting is free and can’t be undone, so check the list first.' } },
+        { t: 'p', x: { ar: 'جهات قديمة بلا اسم، أو باسم بلا رقم، تملأ القائمة وتربك البحث. في CleanSpace افتح «غير المكتملة» لتراها كلها في مكان واحد، وحدّد ما لا تحتاجه واحذفه. أول ١٠ جهات تحذفها مجانية، والحذف لا يمكن التراجع عنه، فراجع القائمة أولًا.', en: 'Old contacts with no name, or a name with no number, clutter the list and confuse search. In CleanSpace open Incomplete to see them all in one place, then select what you don’t need and delete it. Your first 10 deletions are free, and deleting can’t be undone, so check the list first.' } },
       ],
     },
     {
@@ -75,7 +75,7 @@ const G: Guide = {
     { arQ: 'لماذا لا يظهر تنبيه التكرارات في جهات الاتصال؟', enQ: 'Why don’t I see the duplicates notice in Contacts?', arA: 'لأن الجوال لم يجد تكرارات يعرفها. لكنه قد لا يلتقط جهتين برقم واحد واسمين مختلفين.', enA: 'Because the phone found no duplicates it recognises. But it may miss two contacts with one number and different names.' },
     { arQ: 'هل الدمج يحذف أرقامًا أو بريدًا؟', enQ: 'Does merging delete numbers or emails?', arA: 'لا. في CleanSpace كل مجموعة تصبح جهة واحدة تحتفظ بكل رقم وبريد.', enA: 'No. In CleanSpace each group becomes one contact that keeps every number and email.' },
     { arQ: 'هل أستطيع التراجع عن الدمج؟', enQ: 'Can I undo a merge?', arA: 'نعم إن كانت لديك نسخة: الدمج التلقائي يحفظ نسخة «قبل الدمج» أولًا، ويمكنك الاستعادة من «النسخ الاحتياطي». ودمج مجموعة واحدة لا يحفظ نسخة تلقائيًا، فاضغط «انسخ الآن» قبله.', enA: 'Yes, if you have a backup: automatic merge saves a Before merge backup first, and you can restore it from Backups. Merging a single group doesn’t save one automatically, so tap Back up now first.' },
-    { arQ: 'هل دمج جهات الاتصال مجاني في CleanSpace؟', enQ: 'Is merging contacts free in CleanSpace?', arA: 'الفحص والنسخ الاحتياطي وحذف الجهات غير المكتملة مجانية. الدمج يحتاج اشتراك Pro.', enA: 'Scanning, backups and deleting incomplete contacts are free. Merging needs Pro.' },
+    { arQ: 'هل دمج جهات الاتصال مجاني في CleanSpace؟', enQ: 'Is merging contacts free in CleanSpace?', arA: 'الفحص والنسخ الاحتياطي والاستعادة مجانية، وكذلك حذف أول ١٠ جهات اتصال. الدمج يحتاج اشتراك Pro.', enA: 'Scanning, backups and restoring are free, and so is deleting your first 10 contacts. Merging needs Pro.' },
     { arQ: 'هل تُرفع جهات اتصالي إلى أي خادم؟', enQ: 'Are my contacts uploaded to any server?', arA: 'لا. الفحص والدمج والنسخ الاحتياطي تتم كلها على جوالك.', enA: 'No. Scanning, merging and backups all happen on your phone.' },
   ],
   related: [

@@ -116,7 +116,8 @@ export class HomeComponent {
   readonly proFeatures = [
     { ar: 'إزالة غير محدودة للمكرر والمتشابه', en: 'Unlimited duplicate & similar removal' },
     { ar: 'ضغط الفيديو وتحويل الصور الحية', en: 'Video compression & Live→Still' },
-    { ar: 'الخزنة الخاصة بلا حدود', en: 'Unlimited private vault' },
+    { ar: 'الخزنة السرية', en: 'Secret Vault' },
+    { ar: 'منظّف السماعة', en: 'Speaker Cleaner' },
     { ar: 'بدون إعلانات', en: 'No ads' },
     { ar: 'دعم بأولوية', en: 'Priority support' },
   ];
@@ -125,9 +126,10 @@ export class HomeComponent {
     { ar: 'فحص التخزين وتحليل المكتبة', en: 'Storage scan & library analysis', free: true },
     { ar: 'اكتشاف المكرر والمتشابه', en: 'Find duplicates & look-alikes', free: true },
     { ar: 'حذف المكرر والمتشابه', en: 'Delete duplicates & look-alikes', free: true, noteAr: 'أول ١٠٠ م.ب', noteEn: 'First 100 MB' },
-    { ar: 'الخزنة السرية المشفّرة', en: 'Encrypted Secret Vault', free: true, noteAr: '١٠ عناصر', noteEn: '10 items' },
     { ar: 'ضغط الفيديو وتحويل الصور الحية', en: 'Video compression & Live→Still', free: false },
     { ar: 'دمج جهات الاتصال المكررة', en: 'Merge duplicate contacts', free: false },
+    { ar: 'الخزنة السرية المشفّرة', en: 'Encrypted Secret Vault', free: false },
+    { ar: 'منظّف السماعة', en: 'Speaker Cleaner', free: false },
     { ar: 'تنظيف بلا حدود', en: 'Unlimited cleaning', free: false },
     { ar: 'بدون إعلانات', en: 'No ads', free: false },
     { ar: 'دعم بأولوية', en: 'Priority support', free: false },

@@ -5,9 +5,11 @@ import { PRICING_COPY } from '../../core/seo/copy/page-pricing';
 
 /**
  * Pricing page: what's free, what Pro adds, the plans, and how to cancel or restore. Answers the
- * "price" questions in docs/studies/aeo/questions.json. Facts from the app (Dev): the free tier is the
- * full scan plus 100 MB of deleting; Pro-only = unlimited deleting, video compression, Live Photo
- * conversion, contact merging, more than 10 vault items; Speaker Cleaner and Internet Speed are free;
+ * "price" questions in docs/studies/aeo/questions.json. Facts from the app (2.1.0): the free tier is the
+ * full scan plus 100 MB of deleting, deleting 10 contacts in all, and contact scans, backups and
+ * restores; Pro-only = unlimited deleting, video compression, Live Photo conversion, contact merging,
+ * adding to the vault (opening, viewing, saving back and deleting inside stay free) and the Speaker
+ * Cleaner; Internet Speed is free;
  * cancel in Settings › Apple Account › Subscriptions; Restore Purchases in the app's Settings. Plan
  * wording and prices match the home page's pricing section (US prices, shown in the visitor's currency
  * inside the app).
@@ -16,13 +18,13 @@ const G: Guide = {
   slug: 'pricing',
   path: 'pricing',
   parent: 'none',
-  updated: '2026-12-07',
+  updated: '2026-12-20',
   crumb: { ar: 'الأسعار', en: 'Pricing' },
   h1: { ar: 'أسعار CleanSpace: ما المجاني وما يحتاج اشتراك Pro', en: 'CleanSpace pricing: what’s free and what needs Pro' },
   read: { ar: '٤ دقائق قراءة', en: '4 min read' },
   answer: {
-    ar: 'تحميل CleanSpace مجاني، والفحص الكامل ونتائجه مجانية دائمًا، ومعها أول ١٠٠ ميغابايت من الحذف بلا أي اشتراك. اشتراك Pro يفتح الحذف بلا حدود، وضغط الفيديو، وتحويل الصور الحية إلى صور عادية، ودمج جهات الاتصال المكررة، والخزنة بلا حد. الخطط: أسبوعية تبدأ بـ٧ أيام مجانًا، وسنوية، و«مدى الحياة» بدفعة واحدة بلا تجديد. يُدفع المبلغ عبر حساب Apple، ويمكنك الإلغاء في أي وقت من الإعدادات ‹ حساب Apple ‹ الاشتراكات.',
-    en: 'CleanSpace is free to download, the full scan and its results are always free, and so is your first 100 MB of deleting, with no subscription. Pro unlocks unlimited deleting, video compression, turning Live Photos into regular photos, merging duplicate contacts and an unlimited vault. The plans: weekly, starting with 7 days free; yearly; and Lifetime, a one-time payment with no renewal. You pay through your Apple Account and can cancel anytime in Settings › Apple Account › Subscriptions.',
+    ar: 'تحميل CleanSpace مجاني، والفحص الكامل ونتائجه مجانية دائمًا، ومعها أول ١٠٠ ميغابايت من الحذف بلا أي اشتراك. اشتراك Pro يفتح الحذف بلا حدود، وضغط الفيديو، وتحويل الصور الحية إلى صور عادية، ودمج جهات الاتصال المكررة، وإضافة الصور إلى الخزنة، ومنظّف السماعة. الخطط: أسبوعية تبدأ بـ٧ أيام مجانًا، وسنوية، و«مدى الحياة» بدفعة واحدة بلا تجديد. يُدفع المبلغ عبر حساب Apple، ويمكنك الإلغاء في أي وقت من الإعدادات ‹ حساب Apple ‹ الاشتراكات.',
+    en: 'CleanSpace is free to download, the full scan and its results are always free, and so is your first 100 MB of deleting, with no subscription. Pro unlocks unlimited deleting, video compression, turning Live Photos into regular photos, merging duplicate contacts, adding photos to the vault and the Speaker Cleaner. The plans: weekly, starting with 7 days free; yearly; and Lifetime, a one-time payment with no renewal. You pay through your Apple Account and can cancel anytime in Settings › Apple Account › Subscriptions.',
   },
   sections: [
     {
@@ -31,8 +33,8 @@ const G: Guide = {
         { t: 'cards', cards: [
           { icon: 'magnifyingglass', color: 'var(--c-blue)', h: { ar: 'الفحص الكامل', en: 'The full scan' }, p: { ar: 'المكرر والمتشابه والفيديوهات الكبيرة والسكرينشوت والضبابية، مع حجم كل فئة. دائمًا مجاني.', en: 'Duplicates, look-alikes, large videos, screenshots and blurry photos, with each category’s size. Always free.' } },
           { icon: 'trash.fill', color: 'var(--c-red)', h: { ar: 'أول ١٠٠ ميغابايت', en: 'Your first 100 MB' }, p: { ar: 'تحذف بها ما تريد من الصور والفيديو والملفات بلا اشتراك. «الوضع جانبًا للمراجعة» لا يُحسب منها.', en: 'Delete whatever photos, videos and files you like, no subscription. Setting items aside for review doesn’t count.' } },
-          { icon: 'speaker.wave.3.fill', color: 'var(--c-teal)', h: { ar: 'أدوات الجهاز', en: 'Device tools' }, p: { ar: 'منظّف السماعة وقياس سرعة الإنترنت مجانيان بالكامل.', en: 'Speaker Cleaner and Internet Speed are completely free.' } },
-          { icon: 'lock.fill', color: 'var(--c-purple)', h: { ar: 'الخزنة', en: 'The vault' }, p: { ar: 'تخفي فيها حتى ١٠ صور أو فيديوهات مجانًا، بقفل ورمز خاص.', en: 'Hide up to 10 photos or videos for free, behind its own passcode.' } },
+          { icon: 'person.2.fill', color: 'var(--c-green)', h: { ar: 'جهات الاتصال', en: 'Contacts' }, p: { ar: 'الفحص والنسخ الاحتياطي والاستعادة مجانية، وكذلك حذف أول ١٠ جهات اتصال. الدمج يحتاج اشتراك Pro.', en: 'Scanning, backups and restoring are free, and so is deleting your first 10 contacts. Merging needs Pro.' } },
+          { icon: 'speedometer', color: 'var(--c-teal)', h: { ar: 'سرعة الإنترنت', en: 'Internet Speed' }, p: { ar: 'اختبار السرعة مجاني بالكامل، بلا اشتراك وبلا إعلانات.', en: 'The speed test is completely free, with no subscription and no ads.' } },
         ] },
       ],
     },
@@ -46,8 +48,10 @@ const G: Guide = {
             { cells: [{ ar: 'ضغط الفيديو', en: 'Video compression' }, '—', '✓'] },
             { cells: [{ ar: 'تحويل الصور الحية', en: 'Live Photo conversion' }, '—', '✓'] },
             { cells: [{ ar: 'دمج جهات الاتصال المكررة', en: 'Merging duplicate contacts' }, { ar: 'الفحص والنسخ الاحتياطي', en: 'Scan and backups' }, '✓'] },
-            { cells: [{ ar: 'الخزنة', en: 'Vault' }, { ar: 'حتى ١٠ عناصر', en: 'Up to 10 items' }, { ar: 'بلا حد', en: 'Unlimited' }] },
-            { cells: [{ ar: 'منظّف السماعة وسرعة الإنترنت', en: 'Speaker Cleaner and Internet Speed' }, '✓', '✓'] },
+            { cells: [{ ar: 'حذف جهات الاتصال', en: 'Deleting contacts' }, { ar: 'أول ١٠', en: 'First 10' }, { ar: 'بلا حدود', en: 'Unlimited' }] },
+            { cells: [{ ar: 'الخزنة', en: 'Vault' }, '—', '✓'] },
+            { cells: [{ ar: 'منظّف السماعة', en: 'Speaker Cleaner' }, '—', '✓'] },
+            { cells: [{ ar: 'سرعة الإنترنت', en: 'Internet Speed' }, '✓', '✓'] },
           ] },
       ],
     },
@@ -86,7 +90,7 @@ const G: Guide = {
   ],
   faq: [
     { arQ: 'هل CleanSpace مجاني؟', enQ: 'Is CleanSpace free?', arA: 'التحميل والفحص الكامل مجانيان، ومعهما أول ١٠٠ ميغابايت من الحذف. الحذف بلا حدود وبعض الميزات تحتاج اشتراك Pro.', enA: 'Downloading and the full scan are free, along with your first 100 MB of deleting. Unlimited deleting and some features need Pro.' },
-    { arQ: 'ما الميزات المدفوعة في CleanSpace؟', enQ: 'Which CleanSpace features are paid?', arA: 'الحذف بعد أول ١٠٠ ميغابايت، وضغط الفيديو، وتحويل الصور الحية، ودمج جهات الاتصال، والخزنة بعد ١٠ عناصر.', enA: 'Deleting beyond your first 100 MB, video compression, Live Photo conversion, merging contacts, and the vault beyond 10 items.' },
+    { arQ: 'ما الميزات المدفوعة في CleanSpace؟', enQ: 'Which CleanSpace features are paid?', arA: 'الحذف بعد أول ١٠٠ ميغابايت، وضغط الفيديو، وتحويل الصور الحية، ودمج جهات الاتصال، وحذف أكثر من ١٠ جهات اتصال، وإضافة الصور إلى الخزنة، ومنظّف السماعة.', enA: 'Deleting beyond your first 100 MB, video compression, Live Photo conversion, merging contacts, deleting more than 10 contacts, adding photos to the vault, and the Speaker Cleaner.' },
     { arQ: 'هل تتحول التجربة المجانية إلى اشتراك مدفوع؟', enQ: 'Does the free trial turn into a paid subscription?', arA: 'نعم، تتحول إلى اشتراك أسبوعي ما لم تلغِ قبل ٢٤ ساعة على الأقل من نهايتها. ويذكّرك التطبيق قبل انتهائها بيوم.', enA: 'Yes, it becomes a weekly subscription unless you cancel at least 24 hours before it ends. The app reminds you a day before it ends.' },
     { arQ: 'كيف ألغي اشتراك CleanSpace؟', enQ: 'How do I cancel my CleanSpace subscription?', arA: 'من الإعدادات ‹ حساب Apple ‹ الاشتراكات، اختر CleanSpace وألغِ. يبقى Pro حتى نهاية الفترة المدفوعة.', enA: 'In Settings › Apple Account › Subscriptions, choose CleanSpace and cancel. Pro stays until the end of the paid period.' },
     { arQ: 'هل خطة «مدى الحياة» دفعة واحدة؟', enQ: 'Is the Lifetime plan a one-time payment?', arA: 'نعم، تدفع مرة واحدة ولا تتجدد، وتبقى لك ميزات Pro على حساب Apple نفسه.', enA: 'Yes, you pay once and it never renews, and Pro stays yours on the same Apple Account.' },
