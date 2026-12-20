@@ -54,7 +54,7 @@
       <p class="muted">{{ i18n.t('هذه لقطات متشابهة لنفس اللحظة. الأولى عليها شارة «الأفضل»؛ اضغط أي صورة لتحددها أو تلغيها.', 'These are similar shots of one moment. The first has the “Best” badge; tap any photo to select or unselect it.') }}</p>
       <div class="gd-pick">
         @for (p of picks; track $index; let i = $index) {
-          <button type="button" class="gd-pk" [attr.aria-pressed]="picked()[i]" (click)="togglePick(i)" [attr.aria-label]="(p.best ? i18n.t('الأفضل', 'Best') + ' · ' : '') + p.mb + ' MB'">
+          <button type="button" class="gd-pk" [attr.aria-pressed]="picked()[i]" data-ga="duplicate_pick" [attr.data-ga-value]="(i + 1) + (p.best ? ' best' : '')" (click)="togglePick(i)" [attr.aria-label]="(p.best ? i18n.t('الأفضل', 'Best') + ' · ' : '') + p.mb + ' MB'">
             <img src="tiles/kid-sea.webp" alt="" [attr.style]="p.style">
             @if (p.best) {<span class="gd-pk-best">{{ i18n.t('الأفضل', 'Best') }}</span>}
             <span class="gd-pk-ck"></span><em dir="ltr">{{ p.mb }} MB</em>

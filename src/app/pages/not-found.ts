@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../services/i18n';
+import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 
 /**
  * "Page not found". Rendered for any URL no route matches, in the URL's language.
@@ -16,4 +17,9 @@ import { I18n } from '../services/i18n';
 })
 export class NotFoundComponent {
   readonly i18n = inject(I18n);
+
+  constructor() {
+    // Which broken address was opened, and from where — to find and fix bad links.
+    inject(GoogleAnalyticsService).notFound();
+  }
 }

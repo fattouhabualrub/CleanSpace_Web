@@ -74,7 +74,10 @@ export class HeaderComponent {
   readonly menuTop = signal(0);
 
   toggle(bar: HTMLElement): void {
-    if (!this.open()) this.menuTop.set(bar.getBoundingClientRect().bottom);
+    if (!this.open()) {
+      this.menuTop.set(bar.getBoundingClientRect().bottom);
+      this.analytics.interaction('menu_open', undefined, 'header');
+    }
     this.open.update((v) => !v);
   }
 

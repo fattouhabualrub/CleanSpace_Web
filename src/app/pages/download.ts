@@ -146,7 +146,16 @@ export class DownloadPageComponent implements OnInit, OnDestroy {
   private firstRun = true;
   /** True until the first loop ends: the ring is driven by a CSS animation from first paint. */
   readonly boot = signal(true);
-  private readonly onPageShow = (e: PageTransitionEvent) => { if (e.persisted) this.giveUp(); };
+  private readonly onPageShow = (e: PageTransitionEvent) => { if (e.persisted) { this.giveUp(); this.trackReturn(); } };
+  /** Where the visit came from, for analytics: an ad/campaign link, a QR scan, or anything else. */
+  private source: 'campaign' | 'qr' | 'direct' = 'direct';
+  /** The page went to the background after the hand-off (the App Store opened). */
+  private leftForStore = false;
+  private returnTracked = false;
+  private readonly onVisibility = () => {
+    if (document.visibilityState === 'hidden') this.leftForStore = true;
+    else if (this.leftForStore) this.trackReturn();
+  };
 
   constructor() {
     const destroy = inject(DestroyRef);
@@ -193,6 +202,11 @@ export class DownloadPageComponent implements OnInit, OnDestroy {
     const own = params.get('ref') === 'qr' ? 'web_qr' : 'web_download';
     this.storeUrl.set(storeUrlFor(this.campaign() ?? `${own}_${this.i18n.lang()}`));
     this.inApp.set(detectInAppBrowser());
+    this.source = this.campaign() ? 'campaign' : params.get('ref') === 'qr' ? 'qr' : 'direct';
+    // Which box this visitor got: the automatic hand-off, the button only (Meta's in-app browsers),
+    // the Android notice or the desktop QR code — split by campaign and in-app browser.
+    const flow = platform === 'android' ? 'android' : platform === 'desktop' ? 'desktop' : this.tapOnly() ? 'tap_only' : 'auto';
+    this.analytics.event('download_page_open', { platform, flow, source: this.source, ...this.trackParams() });
 
     if (platform !== 'ios') return;
     // Messenger ignores the automatic hand-off: the button is shown straight away instead.
@@ -203,18 +217,34 @@ export class DownloadPageComponent implements OnInit, OnDestroy {
     const viaQr = params.get('ref') === 'qr';
     this.analytics.downloadClick(viaQr ? 'download_page_qr' : 'download_page_auto', 'auto', this.trackParams());
     window.location.href = target;
+    document.addEventListener('visibilitychange', this.onVisibility);
     if (this.tapOnly()) return;
     // Still here after this? The hand-off didn't take — show the button. Coming back from the
     // store restores this page from bfcache; don't fire the redirect again.
-    window.setTimeout(() => this.giveUp(), 1800);
+    window.setTimeout(() => {
+      // Still on screen: the store didn't open by itself, so the visitor now sees the button.
+      if (document.visibilityState === 'visible' && !this.leftForStore) {
+        this.analytics.event('download_fallback_shown', { source: this.source, ...this.trackParams() });
+      }
+      this.giveUp();
+    }, 1800);
     window.addEventListener('pageshow', this.onPageShow);
   }
 
   ngOnDestroy(): void {
-    if (typeof window !== 'undefined') window.removeEventListener('pageshow', this.onPageShow);
+    if (typeof window === 'undefined') return;
+    window.removeEventListener('pageshow', this.onPageShow);
+    document.removeEventListener('visibilitychange', this.onVisibility);
   }
 
   private giveUp(): void { this.attempting.set(false); }
+
+  /** The visitor came back to this page from the App Store (whether or not they installed). */
+  private trackReturn(): void {
+    if (this.returnTracked) return;
+    this.returnTracked = true;
+    this.analytics.event('download_page_return', { source: this.source, ...this.trackParams() });
+  }
 
   ratingLabel(): string {
     return this.i18n
@@ -228,7 +258,9 @@ export class DownloadPageComponent implements OnInit, OnDestroy {
   }
 
   async copyLink(): Promise<void> {
-    try { await navigator.clipboard.writeText('https://cleaningspace.app/get'); } catch { /* the link is on screen anyway */ }
+    let outcome = 'copied';
+    try { await navigator.clipboard.writeText('https://cleaningspace.app/get'); } catch { outcome = 'failed'; /* the link is on screen anyway */ }
+    this.analytics.event('copy_link', { link_url: '/get', outcome, area: 'download_page', platform: this.platform(), source: this.source, ...this.trackParams() });
     this.copied.set(true);
     window.setTimeout(() => this.copied.set(false), 1800);
   }

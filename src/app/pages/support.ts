@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation, afterNextRender, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../services/i18n';
+import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 
 interface Answer {
   icon: string;
@@ -32,6 +33,8 @@ interface Topic { icon: string; ar: string; en: string }
 })
 export class SupportPageComponent {
   readonly i18n = inject(I18n);
+  private readonly analytics = inject(GoogleAnalyticsService);
+  private searchTimer: ReturnType<typeof setTimeout> | undefined;
 
   readonly answers: Answer[] = [
     {
@@ -110,6 +113,11 @@ export class SupportPageComponent {
 
   onSearch(v: string, details: HTMLCollectionOf<Element>): void {
     this.query.set(v);
+    // Reported once the visitor stops typing, with how many answers matched (0 = a question we don't answer yet).
+    clearTimeout(this.searchTimer);
+    this.searchTimer = setTimeout(() => {
+      if (v.trim()) this.analytics.search(v, this.shown().filter(Boolean).length, 'support');
+    }, 1200);
     // Open the first match, so a one-word search lands straight on the answer.
     if (!v.trim()) return;
     const first = this.shown().indexOf(true);
@@ -123,8 +131,14 @@ export class SupportPageComponent {
     const okMsg = message.trim().length > 0;
     this.badMail.set(!okMail);
     this.badMsg.set(!okMsg);
-    if (!okMail || !okMsg) return;
     const t = this.topics[this.topic()];
+    // No address or text is sent to analytics — only the topic and whether the draft opened.
+    this.analytics.event('support_form_submit', {
+      topic: t.en,
+      include_device: this.withDevice() && !!this.device() ? 'yes' : 'no',
+      outcome: okMail && okMsg ? 'mail_opened' : !okMail && !okMsg ? 'missing_email_and_message' : !okMail ? 'invalid_email' : 'empty_message',
+    });
+    if (!okMail || !okMsg) return;
     const subject = encodeURIComponent('CleanSpace — ' + this.i18n.t(t.ar, t.en));
     const body = encodeURIComponent(message.trim() + '\n\n— ' + email.trim() + (this.withDevice() && this.device() ? '\n' + this.device() : ''));
     if (typeof window !== 'undefined') window.location.href = `mailto:support@cleaningspace.app?subject=${subject}&body=${body}`;

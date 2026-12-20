@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { I18n } from '../services/i18n';
+import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 
 type Photo = { src: string; mb: number; date: string };
 const PHOTOS: Photo[] = [
@@ -73,6 +74,7 @@ const PHOTOS: Photo[] = [
 })
 export class CsSwipeComponent {
   readonly i18n = inject(I18n);
+  private readonly analytics = inject(GoogleAnalyticsService);
 
   readonly queue = signal<Photo[]>([...PHOTOS]);
   readonly trash = signal<Photo[]>([]);
@@ -139,13 +141,15 @@ export class CsSwipeComponent {
     if (!this.dragging()) return;
     this.dragging.set(false);
     const dx = this.dx();
-    if (Math.abs(dx) > 90) this.decide(dx < 0 ? -1 : 1);
+    if (Math.abs(dx) > 90) this.decide(dx < 0 ? -1 : 1, 'swipe');
     else this.dx.set(0);
   }
 
-  decide(dir: number): void {
+  /** Keep (1) or delete (-1) the top photo; `via` says whether it was swiped or a button was pressed. */
+  decide(dir: number, via: 'button' | 'swipe' = 'button'): void {
     const top = this.queue()[0];
     if (!top || this.flying()) return;
+    this.analytics.interaction(dir < 0 ? 'swipe_delete' : 'swipe_keep', via, 'swipe');
     this.dx.set(dir * 420);
     this.flying.set(true);
     setTimeout(() => {
@@ -168,6 +172,7 @@ export class CsSwipeComponent {
     const last = this.history().at(-1);
     if (!last) return;
     const [p, dir] = last;
+    this.analytics.interaction('swipe_undo', undefined, 'swipe');
     this.history.update((h) => h.slice(0, -1));
     if (dir < 0) this.trash.update((t) => { const i = t.lastIndexOf(p); return i < 0 ? t : [...t.slice(0, i), ...t.slice(i + 1)]; });
     this.queue.update((q) => [p, ...q]);
@@ -175,6 +180,7 @@ export class CsSwipeComponent {
   }
 
   empty(): void {
+    this.analytics.interaction('swipe_empty_trash', this.trash().length, 'swipe');
     this.freed.update((f) => f + this.inBin());
     this.trash.set([]);
     this.history.update((h) => h.filter(([, d]) => d > 0));
@@ -184,6 +190,7 @@ export class CsSwipeComponent {
   }
 
   reset(): void {
+    this.analytics.interaction('swipe_restart', undefined, 'swipe');
     this.queue.set([...PHOTOS]);
     this.trash.set([]);
     this.history.set([]);

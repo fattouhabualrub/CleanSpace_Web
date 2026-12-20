@@ -8,6 +8,7 @@ import { switchMap, map, startWith, catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { I18n } from '../services/i18n';
 import { LegalService, LegalDoc } from '../services/legal';
+import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 
 type State = { status: 'loading' } | { status: 'ok'; doc: LegalDoc } | { status: 'error' };
 
@@ -41,6 +42,7 @@ export class LegalPageComponent {
   readonly i18n = inject(I18n);
   private readonly legal = inject(LegalService);
   private readonly dom = inject(DOCUMENT);
+  private readonly analytics = inject(GoogleAnalyticsService);
   readonly type = (inject(ActivatedRoute).snapshot.data['type'] ?? 'terms') as 'terms' | 'privacy';
 
   private readonly state = toSignal(
@@ -49,7 +51,11 @@ export class LegalPageComponent {
         this.legal.get(this.type, loc).pipe(
           map((doc) => ({ status: 'ok', doc }) as State),
           startWith({ status: 'loading' } as State),
-          catchError(() => of({ status: 'error' } as State)),
+          catchError(() => {
+            // The text comes from the admin panel; a failed load means visitors see an error box.
+            this.analytics.event('content_load_error', { content: this.type, served_language: loc });
+            return of({ status: 'error' } as State);
+          }),
         ),
       ),
     ),
