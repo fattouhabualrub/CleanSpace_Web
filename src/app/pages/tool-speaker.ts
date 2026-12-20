@@ -67,7 +67,9 @@ export class ToolSpeakerComponent {
     this.failed.set(false);
     this.playing.set(true);
     audio.addEventListener('ended', () => this.playing.set(false), { once: true });
-    audio.play().catch(() => {
+    audio.play().then(() => this.analytics.event('speaker_preview', { mode, outcome: 'played' })).catch(() => {
+      // Usually the browser refusing sound (silent mode, a blocked autoplay policy).
+      this.analytics.event('speaker_preview', { mode, outcome: 'failed' });
       this.playing.set(false);
       this.failed.set(true);
       setTimeout(() => this.failed.set(false), 2500);

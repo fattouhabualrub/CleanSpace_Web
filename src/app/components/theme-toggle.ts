@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { I18n } from '../services/i18n';
 import { Theme } from '../core/theme';
+import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 
 /**
  * Light/dark switch for the navbar.
@@ -13,7 +14,7 @@ import { Theme } from '../core/theme';
   selector: 'app-theme-toggle',
   standalone: true,
   template: `
-    <button type="button" class="theme-toggle" (click)="theme.toggle()"
+    <button type="button" class="theme-toggle" (click)="toggle()"
             [attr.aria-label]="label()" [attr.title]="label()">
       @if (theme.scheme() === 'dark') {
         <!-- sun: tapping returns to light -->
@@ -33,6 +34,12 @@ import { Theme } from '../core/theme';
 export class ThemeToggleComponent {
   readonly i18n = inject(I18n);
   readonly theme = inject(Theme);
+  private readonly analytics = inject(GoogleAnalyticsService);
+
+  toggle(): void {
+    this.theme.toggle();
+    this.analytics.event('theme_change', { to_theme: this.theme.scheme(), area: 'header' });
+  }
 
   label(): string {
     return this.theme.scheme() === 'dark'

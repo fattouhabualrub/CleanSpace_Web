@@ -11,7 +11,7 @@
              [attr.aria-label]="i18n.t('ابحث عن مشكلتك…', 'Search your problem…')" (input)="onSearch($any($event.target).value, list.children)"></div>
   </div>
 
-  <div class="spp-qas" #list>
+  <div class="spp-qas" data-ga-area="support_answers" #list>
     @for (a of answers; track $index; let i = $index) {
       <details class="spp-qa" [hidden]="!shown()[i]">
         <summary><span class="tile-ico" [style.--c]="a.color"><img [src]="'img/ic/' + a.icon + '.svg'" alt=""></span>
@@ -29,7 +29,7 @@
   </div>
   @if (none()) {<p class="spp-none">{{ i18n.t('لا توجد إجابة مطابقة — راسلنا من النموذج بالأسفل.', 'No matching answer — write to us with the form below.') }}</p>}
 
-  <div class="spp-contact" id="contact">
+  <div class="spp-contact" id="contact" data-ga-area="support_contact">
     <div>
       <h2>{{ i18n.t('راسلنا', 'Write to us') }}</h2>
       <p class="cs-lede">{{ i18n.t('نقرأ كل رسالة بأنفسنا، بالعربية أو بالإنجليزية.', 'We read every message ourselves, in Arabic or English.') }}</p>
@@ -44,13 +44,13 @@
         <div class="spp-done" role="status"><span class="dck"><img src="img/ic/checkmark.svg" alt=""></span>
           <h3>{{ i18n.t('رسالتك جاهزة في البريد', 'Your message is ready in Mail') }}</h3>
           <p>{{ i18n.t('فتحنا تطبيق البريد والرسالة مكتوبة — اضغط «إرسال» فقط. لم يُفتح؟ راسلنا على support@cleaningspace.app', 'We opened your mail app with the message written — just press Send. Didn’t open? Email support@cleaningspace.app') }}</p>
-          <button class="cs-btn btn-ghost sm" type="button" (click)="sent.set(false); msgEl.value = ''">{{ i18n.t('رسالة جديدة', 'New message') }}</button></div>
+          <button class="cs-btn btn-ghost sm" type="button" data-ga="support_new_message" (click)="sent.set(false); msgEl.value = ''">{{ i18n.t('رسالة جديدة', 'New message') }}</button></div>
       }
       <div [hidden]="sent()" class="spp-fields">
         <div><span class="lbl">{{ i18n.t('عن ماذا تريد أن تكتب؟', 'What is it about?') }}</span>
           <div class="spp-topics">
             @for (t of topics; track $index; let i = $index) {
-              <button type="button" class="spp-topic" [attr.aria-pressed]="topic() === i" (click)="topic.set(i)"><img [src]="'img/ic/' + t.icon + '.svg'" alt="">{{ i18n.t(t.ar, t.en) }}</button>
+              <button type="button" class="spp-topic" [attr.aria-pressed]="topic() === i" data-ga="support_topic" [attr.data-ga-value]="t.en" (click)="topic.set(i)"><img [src]="'img/ic/' + t.icon + '.svg'" alt="">{{ i18n.t(t.ar, t.en) }}</button>
             }
           </div></div>
         <div [class.bad]="badMail()"><label for="spp-mail" class="lbl">{{ i18n.t('بريدك الإلكتروني', 'Your email') }}</label>
@@ -60,7 +60,7 @@
           <textarea #msgEl id="spp-msg" [attr.placeholder]="i18n.t('اشرح ما حدث، وماذا كنت تتوقع أن يحدث.', 'Tell us what happened, and what you expected to happen.')"></textarea>
           <span class="err">{{ i18n.t('اكتب رسالتك أولاً.', 'Write your message first.') }}</span></div>
         @if (device()) {
-          <label class="spp-dev"><input type="checkbox" [checked]="withDevice()" (change)="withDevice.set($any($event.target).checked)">
+          <label class="spp-dev"><input type="checkbox" [checked]="withDevice()" data-ga="support_device_details" [attr.data-ga-value]="withDevice() ? 'off' : 'on'" (change)="withDevice.set($any($event.target).checked)">
             <span>{{ i18n.t('أرفق معلومات جهازي لنفهم المشكلة أسرع:', 'Add my device details so we understand faster:') }} <code dir="ltr">{{ device() }}</code></span></label>
         }
         <button class="cs-btn btn-blue spp-send" type="submit"><img src="img/ic/envelope.fill.svg" alt="">{{ i18n.t('افتح مسودة بريد', 'Open Mail draft') }}</button>

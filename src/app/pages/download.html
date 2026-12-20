@@ -1,7 +1,7 @@
 <!-- /download — the approved redesign: one screen with the download box, a phone that plays the
      download → scan → duplicates → free-space story, and an iPhone Storage card that follows it. -->
 <div class="page cs-surface cs-page">
-<section class="dlp" [class.won]="ph() >= Ph.Done">
+<section class="dlp" data-ga-area="download_page" [class.won]="ph() >= Ph.Done">
   <div class="wrap">
     <div class="dlp-head">
       <div class="dlp-hrow">
@@ -155,7 +155,7 @@
           }
         </div>
         <div class="dlp-sc-foot"><span>{{ i18n.t('مثال توضيحي · تتقلّص الصور والفيديوهات فقط', 'An example · only photos and videos shrink') }}</span>
-          <button class="dlp-replay" type="button" (click)="replay()"><img src="img/ic/arrow.uturn.backward.svg" alt="">{{ i18n.t('أعد التشغيل', 'Replay') }}</button></div>
+          <button class="dlp-replay" type="button" data-ga="story_replay" (click)="replay()"><img src="img/ic/arrow.uturn.backward.svg" alt="">{{ i18n.t('أعد التشغيل', 'Replay') }}</button></div>
       </div>
     </div>
   </div>

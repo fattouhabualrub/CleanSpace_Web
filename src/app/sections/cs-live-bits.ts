@@ -121,7 +121,7 @@ export class CsGaugeComponent implements OnDestroy {
   template: `
     <div class="demo" csLive>
       <div class="row"><span class="ri" style="--c:var(--c-orange)"><img src="img/ic/airplane.svg" alt=""></span><span>{{ i18n.t('وضع الطيران', 'Airplane mode') }}</span>
-        <button class="switch" type="button" role="switch" [attr.aria-checked]="plane()" [attr.aria-label]="i18n.t('وضع الطيران', 'Airplane mode')" (click)="plane.set(!plane())"></button></div>
+        <button class="switch" type="button" role="switch" [attr.aria-checked]="plane()" [attr.aria-label]="i18n.t('وضع الطيران', 'Airplane mode')" data-ga="airplane_toggle" [attr.data-ga-value]="plane() ? 'off' : 'on'" (click)="plane.set(!plane())"></button></div>
       <div class="row"><span class="ri" style="--c:var(--c-green)"><img src="img/ic/wifi.slash.svg" alt=""></span><span>{{ i18n.t('بيانات الجوال', 'Mobile data') }}</span>
         <span class="offline" style="flex:0">{{ plane() ? i18n.t('متوقف', 'Off') : i18n.t('متصل', 'On') }}</span></div>
       <div class="scanbox"><div class="t"><span>{{ i18n.t('جارٍ الفحص…', 'Scanning…') }}</span><span class="offline">{{ plane() ? i18n.t('بدون إنترنت', 'Works offline') : i18n.t('متصل بالإنترنت', 'Online') }}</span></div><div class="prog"><i></i></div></div>

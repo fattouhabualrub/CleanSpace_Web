@@ -10,10 +10,10 @@
       <div class="t-cta"><app-appstore-badge [href]="storeUrl()" placement="tool_speaker_hero" tone="black" [eager]="true" /><a class="cs-btn btn-ghost" [routerLink]="[]" fragment="how"><img class="sym" style="--s:13px" src="img/ic/play.fill.svg" alt="">{{ i18n.t('كيف يعمل', 'How it works') }}</a></div>
       <ul class="t-facts"><li><img src="img/ic/timer.svg" alt="">{{ i18n.t('30 ثانية', '30 seconds') }}</li><li><img src="img/ic/wifi.slash.svg" alt="">{{ i18n.t('بدون إنترنت', 'Works offline') }}</li><li><img src="img/ic/speaker.wave.3.fill.svg" alt="">{{ i18n.t('السماعة وسماعات الرأس', 'Speaker and headphones') }}</li></ul>
     </div>
-    <div class="sp" csLive [class.dusty]="mode() === 'dust'" [class.playing]="playing()">
+    <div class="sp" csLive data-ga-area="speaker_demo" [class.dusty]="mode() === 'dust'" [class.playing]="playing()">
       <div class="seg" role="tablist" [attr.aria-label]="i18n.t('نوع التنظيف', 'Cleaning type')">
-        <button type="button" role="tab" [class.on]="mode() === 'water'" [attr.aria-selected]="mode() === 'water'" (click)="mode.set('water')"><img src="img/ic/drop.fill.svg" alt="">{{ i18n.t('إزالة الماء', 'Water Cleaning') }}</button>
-        <button type="button" role="tab" [class.on]="mode() === 'dust'" [attr.aria-selected]="mode() === 'dust'" (click)="mode.set('dust')"><img src="img/ic/aqi.medium.svg" alt="">{{ i18n.t('إزالة الغبار', 'Dust Cleaning') }}</button>
+        <button type="button" role="tab" [class.on]="mode() === 'water'" [attr.aria-selected]="mode() === 'water'" data-ga="speaker_mode" data-ga-value="water" (click)="mode.set('water')"><img src="img/ic/drop.fill.svg" alt="">{{ i18n.t('إزالة الماء', 'Water Cleaning') }}</button>
+        <button type="button" role="tab" [class.on]="mode() === 'dust'" [attr.aria-selected]="mode() === 'dust'" data-ga="speaker_mode" data-ga-value="dust" (click)="mode.set('dust')"><img src="img/ic/aqi.medium.svg" alt="">{{ i18n.t('إزالة الغبار', 'Dust Cleaning') }}</button>
       </div>
       <div class="spx" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span><span class="grille"></span><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i><i class="pt"></i></div>
       <div class="hz"><b>{{ mode() === 'water' ? 165 : 200 }}</b>Hz<span>· 30 s</span></div>

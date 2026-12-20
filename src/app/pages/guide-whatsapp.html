@@ -46,7 +46,7 @@
       <p>{{ i18n.t('هذه أهم خطوة: من دونها يعود ألبوم واتساب ليمتلئ بعد كل تنظيف.', 'This is the most important step: without it, the WhatsApp album fills up again after every clean-up.') }}</p>
       <div class="ways">
         <div class="way"><h3><img src="img/ic/bubble.left.and.text.bubble.right.fill.svg" alt="">{{ i18n.t('لكل الدردشات', 'For all chats') }}</h3><p>{{ i18n.t('افتح واتساب، ثم الإعدادات ‹ الدردشات، وأطفئ «حفظ في الصور».', 'Open WhatsApp, go to Settings › Chats, and turn off Save to Photos.') }}</p>
-          <div class="gw-set"><span>{{ i18n.t('حفظ في الصور', 'Save to Photos') }}</span><button type="button" class="switch" role="switch" [attr.aria-checked]="saveOn()" [attr.aria-label]="i18n.t('حفظ في الصور', 'Save to Photos')" (click)="saveOn.set(!saveOn())"></button></div>
+          <div class="gw-set"><span>{{ i18n.t('حفظ في الصور', 'Save to Photos') }}</span><button type="button" class="switch" role="switch" [attr.aria-checked]="saveOn()" [attr.aria-label]="i18n.t('حفظ في الصور', 'Save to Photos')" data-ga="wa_save_to_photos" [attr.data-ga-value]="saveOn() ? 'off' : 'on'" (click)="saveOn.set(!saveOn())"></button></div>
           <div class="path"><span>{{ i18n.t('واتساب', 'WhatsApp') }}</span><i>›</i><span>{{ i18n.t('الإعدادات', 'Settings') }}</span><i>›</i><span>{{ i18n.t('الدردشات', 'Chats') }}</span></div></div>
         <div class="way"><h3><img src="img/ic/person.2.fill.svg" alt="">{{ i18n.t('لمجموعة واحدة فقط', 'For one group only') }}</h3><p>{{ i18n.t('افتح المجموعة، اضغط اسمها في الأعلى، ثم «حفظ في الصور» واختر «أبدًا». مفيد إن أردت إبقاء الحفظ لعائلتك وإيقافه لمجموعات العمل والأخبار.', 'Open the group, tap its name at the top, then Save to Photos, and choose Never. Handy if you want to keep saving for family but stop it for work and news groups.') }}</p>
           <div class="gw-seg" aria-hidden="true"><span>{{ i18n.t('افتراضي (تشغيل)', 'Default (On)') }}</span><span>{{ i18n.t('دائمًا', 'Always') }}</span><span class="on">{{ i18n.t('أبدًا', 'Never') }}</span></div></div>
@@ -78,7 +78,7 @@
           <div><small>{{ i18n.t('داخل واتساب', 'Inside WhatsApp') }}</small><b dir="ltr">{{ gb(yearGb()) }}</b></div>
           <div [class.off]="!calcSave()"><small>{{ i18n.t('نسخ في الصور', 'Copies in Photos') }}</small><b dir="ltr">{{ gb(calcSave() ? yearGb() : 0) }}</b></div>
         </div>
-        <div class="gw-set" style="margin-top:12px"><span>{{ i18n.t('«حفظ في الصور» مفعّل', 'Save to Photos is on') }}</span><button type="button" class="switch" role="switch" [attr.aria-checked]="calcSave()" [attr.aria-label]="i18n.t('«حفظ في الصور» مفعّل', 'Save to Photos is on')" (click)="calcSave.set(!calcSave())"></button></div>
+        <div class="gw-set" style="margin-top:12px"><span>{{ i18n.t('«حفظ في الصور» مفعّل', 'Save to Photos is on') }}</span><button type="button" class="switch" role="switch" [attr.aria-checked]="calcSave()" [attr.aria-label]="i18n.t('«حفظ في الصور» مفعّل', 'Save to Photos is on')" data-ga="wa_calculator_save" [attr.data-ga-value]="calcSave() ? 'off' : 'on'" (click)="calcSave.set(!calcSave())"></button></div>
         <p class="gw-cap">{{ i18n.t('تقدير تقريبي لسنة واحدة: الصورة بالجودة العادية نحو 0.2 ميغابايت، والفيديو القصير نحو 3 ميغابايت.', 'A rough estimate for one year: a standard-quality photo is about 0.2 MB and a short video about 3 MB.') }}</p>
       </div>
     </section>
@@ -102,7 +102,7 @@
       <p>{{ i18n.t('خطة في عشر دقائق تقريبًا. اضغط كل خطوة حين تنتهي منها.', 'A plan of about ten minutes. Tap each step when you’re done with it.') }}</p>
       <div class="gw-list">
         @for (s of steps; track $index; let i = $index) {
-          <button type="button" class="gw-step" [attr.aria-pressed]="done()[i]" (click)="toggleStep(i)"><span class="ck"></span><span class="tx">{{ i18n.t(s.ar, s.en) }}</span><em>{{ i18n.t(s.tAr, s.tEn) }}</em></button>
+          <button type="button" class="gw-step" [attr.aria-pressed]="done()[i]" data-ga="wa_step" [attr.data-ga-value]="(i + 1) + (done()[i] ? ' undone' : ' done')" (click)="toggleStep(i)"><span class="ck"></span><span class="tx">{{ i18n.t(s.ar, s.en) }}</span><em>{{ i18n.t(s.tAr, s.tEn) }}</em></button>
         }
       </div>
       <div class="gw-note tip"><img src="img/ic/person.2.fill.svg" alt=""><p>{{ i18n.t('اسألهم قبل الحذف عن الدردشات التي يريدون الاحتفاظ بصورها، مثل صور الأحفاد.', 'Before deleting, ask which chats they want to keep photos from, like pictures of the grandchildren.') }}</p></div>

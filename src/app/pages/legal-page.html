@@ -13,7 +13,7 @@
         <span><img src="img/ic/timer.svg" alt="">{{ readTime() }}</span>
       </div>
     }
-    <nav class="lgp-tabs" [attr.aria-label]="i18n.t('المستندات القانونية', 'Legal documents')">
+    <nav class="lgp-tabs" data-ga-area="legal_tabs" [attr.aria-label]="i18n.t('المستندات القانونية', 'Legal documents')">
       <a [routerLink]="i18n.to('/privacy')" [attr.aria-current]="type === 'privacy' ? 'page' : null">{{ i18n.t('سياسة الخصوصية', 'Privacy Policy') }}</a>
       <a [routerLink]="i18n.to('/terms')" [attr.aria-current]="type === 'terms' ? 'page' : null">{{ i18n.t('الشروط والأحكام', 'Terms & Conditions') }}</a>
     </nav>
@@ -51,7 +51,7 @@
             }
           </div>
           <div class="btns">
-            <button class="cs-btn btn-ghost sm" type="button" (click)="print()"><img src="img/ic/doc.fill.svg" alt="">{{ i18n.t('طباعة', 'Print') }}</button>
+            <button class="cs-btn btn-ghost sm" type="button" data-ga="print_document" [attr.data-ga-value]="type" (click)="print()"><img src="img/ic/doc.fill.svg" alt="">{{ i18n.t('طباعة', 'Print') }}</button>
             <a class="cs-btn btn-blue sm" [routerLink]="i18n.to('/support')">{{ i18n.t('راسلنا', 'Write to us') }}</a>
           </div></div>
       </div>

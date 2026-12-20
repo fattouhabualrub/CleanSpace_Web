@@ -52,7 +52,7 @@
       <p class="muted">{{ i18n.t('اختر دقة التصوير، وحرّك المؤشر حسب ما تصوّره أسبوعيًا تقريبًا.', 'Pick your recording resolution and move the slider to roughly how much you record each week.') }}</p>
       <div class="gv-calc">
         <div class="gv-chips" role="group" [attr.aria-label]="i18n.t('دقة التصوير', 'Recording resolution')">
-          @for (r of rates; track r.id) {<button type="button" class="gv-chip" [class.on]="rate() === r.mb" [attr.aria-pressed]="rate() === r.mb" dir="ltr" (click)="rate.set(r.mb)">{{ r.id }}</button>}
+          @for (r of rates; track r.id) {<button type="button" class="gv-chip" [class.on]="rate() === r.mb" [attr.aria-pressed]="rate() === r.mb" dir="ltr" data-ga="video_quality" [attr.data-ga-value]="r.id" (click)="rate.set(r.mb)">{{ r.id }}</button>}
         </div>
         <label class="gv-range"><span>{{ i18n.t('دقائق فيديو أسبوعيًا', 'Minutes of video a week') }} <b dir="ltr">{{ minutes() }}</b></span><input type="range" min="1" max="60" [value]="minutes()" (input)="onMinutes($event)"></label>
         <div class="gv-out" aria-live="polite">

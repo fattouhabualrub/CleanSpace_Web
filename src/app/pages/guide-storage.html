@@ -37,7 +37,7 @@
         <div class="sim-free" style="margin-top:14px">{{ i18n.t('المساحة الفارغة', 'Free space') }}<strong class="tnum"><bdi>{{ simFree().toFixed(1) }} GB</bdi></strong></div>
         <div class="sim-list">
           @for (r of simRows; track r.en; let i = $index) {
-            <div class="sim-row" (click)="toggleSim(i)"><span>{{ i18n.t(r.ar, r.en) }}</span><em><bdi>−{{ r.gb.toFixed(1) }} GB</bdi></em>
+            <div class="sim-row" data-ga="storage_simulator" [attr.data-ga-value]="r.en" (click)="toggleSim(i)"><span>{{ i18n.t(r.ar, r.en) }}</span><em><bdi>−{{ r.gb.toFixed(1) }} GB</bdi></em>
               <button class="switch" type="button" role="switch" [attr.aria-checked]="simOn()[i]" [attr.aria-label]="i18n.t(r.ar, r.en)"></button></div>
           }
         </div>

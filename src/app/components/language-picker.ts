@@ -2,6 +2,7 @@ import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { I18n, Lang } from '../services/i18n';
 import { urlWithLang } from '../services/lang-route';
+import { GoogleAnalyticsService } from '../core/services/google-analytics.service';
 
 /**
  * 21-language switcher. A transparent full-size native <select> overlays a styled
@@ -55,9 +56,12 @@ import { urlWithLang } from '../services/lang-route';
 export class LanguagePickerComponent {
   i18n = inject(I18n);
   private readonly router = inject(Router);
+  private readonly analytics = inject(GoogleAnalyticsService);
 
   onChange(e: Event): void {
     const code = (e.target as HTMLSelectElement).value as Lang;
+    // Reported before the switch, so the event still carries the language the visitor left.
+    this.analytics.languageChange(this.i18n.lang(), code, e.target as Element);
     this.i18n.setLang(code);
     // On a /<lang>/… page the URL has to follow the picker, or the address bar
     // would keep advertising a language the page no longer shows. Unprefixed

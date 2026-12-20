@@ -36,4 +36,7 @@ export const environment = {
    * An empty string disables analytics entirely (see environment.development.ts).
    */
   gaMeasurementId: 'G-HN5660C20F',
+
+  /** Print every analytics event to the console (development only; nothing is sent then). */
+  analyticsLog: false,
 };
