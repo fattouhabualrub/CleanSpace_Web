@@ -1302,6 +1302,11 @@ const dict: Record<string, string> = {
  "Does CleanSpace work on iPad?": "آیا CleanSpace روی آیپد کار می‌کند؟",
  "Yes, from version 2.1.0. Every page uses the larger screen, upright or sideways, and Swipe Mode, Reels and Video Compression add a list at the side. It needs iPadOS 16 or later, and Pro works on both your iPhone and iPad with the same Apple Account.": "بله، از نسخهٔ 2.1.0. همهٔ صفحه‌ها، چه عمودی و چه افقی، از صفحه‌نمایش بزرگ‌تر استفاده می‌کنند و حالت سوایپ، ریلز و فشرده‌سازی ویدیو یک فهرست کناری هم دارند. به iPadOS ۱۶ یا بالاتر نیاز دارد و Pro با همان حساب Apple روی آیفون و آیپد هر دو کار می‌کند.",
  "Deleting contacts": "حذف مخاطبین",
- "First 10": "10 مورد اول"
+ "First 10": "10 مورد اول",
+ "Your privacy": "حریم خصوصی شما",
+ "We use Google Analytics cookies to see which pages help visitors, so we can improve them. No ads and no selling of data, and you can change your choice anytime from “Privacy settings” at the bottom of the page.": "ما از کوکی‌های Google Analytics استفاده می‌کنیم تا بفهمیم کدام صفحه‌ها به بازدیدکنندگان کمک می‌کنند و آن‌ها را بهتر کنیم. نه تبلیغاتی در کار است و نه فروش داده‌ها، و هر زمان بخواهید می‌توانید انتخاب خود را از «تنظیمات حریم خصوصی» در پایین صفحه تغییر دهید.",
+ "Decline": "رد کردن",
+ "Accept": "پذیرفتن",
+ "Privacy settings": "تنظیمات حریم خصوصی"
 };
 export default dict;

@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, startWith } from 'rxjs/operators';
 import { HeaderComponent } from './components/header';
 import { FooterComponent } from './components/footer';
+import { ConsentBannerComponent } from './components/consent-banner';
 import { I18n } from './services/i18n';
 import { toLangCode } from './services/lang-route';
 import { SeoService } from './core/seo/seo.service';
@@ -12,7 +13,7 @@ import { StructuredDataService } from './core/seo/structured-data.service';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-root',
-  imports: [RouterOutlet, HeaderComponent, FooterComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, ConsentBannerComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

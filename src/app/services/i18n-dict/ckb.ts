@@ -1302,6 +1302,11 @@ const dict: Record<string, string> = {
  "Does CleanSpace work on iPad?": "ئایا CleanSpace لەسەر ئایپاد کار دەکات؟",
  "Yes, from version 2.1.0. Every page uses the larger screen, upright or sideways, and Swipe Mode, Reels and Video Compression add a list at the side. It needs iPadOS 16 or later, and Pro works on both your iPhone and iPad with the same Apple Account.": "بەڵێ، لە وەشانی 2.1.0 ـەوە. هەموو پەڕەکان، چ ستوونی چ ئاسۆیی، سوود لە شاشە گەورەترەکە وەردەگرن، و دۆخی لاداڵان و ریلز و پەستاندنی ڤیدیۆ لیستێکی لاتەنیشتیشیان هەیە. پێویستی بە iPadOS ١٦ یان نوێترە، و Pro بە هەمان هەژماری Apple لەسەر ئایفۆن و ئایپاد هەردووکیان کار دەکات.",
  "Deleting contacts": "سڕینەوەی پەیوەندییەکان",
- "First 10": "یەکەم 10"
+ "First 10": "یەکەم 10",
+ "Your privacy": "تایبەتێتیی تۆ",
+ "We use Google Analytics cookies to see which pages help visitors, so we can improve them. No ads and no selling of data, and you can change your choice anytime from “Privacy settings” at the bottom of the page.": "کووکیی Google Analytics بەکاردەهێنین بۆ ئەوەی بزانین کام پەڕە یارمەتیی سەردانکەران دەدات و باشتری بکەین. نە ڕیکلام و نە فرۆشتنی داتا، و دەتوانیت هەر کاتێک بتەوێت لە «ڕێکخستنەکانی تایبەتێتی» لە خوارەوەی پەڕەکە هەڵبژاردنەکەت بگۆڕیت.",
+ "Decline": "ڕەتکردنەوە",
+ "Accept": "قبووڵکردن",
+ "Privacy settings": "ڕێکخستنەکانی تایبەتێتی"
 };
 export default dict;

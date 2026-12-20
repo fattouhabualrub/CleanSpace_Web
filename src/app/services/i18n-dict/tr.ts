@@ -1302,6 +1302,11 @@ const dict: Record<string, string> = {
  "Does CleanSpace work on iPad?": "CleanSpace iPad’de çalışıyor mu?",
  "Yes, from version 2.1.0. Every page uses the larger screen, upright or sideways, and Swipe Mode, Reels and Video Compression add a list at the side. It needs iPadOS 16 or later, and Pro works on both your iPhone and iPad with the same Apple Account.": "Evet, 2.1.0 sürümünden itibaren. Her sayfa dikey ve yatay konumda büyük ekrandan yararlanır; Kaydırma modu, Reels ve Video sıkıştırma yanda bir liste de gösterir. iPadOS 16 veya üzeri gerekir ve Pro, aynı Apple Hesabı ile hem iPhone’da hem iPad’de çalışır.",
  "Deleting contacts": "Kişileri silme",
- "First 10": "İlk 10"
+ "First 10": "İlk 10",
+ "Your privacy": "Gizliliğiniz",
+ "We use Google Analytics cookies to see which pages help visitors, so we can improve them. No ads and no selling of data, and you can change your choice anytime from “Privacy settings” at the bottom of the page.": "Hangi sayfaların ziyaretçilere yardımcı olduğunu görüp onları geliştirmek için Google Analytics çerezlerini kullanıyoruz. Reklam yok, veri satışı yok; seçiminizi istediğiniz zaman sayfanın altındaki “Gizlilik ayarları” bölümünden değiştirebilirsiniz.",
+ "Decline": "Reddet",
+ "Accept": "Kabul et",
+ "Privacy settings": "Gizlilik ayarları"
 };
 export default dict;
