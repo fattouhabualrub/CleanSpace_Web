@@ -30,8 +30,8 @@ export const FAQ: readonly FaqItem[] = [
   {
     arQ: 'ماذا أحصل عليه مجاناً؟',
     enQ: 'What do I get for free?',
-    arA: 'الفحص الكامل وتحليل المكتبة واكتشاف المكرر والمتشابه مجاني، إضافة إلى تحرير أول ١٠٠ ميغابايت و١٠ عناصر في الخزنة السرية — بلا اشتراك. بعدها يفتح Pro التنظيف بلا حدود وضغط الفيديو ودمج جهات الاتصال.',
-    enA: 'The full scan, library analysis, and finding duplicates & look-alikes are free — plus your first 100 MB of actual cleaning and 10 items in the Secret Vault, with no subscription. Pro then unlocks unlimited cleaning, video compression and contact merging.',
+    arA: 'الفحص الكامل وتحليل المكتبة واكتشاف المكرر والمتشابه مجاني، إضافة إلى تحرير أول ١٠٠ ميغابايت وحذف أول ١٠ جهات اتصال — بلا اشتراك. بعدها يفتح Pro التنظيف بلا حدود وضغط الفيديو ودمج جهات الاتصال وإضافة الصور إلى الخزنة السرية ومنظّف السماعة.',
+    enA: 'The full scan, library analysis, and finding duplicates & look-alikes are free — plus your first 100 MB of actual cleaning and deleting your first 10 contacts, with no subscription. Pro then unlocks unlimited cleaning, video compression, contact merging, adding photos to the Secret Vault, and the Speaker Cleaner.',
   },
   {
     arQ: 'ما الفرق بين الأسبوعي والسنوي ومدى الحياة؟',

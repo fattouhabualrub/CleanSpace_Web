@@ -15,7 +15,7 @@ import { ALTERNATIVES_COPY } from '../../core/seo/copy/guide-alternatives';
 const G: Guide = {
   slug: 'alternatives',
   path: 'guides/cleanup-app-alternatives',
-  updated: '2026-12-09',
+  updated: '2026-12-20',
   crumb: { ar: 'مقارنة التطبيقات', en: 'App comparison' },
   h1: { ar: 'أفضل تطبيق لتنظيف الآيفون؟ مقارنة صريحة', en: 'The best iPhone cleaner app? An honest comparison' },
   read: { ar: '٦ دقائق قراءة', en: '6 min read' },
@@ -77,7 +77,7 @@ const G: Guide = {
           { ar: 'فحص على جهازك للمكرر والمتشابه والمتتابع والضبابي، والفيديوهات الكبيرة والمتشابهة، والسكرينشوت، مع شارة «الأفضل» في كل مجموعة.', en: 'An on-device scan for duplicates, look-alikes, bursts, blurry shots, large and look-alike videos, and screenshots, with a “Best” badge in each group.' },
           { ar: 'تنظيف حسب المصدر: ألبوم واتساب وإنستغرام وتيليجرام، مرتبة من الأكبر حجمًا.', en: 'Cleaning by source: the WhatsApp, Instagram and Telegram albums, sorted largest first.' },
           { ar: 'ضغط الفيديو بنسبة تختارها، ودمج جهات الاتصال المكررة، وخزنة مقفلة للصور الخاصة.', en: 'Video compression at the level you choose, duplicate-contact merging, and a locked vault for private photos.' },
-          { ar: 'أدوات مجانية: منظّف السماعة وقياس سرعة الإنترنت.', en: 'Free tools: Speaker Cleaner and Internet Speed.' },
+          { ar: 'أدوات الجهاز: قياس سرعة الإنترنت مجانًا، ومنظّف السماعة مع Pro.', en: 'Device tools: a free Internet Speed test, and the Speaker Cleaner with Pro.' },
         ] },
         { t: 'cta', h: { ar: 'جرّبه قبل أن تقرّر', en: 'Try it before you decide' }, p: { ar: 'الفحص مجاني، وأول ١٠٠ ميغابايت من الحذف مجانًا بلا اشتراك.', en: 'The scan is free, and the first 100 MB of deleting is free with no subscription.' } },
       ],
