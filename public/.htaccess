@@ -26,6 +26,11 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # --- 0. Always HTTPS ----------------------------------------------------------
+  # One 301 to the same URL over https, before any other rule runs.
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
   # --- 1. Bare root → /<lang>/ ------------------------------------------------
   # 302, not 301: the target depends on the visitor's language, so it must not
   # be cached as permanent (a browser would pin someone to their first language),
@@ -87,6 +92,14 @@
 ErrorDocument 404 /index.html
 
 <IfModule mod_headers.c>
+  # Security headers, on every response (errors included).
+  # HSTS: browsers stay on https for a year. DENY: no page of this site may be
+  # framed by another site. nosniff: files are taken as the type they are sent as.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
   # HTML must never be cached: a stale shell would pin visitors to an old bundle.
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
