@@ -21,10 +21,12 @@
   </div>
   <div class="hero-art" csLive>
     <div class="halo"></div>
-    <figure class="polar" style="--w:112px;--r:-9deg;top:6%;right:-2%;--d:-1s;margin:0"><img src="tiles/santorini.webp" alt=""></figure>
-    <figure class="polar" style="--w:96px;--r:8deg;top:58%;right:-6%;--d:-3s;margin:0"><img src="tiles/puppy.webp" alt=""></figure>
-    <figure class="polar" style="--w:104px;--r:7deg;top:10%;left:-4%;--d:-2s;margin:0"><img src="tiles/burj.webp" alt=""></figure>
-    <figure class="polar" style="--w:92px;--r:-7deg;top:64%;left:-2%;--d:-4.5s;margin:0"><img src="tiles/kids-hug.webp" alt=""></figure>
+    <!-- The iPad's Home (scripts/build-ipad-home.py), behind the phone on the outer side. Both themes are
+         in the page so the first paint is right; lazy keeps the hidden one from downloading. -->
+    <div class="ipad" aria-hidden="true">
+      <img class="dk" [src]="ipad('dark')" alt="" width="800" height="1055" loading="lazy" decoding="async">
+      <img class="lt" [src]="ipad('light')" alt="" width="800" height="1055" loading="lazy" decoding="async">
+    </div>
     <div class="phone" role="img" [attr.aria-label]="i18n.t('الشاشة الرئيسية في CleanSpace', 'The CleanSpace home screen')">
       <div class="screen">
         <div class="isl"></div>

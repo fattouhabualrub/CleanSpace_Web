@@ -131,6 +131,10 @@ body:has(.cs-page){background:#000}
 .cs .polar img{display:block;aspect-ratio:1;object-fit:cover;border-radius:3px;width:100%}
 .cs .live .polar{animation:cs-float 7s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes cs-float{50%{transform:rotate(var(--r)) translateY(-10px)}}
+.cs .hero-art .ipad{position:absolute;z-index:0;top:50%;height:88%;aspect-ratio:800/1055;inset-inline-end:-18%;transform:translateY(-50%);filter:drop-shadow(var(--c-shadow));pointer-events:none}
+.cs .hero-art .ipad img{width:100%;height:100%}
+.cs .hero-art .phone{z-index:1;translate:-34% 0}
+[dir="rtl"] .cs .hero-art .phone{translate:34% 0}
 .cs .phone{position:relative;width:min(300px,78vw);aspect-ratio:300/620;border-radius:50px;background:#0A0A0A;padding:10px;box-shadow:var(--c-phone-shadow)}
 .cs .screen{position:relative;height:100%;border-radius:41px;background:var(--c-screen);overflow:hidden;padding:12px 14px;display:flex;flex-direction:column}
 .cs .isl{position:absolute;top:10px;left:50%;width:88px;height:25px;margin-left:-44px;border-radius:20px;background:#000;box-shadow:0 0 0 1px #111}
@@ -469,11 +473,19 @@ body:has(.cs-page){background:#000}
 .cs .cs-nav{gap:22px}
 .cs .feat-grid{grid-template-columns:repeat(3,1fr)}
 }
+/* Mid-size screens: the copy column is narrower, so the phone leans less toward it. */
+@media (max-width:1240px){
+.cs .hero-art .phone{translate:-22% 0}
+[dir="rtl"] .cs .hero-art .phone{translate:22% 0}
+}
 @media (max-width:1000px){
 .cs .cs-nav{display:none}
 .cs .burger{display:flex}
 .cs .hero-in,.cs .priv,.cs .src{grid-template-columns:1fr}
 .cs .hero-in{gap:28px}
+.cs .hero-art .ipad{height:86%;inset-inline-end:-6%}
+.cs .hero-art .phone{translate:-20% 0}
+[dir="rtl"] .cs .hero-art .phone{translate:20% 0}
 .cs .hero-copy,.cs .sw-copy{text-align:center}
 .cs .hero-copy .cs-lede,.cs .sw-copy .cs-lede{margin-inline:auto}
 .cs .hero-cta,.cs .rating,.cs .cs-facts{justify-content:center}
@@ -517,7 +529,6 @@ body:has(.cs-page){background:#000}
 .cs .cs-facts li{font-size:13px;padding:8px 11px;border-radius:12px}
 .cs .phone{width:min(262px,70vw);border-radius:44px}
 .cs .screen{border-radius:36px}
-.cs .hero-art .polar{width:calc(var(--w)*.6);padding:4px 4px 12px}
 .cs .drive{width:min(170px,46vw);margin-bottom:26px}
 .cs .store-bar{margin-top:30px}
 .cs .bar{height:12px}

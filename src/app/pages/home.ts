@@ -42,6 +42,11 @@ export class HomeComponent {
   readonly five = [0, 1, 2, 3, 4];
   readonly faq = FAQ;
 
+  /** The iPad's Home in this page's language, drawn by scripts/build-ipad-home.py for all 21. */
+  ipad(scheme: 'dark' | 'light'): string {
+    return `screens/ipad/home_${this.i18n.lang()}_${scheme}.webp`;
+  }
+
   /** App logos (Simple Icons, CC0 — the same files the app's Albums tab uses). Our own constant, so trusted. */
   readonly logos: Record<'wa' | 'tg' | 'ig' | 'sc', SafeHtml>;
 
