@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18n } from '../services/i18n';
+import { ConsentService } from '../core/consent';
 
 /** The redesign's footer: brand line plus five link columns, including the new tool and guide pages. */
 @Component({
@@ -56,6 +57,7 @@ import { I18n } from '../services/i18n';
           <a [routerLink]="i18n.to('/terms')">{{ i18n.t('الشروط والأحكام', 'Terms & Conditions') }}</a>
           <a [routerLink]="i18n.to('/support')">{{ i18n.t('الدعم', 'Support') }}</a>
           <a href="mailto:support@cleaningspace.app">{{ i18n.t('راسلنا', 'Contact us') }}</a>
+          <button type="button" class="foot-btn" (click)="consent.reopen()">{{ i18n.t('إعدادات الخصوصية', 'Privacy settings') }}</button>
         </div>
       </div>
     </footer>
@@ -63,5 +65,6 @@ import { I18n } from '../services/i18n';
 })
 export class FooterComponent {
   readonly i18n = inject(I18n);
+  readonly consent = inject(ConsentService);
   readonly year = 2026;
 }

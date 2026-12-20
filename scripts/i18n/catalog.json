@@ -1300,5 +1300,10 @@
   "Does CleanSpace work on iPad?",
   "Yes, from version 2.1.0. Every page uses the larger screen, upright or sideways, and Swipe Mode, Reels and Video Compression add a list at the side. It needs iPadOS 16 or later, and Pro works on both your iPhone and iPad with the same Apple Account.",
   "Deleting contacts",
-  "First 10"
+  "First 10",
+  "Your privacy",
+  "We use Google Analytics cookies to see which pages help visitors, so we can improve them. No ads and no selling of data, and you can change your choice anytime from “Privacy settings” at the bottom of the page.",
+  "Decline",
+  "Accept",
+  "Privacy settings"
 ]

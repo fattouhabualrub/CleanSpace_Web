@@ -1,4 +1,4 @@
-import { DOCUMENT, DestroyRef, Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { DOCUMENT, DestroyRef, Injectable, PLATFORM_ID, effect, inject, untracked } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
@@ -6,6 +6,7 @@ import { filter } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
 import { I18n } from '../../services/i18n';
 import { toLangCode } from '../../services/lang-route';
+import { ConsentService } from '../consent';
 
 /** Parameters accepted by a gtag command (GA4 event/config params). */
 export type GtagParams = Record<string, unknown>;
@@ -15,6 +16,7 @@ type GtagFn = {
   (command: 'js', config: Date): void;
   (command: 'config', targetId: string, params?: GtagParams): void;
   (command: 'event', eventName: string, params?: GtagParams): void;
+  (command: 'consent', action: 'default' | 'update', params: GtagParams): void;
 };
 
 declare global {
@@ -34,6 +36,15 @@ const MAX_VALUE = 100;
 const MAX_PER_CONTROL = 25;
 /** Hosts whose links are App Store hand-offs, already counted as `download_click`. */
 const STORE_HOST = /(^|\.)(apps|itunes)\.apple\.com$/;
+/**
+ * Where Google's Consent Mode starts with analytics off: the EU/EEA, the UK and Switzerland. A safety
+ * net for a visitor there whose time zone didn't trigger the question (GA then sends only
+ * cookieless pings). Everywhere else GA behaves as before.
+ */
+const CONSENT_REGIONS = [
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU',
+  'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH',
+];
 
 /**
  * Google Analytics 4 — every event the site sends goes through here.
@@ -57,6 +68,10 @@ const STORE_HOST = /(^|\.)(apps|itunes)\.apple\.com$/;
  *
  * Nothing personal is sent: no email, no message text, and search terms have emails and long
  * numbers masked.
+ *
+ * Consent: gtag.js is loaded only once ConsentService allows analytics. Visitors in Europe are
+ * asked first, and until they agree nothing is loaded or sent; when they agree, the page they are
+ * on is reported. Saying no later stops sending and removes GA's cookies.
  */
 @Injectable({ providedIn: 'root' })
 export class GoogleAnalyticsService {
@@ -65,10 +80,16 @@ export class GoogleAnalyticsService {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly i18n = inject(I18n);
+  private readonly consent = inject(ConsentService);
 
   private readonly measurementId = environment.gaMeasurementId;
   private readonly logToConsole = environment.analyticsLog;
   private started = false;
+  private gtagLoaded = false;
+  /** The last page_view, re-sent when the visitor agrees on that page. */
+  private lastPageView: GtagParams | null = null;
+  /** That page_view was not sent, because the visitor hadn't agreed yet. */
+  private pageViewHeld = false;
 
   /** The page (path + query, no #fragment) the last page_view was sent for. */
   private currentPage: string | null = null;
@@ -82,9 +103,9 @@ export class GoogleAnalyticsService {
   private lastSearch = '';
   private reportedErrors = new Set<string>();
 
-  /** Sending to GA: browser + configured. */
+  /** Sending to GA: browser + configured + allowed by the visitor. */
   private get sending(): boolean {
-    return isPlatformBrowser(this.platformId) && this.measurementId.length > 0;
+    return isPlatformBrowser(this.platformId) && this.measurementId.length > 0 && this.consent.allowsAnalytics();
   }
 
   /** Measuring at all: sending, or logging to the console in development. */
@@ -97,8 +118,16 @@ export class GoogleAnalyticsService {
     return this.document.defaultView;
   }
 
+  constructor() {
+    // Loads GA when the visitor agrees, and turns it off when they change their mind.
+    effect(() => {
+      const allowed = this.consent.allowsAnalytics();
+      untracked(() => this.applyConsent(allowed));
+    });
+  }
+
   /**
-   * Loads gtag.js, then reports a page_view per page and starts the page-wide listeners (links,
+   * Loads gtag.js (when allowed), then reports a page_view per page and starts the page-wide listeners (links,
    * questions, controls, scrolling, sections). Safe to call more than once — later calls are no-ops.
    */
   init(): void {
@@ -106,24 +135,7 @@ export class GoogleAnalyticsService {
     if (!this.active || this.started || !win) return;
     this.started = true;
 
-    if (this.sending) {
-      const script = this.document.createElement('script');
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(this.measurementId)}`;
-      this.document.head.appendChild(script);
-
-      win.dataLayer = win.dataLayer ?? [];
-      // gtag.js reads its queue as arguments objects, so this shim must not be an arrow function.
-      win.gtag = function gtag(): void {
-        win.dataLayer?.push(arguments);
-      } as GtagFn;
-
-      win.gtag('js', new Date());
-      const debug = new URLSearchParams(win.location.search).get('ga_debug') === '1';
-      // Page views are sent by hand below: in a single-page app the automatic one fires on the
-      // first load only, and enabling both double-counts that first view.
-      win.gtag('config', this.measurementId, { send_page_view: false, ...(debug ? { debug_mode: true } : {}) });
-    }
+    if (this.sending) this.loadGtag(win);
 
     this.router.events
       .pipe(
@@ -144,6 +156,74 @@ export class GoogleAnalyticsService {
     });
   }
 
+  private loadGtag(win: Window & typeof globalThis): void {
+    this.gtagLoaded = true;
+    win.dataLayer = win.dataLayer ?? [];
+    // gtag.js reads its queue as arguments objects, so this shim must not be an arrow function.
+    win.gtag = function gtag(): void {
+      win.dataLayer?.push(arguments);
+    } as GtagFn;
+
+    // Consent Mode must be set before config. Ads stay off in Europe: the visitor is asked about
+    // analytics only.
+    win.gtag('consent', 'default', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      region: CONSENT_REGIONS,
+    });
+    if (this.consent.choice() === 'granted') win.gtag('consent', 'update', { analytics_storage: 'granted' });
+
+    win.gtag('js', new Date());
+    const debug = new URLSearchParams(win.location.search).get('ga_debug') === '1';
+    // Page views are sent by hand: in a single-page app the automatic one fires on the first load
+    // only, and enabling both double-counts that first view.
+    win.gtag('config', this.measurementId, { send_page_view: false, ...(debug ? { debug_mode: true } : {}) });
+
+    const script = this.document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(this.measurementId)}`;
+    this.document.head.appendChild(script);
+  }
+
+  /** Follows the visitor's answer once the service has started. */
+  private applyConsent(allowed: boolean): void {
+    const win = this.window;
+    if (!this.started || !win) return;
+    if (this.measurementId) {
+      if (allowed && !this.gtagLoaded) {
+        this.loadGtag(win);
+      } else if (this.gtagLoaded) {
+        // Only an explicit answer overrides the regional default set in loadGtag().
+        const choice = this.consent.choice();
+        if (choice) win.gtag?.('consent', 'update', { analytics_storage: choice });
+        if (!allowed) this.removeGaCookies();
+      }
+    }
+    // They agreed on this page: count it, since its page_view was held back.
+    if (allowed && this.pageViewHeld && this.lastPageView) {
+      this.pageViewHeld = false;
+      this.event('page_view', this.lastPageView);
+    }
+  }
+
+  /** Deletes GA's cookies (_ga, _ga_<id>, _gid) on this host and its parent domains. */
+  private removeGaCookies(): void {
+    const doc = this.document;
+    const host = doc.defaultView?.location.hostname ?? '';
+    const parts = host.split('.');
+    const domains = [''];
+    for (let i = 0; i < parts.length - 1; i++) domains.push('.' + parts.slice(i).join('.'));
+    const names = doc.cookie
+      .split(';')
+      .map((c) => c.trim().split('=')[0])
+      .filter((n) => n === '_ga' || n === '_gid' || n.startsWith('_ga_'));
+    for (const name of names) {
+      for (const d of domains) doc.cookie = `${name}=; Max-Age=0; path=/${d ? `; domain=${d}` : ''}`;
+    }
+  }
+
   // ── sending ──────────────────────────────────────────────────────────────────
 
   /**
@@ -161,7 +241,7 @@ export class GoogleAnalyticsService {
       if (v === undefined || v === null || v === '') continue;
       out[k] = typeof v === 'string' && !k.startsWith('page_') ? v.slice(0, MAX_VALUE) : v;
     }
-    if (this.logToConsole) console.info('[analytics]', name, out);
+    if (this.logToConsole) console.info('[analytics]', name, out, this.consent.allowsAnalytics() ? '' : '(held: no consent)');
     if (this.sending) this.window?.gtag?.('event', name, out);
   }
 
@@ -258,14 +338,16 @@ export class GoogleAnalyticsService {
     this.controlCounts.clear();
     this.watchSections();
 
-    this.event('page_view', {
+    this.lastPageView = {
       page_path: page,
       page_location: win.location.href,
       page_title: this.document.title,
       // After the first page, the page the visitor came from on this site (GA would otherwise
       // repeat the original external referrer on every page of the visit).
       page_referrer: first ? undefined : this.previousUrl ?? undefined,
-    });
+    };
+    this.pageViewHeld = !this.consent.allowsAnalytics();
+    this.event('page_view', this.lastPageView);
     this.previousUrl = win.location.href;
   }
 
